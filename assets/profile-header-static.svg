@@ -1,90 +1,115 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title">
   <title id="title">Guillaume Langelier</title>
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="960" y2="236" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0b0b0e"/>
-      <stop offset="1" stop-color="#1a1115"/>
+    <linearGradient id="background">
+      <stop stop-color="#09090b"/>
+      <stop offset="1" stop-color="#121214"/>
     </linearGradient>
-    <radialGradient id="network-glow" cx="806" cy="118" r="178" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ec0000" stop-opacity=".23"/>
-      <stop offset="1" stop-color="#ec0000" stop-opacity="0"/>
+    <radialGradient id="horizon" cx="819" cy="87" r="237" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(0 43.5) scale(1 .5)">
+      <stop stop-color="#b8bac0" stop-opacity=".24"/>
+      <stop offset=".59" stop-color="#97999f" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#97999f" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="switch-face" x2="0" y2="1">
-      <stop stop-color="#302126"/>
-      <stop offset="1" stop-color="#171116"/>
+    <linearGradient id="plane" x2="1" y2="1">
+      <stop stop-color="#24252a"/>
+      <stop offset=".65" stop-color="#141519"/>
+      <stop offset="1" stop-color="#0d0d10"/>
     </linearGradient>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#a7a9ac" opacity=".24"/>
-    </pattern>
-    <linearGradient id="grid-fade" x1="0" x2="1">
-      <stop stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".24" stop-color="#fff"/>
-      <stop offset="1" stop-color="#fff" stop-opacity=".45"/>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#a9acb0"/>
+      <stop offset="1" stop-color="#47494d"/>
     </linearGradient>
-    <mask id="network-grid">
-      <rect x="640" width="320" height="236" fill="url(#grid-fade)"/>
-    </mask>
-    <clipPath id="edge"><rect width="960" height="236" rx="10"/></clipPath>
-    <clipPath id="map-window"><rect x="650" y="23" width="284" height="190"/></clipPath>
-    <path id="upper-link" d="M690 52h36l40 44h79l39-44h25" pathLength="100"/>
-    <path id="middle-link" d="M690 118h219" pathLength="100"/>
-    <path id="lower-link" d="M690 184h36l40-44h79l39 44h25" pathLength="100"/>
-    <path id="outer-link" d="M690 52v-18h43l20 12h93l20-12h43v18" pathLength="100"/>
-    <g id="terminal">
-      <path d="M-7-11H7l4 4V7l-4 4H-7l-4-4V-7Z" fill="#1b1519" stroke="#b14b53" stroke-opacity=".8"/>
-      <path d="M0-3l3 3-3 3-3-3Z" fill="currentColor"/>
+    <clipPath id="banner"><rect width="960" height="236" rx="10"/></clipPath>
+    <clipPath id="scene"><rect x="603" width="357" height="236"/></clipPath>
+
+    <path id="workstation-route" d="M667 155l65-31 27 13 30-15 46 22 41-20" pathLength="100"/>
+    <path id="uplink-route" d="M917 121l-42 20-27-13-41 20-23-11-36 17-30-14-49 24" pathLength="100"/>
+    <path id="mobile-route" d="M702 182l55-26 28 14 30-15 35 17 34-16" pathLength="100"/>
+    <g id="port">
+      <path d="M0-4l7 3.5L0 3l-7-3.5Z" fill="#303137" stroke="#8f939a" stroke-width=".85"/>
+      <circle r="1.55" fill="#f3f1ee"/>
     </g>
   </defs>
-  <g clip-path="url(#edge)">
-    <path fill="url(#background)" d="M0 0h960v236H0z"/>
-    <path d="M714 0h246v236H592Z" fill="#661e26" opacity=".14"/>
-    <path d="M715 0 593 236M752 0 630 236" fill="none" stroke="#bc2530" stroke-opacity=".2"/>
-    <path fill="url(#network-glow)" d="M632 0h328v236H632z"/>
-    <path fill="url(#grid)" mask="url(#network-grid)" d="M640 0h320v236H640z"/>
 
-    <g clip-path="url(#map-window)">
-      <g fill="#a7a9ac" fill-opacity=".09" stroke="#a7a9ac" stroke-opacity=".21" stroke-width="1">
-        <path d="M655 34h27v24l-15 12h-12Zm82-11h40l12 12v24h-35l-17-13Zm63 12h34l18 16v18h-52Zm74-9h39l18 14v32h-28l-29-20Z"/>
-        <path d="M655 87h32l18 17v30l-16 16h-34Zm59-24h25l19 16v29h-33l-11-12Zm146 15h27l13 16v31h-40Zm52 8h24v38l-12 13h-12Z"/>
-        <path d="M655 167h26l13 15v31h-39Zm53-13h35v37l-16 17h-19Zm42 30h45v22l-16 10h-29Zm70-13h35l18 17v24h-53Zm66-22h25l17 15v27l-11 11h-31Z"/>
-      </g>
-      <g fill="none" stroke="#c1babc" stroke-width="1" stroke-opacity=".29" stroke-linejoin="round">
-        <path d="M647 76h40l26-24h31l24 21h79l30-13h54m-286 77h43l26-19h145l25 24h51m-291 20h53l25-17h146l31 17h37"/>
-        <path d="M704 23v32l12 17v32m73-81v37l13 11m77-48v38l-20 19v27m-111 34v29l-17 17v26m67-43v26l-12 17m81-64v21l18 12v31"/>
+  <g clip-path="url(#banner)">
+    <rect width="960" height="236" fill="url(#background)"/>
+
+    <g clip-path="url(#scene)">
+      <rect x="603" width="357" height="236" fill="url(#horizon)"/>
+      <g class="scene">
+        <g fill="none" stroke="#9a9ca1" stroke-opacity=".19" stroke-width=".8">
+          <path d="M602 167 801 72l165 79M607 191 827 86l139 66M631 213l220-105 115 55M677 234l201-96 88 42"/>
+          <path d="M606 149l181 87M631 136l210 100M665 121l241 115M698 105l262 124M728 90l238 113"/>
+        </g>
+
+        <g fill="#0a0a0c" stroke="#3e4046" stroke-width=".9" stroke-linejoin="round">
+          <path d="m613 158 91-43 54 26v5l-89 43-56-27Z"/>
+          <path d="m713 111 75-36 63 30v5l-77 36-61-30Z"/>
+          <path d="m782 146 77-37 80 38v5l-77 37-80-38Z"/>
+          <path d="m680 191 89-43 82 39v5l-89 43-82-39Z"/>
+        </g>
+        <g fill="url(#plane)" stroke="#6c7076" stroke-opacity=".7" stroke-width="1" stroke-linejoin="round">
+          <path d="m613 158 91-43 54 26-89 43Z"/>
+          <path d="m713 111 75-36 63 30-77 36Z"/>
+          <path d="m782 146 77-37 80 38-77 37Z"/>
+          <path d="m680 191 89-43 82 39-89 43Z"/>
+        </g>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m613 158 56 26 89-43m-45-30 61 30 77-36m-69 41 80 38 77-37m-259 44 82 39 89-43"
+            stroke="#c7c9cd" stroke-opacity=".65"/>
+          <g stroke="#a6a8ab" stroke-width="1.4" stroke-opacity=".7">
+            <use href="#workstation-route"/>
+            <use href="#uplink-route"/>
+            <use href="#mobile-route"/>
+          </g>
+        </g>
+
+        <g fill="none" stroke="#929398" stroke-width=".9" opacity=".6">
+          <path d="M667 155v-28m122-5V94m95 62v-32m33-3V94"/>
+          <path d="M625 113h24m230-47h25m-158 8h17" stroke-dasharray="2 4"/>
+        </g>
+        <use href="#port" x="667" y="155"/>
+        <use href="#port" x="789" y="122"/>
+        <use href="#port" x="884" y="156"/>
+        <use href="#port" x="917" y="121"/>
+
+        <!-- Each device is drawn in the same oblique perspective as the floor. -->
+        <g transform="translate(667 115)" stroke="#bfc1c3" stroke-width=".8" stroke-linejoin="round">
+          <path d="m-17-11 17-8 18 8v17L1 14-17 6Z" fill="#35363a"/>
+          <path d="M-17-11 1-3l17-8-18-8Z" fill="#85888e"/>
+          <path d="M1-3v17l17-8v-17Z" fill="#1c1d21"/>
+          <path d="m-13-4 9 4m-9 1 9 4m10-4 8-4m-8 9 8-4" fill="none" stroke="#dde0e3" stroke-opacity=".8"/>
+          <circle cx="10" cy="3" r="1.1" fill="#f45557" stroke="none"/>
+        </g>
+        <g transform="translate(789 82)" stroke="#d0d2d5" stroke-width="1.05" stroke-linejoin="round">
+          <path d="m-25 8 29-13 25 12v4L0 24-25 12Z" fill="#34363b"/>
+          <path d="m-25 8 29-13 25 12L0 20Z" fill="url(#metal)"/>
+          <path d="m-25 8-3-28L1-33 4-5Z" fill="#222428"/>
+          <path d="m-21 2-2-19 21-10 2 19Z" fill="#6e737a"/>
+          <path d="m-18-15 13-6m-12 10 11-5m-9 9 7-3" fill="none" stroke="#e4e5e7" stroke-opacity=".5"/>
+          <path d="m-12 9 18-8 13 6L1 15Z" fill="#23242a" stroke="#76797d" stroke-width=".6"/>
+          <path d="m-5 12 8-4m-12 3 11-5m-3 7 7-3" fill="none" stroke="#a5a8ad" stroke-width=".65"/>
+        </g>
+        <g transform="translate(884 106)" stroke="#c6c8ca" stroke-width="1" stroke-linejoin="round">
+          <path d="m-9-16 14-6 5 5v22L-4 12-9 7Z" fill="#383a3e"/>
+          <path d="m-9-16 14-6v24L-9 8Z" fill="#afb0b3"/>
+          <path d="m-7-13 10-5V0L-7 5Z" fill="#484c52"/>
+          <path d="m-5-8 6-3m-6 7 5-2" fill="none" stroke="#c6c8ca" stroke-width=".7"/>
+        </g>
+        <g transform="translate(917 81)" fill="none" stroke="#d0d2d6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-12-13Q-8-1 6 0l-5-8Z" fill="#9d9fa4"/>
+          <path d="m-9-14 15-5-5 11m-4 6 1 13m-9 4 9-4 8 4" stroke-opacity=".86"/>
+          <path d="M7-21q5 1 6 6m-4-10q8 1 10 9" stroke-opacity=".56"/>
+        </g>
+
       </g>
     </g>
-    <path d="M650 39V23h16m252 0h16v16m0 158v16h-16m-252 0h-16v-16" fill="none" stroke="#a7a9ac" stroke-width="1.2" opacity=".64"/>
-
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <g stroke="#c76b72" stroke-width="1.6" opacity=".68">
-        <use href="#upper-link"/>
-        <use href="#middle-link"/>
-        <use href="#lower-link"/>
-        <use href="#outer-link" opacity=".45" stroke-dasharray="1 2"/>
-      </g>
-      <path d="M690 184v17h42l20-12h91l20 12h46v-17"
-        stroke="#c76b72" stroke-width="1.25" stroke-dasharray="3 5" opacity=".42"/>
-    </g>
-
-    <g>
-      <circle cx="800" cy="118" r="43" fill="#160f14" fill-opacity=".82" stroke="#b04149" stroke-dasharray="29 6 17 8" stroke-opacity=".8"/>
-      <circle cx="800" cy="118" r="35" fill="url(#switch-face)" fill-opacity=".72" stroke="#f1454b" stroke-opacity=".72"/>
-      <path d="M800 89v8m0 42v8m-29-29h8m42 0h8" stroke="#ef858a" stroke-linecap="round" opacity=".75"/>
-      <path d="m800 102 16 16-16 16-16-16Z" fill="#1b1016" stroke="#ed6870" stroke-width="1.5"/>
-      <path d="M792 118h16m-8-8v16" fill="none" stroke="#ffe1e2" stroke-width="1.5" stroke-linecap="round"/>
-      <use href="#terminal" x="690" y="52" color="#ff5059"/>
-      <use href="#terminal" x="690" y="118" color="#f8f8f8"/>
-      <use href="#terminal" x="690" y="184" color="#ff5059"/>
-      <use href="#terminal" x="909" y="52" color="#ff5059"/>
-      <use href="#terminal" x="909" y="118" color="#f8f8f8"/>
-      <use href="#terminal" x="909" y="184" color="#ff5059"/>
-    </g>
-
 
     <path d="M48 73l4-7h34l-4 7Z" fill="#ec0000"/>
     <text x="98" y="76" fill="#f8f8f8" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="600" letter-spacing="3">WEB DEVELOPMENT</text>
     <text x="46" y="152" fill="#f8f8f8" font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5">Guillaume Langelier</text>
-    <path d="M50 180h505l14-14h34" fill="none" stroke="#a7a9ac" stroke-opacity=".35"/>
-    <path d="M570 166h33" stroke="#ec0000" stroke-width="2"/>
+    <path d="M50 180h505l14-14h24" fill="none" stroke="#a7a9ac" stroke-opacity=".35"/>
+    <path d="M570 166h23" stroke="#ec0000" stroke-width="2"/>
   </g>
 </svg>
