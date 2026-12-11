@@ -47,7 +47,8 @@ await cp(project('react-scheduler-storybook', 'dist'), page('scheduler'), { recu
 await cp(project('gary-app-preview', 'dist'), page('quote-generator'), { recursive: true });
 for (const slug of ['scheduler', 'quote-generator']) {
   const index = page(slug, 'index.html');
-  await write(index, cleanHtml(await read(index)));
+  const html = cleanHtml(await read(index));
+  await write(index, slug === 'scheduler' ? html.replace('<div id="root">', '<div id="root" data-sample-week>') : html);
 }
 
 const relativeAssets = html => html.replace(/(href|src)="\/(?!\/)/g, '$1="./');
@@ -58,13 +59,16 @@ for (const [repo, slug, assets] of [
   for (const asset of assets) {
     const target = page(slug, asset);
     await mkdir(dirname(target), { recursive: true });
-    await cp(project(repo, 'public', asset), target, { recursive: true });
+    const source = project(repo, 'public', asset);
+    if (asset.endsWith('.js')) await write(target, (await read(source)).replace(/\r\n/g, '\n'));
+    else await cp(source, target, { recursive: true });
   }
   await mkdir(page(slug, 'vendor'), { recursive: true });
   await cp(project(repo, 'node_modules', 'jquery', 'dist', 'jquery.min.js'), page(slug, 'vendor', 'jquery.js'));
   let html = relativeAssets(await read(project(repo, 'public', 'index.html')));
   if (slug === 'tweeter') {
     html = html.replace('<script defer src="./scripts/client.js">', '<script defer src="./demo.js"></script>\n  $&')
+      .replace('<section id="example-posts"', '<section id="example-posts" data-show-on-load')
       .replace('<main', '<p class="wrap">Browser demo. Posts and your posting profile stay on this device. <a href="../">All demos</a></p>\n  <main');
   } else {
     html = html.replace('./javascript/network.js', './demo.js')
