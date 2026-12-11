@@ -1,13 +1,12 @@
 """Render the generated contribution grid with a growing, noncrossing snake."""
 
 from random import Random
-import re
 from xml.etree import ElementTree as ET
 
 from snake_route import scatter_bonus_cells, winding_cycle
 
 SVG = "http://www.w3.org/2000/svg"
-BONUS_LIMIT = 36
+BONUS_LIMIT = 54
 STEP_MS = 65
 CELL_SIZE = 16
 
@@ -17,17 +16,6 @@ def add_element(parent, tag, **attributes):
 
 
 def render_snake(root, cells, rows, bonus_color):
-    # Keep the generator's real contribution colors and replace its animation.
-    original_styles = root.find(f"{{{SVG}}}style")
-    palette = re.search(r":root\{[^}]+\}", original_styles.text)[0]
-    activity_colors = dict(re.findall(
-        r"\.c\.(c\d+)\{fill:(var\(--c[0-4]\))", original_styles.text
-    ))
-    original_styles.text = palette
-    for rect in root.findall(f"{{{SVG}}}rect"):
-        if rect not in cells:
-            root.remove(rect)
-
     origin_x = min(int(cell.attrib["x"]) for cell in cells)
     origin_y = rows[0]
     cell_at = {
@@ -40,7 +28,7 @@ def render_snake(root, cells, rows, bonus_color):
     start = route.index((0, len(rows)))
     # Lead in below the grid so the starting body is visible before any food.
     route = [(-3, len(rows)), (-2, len(rows)), (-1, len(rows))] + route[start:] + route[:start]
-    empty = {point for point, cell in cell_at.items() if cell.get("class") == "c"}
+    empty = {point for point, cell in cell_at.items() if cell.get("data-level") == "0"}
     bonuses = scatter_bonus_cells(empty, width, BONUS_LIMIT, Random(3917))
     food = (cell_at.keys() - empty) | bonuses
     last_food = max((index for index, point in enumerate(route) if point in food), default=0)
@@ -68,8 +56,7 @@ def render_snake(root, cells, rows, bonus_color):
             color = "var(--bonus)"
             cell.set("class", "c bonus")
         else:
-            color = activity_colors[cell.attrib["class"].split()[1]]
-            cell.set("class", "c")
+            color = f"var(--c{cell.attrib['data-level']})"
         cell.set("style", f"--food: {color}; animation: {name} var(--loop) step-end infinite")
         rules.append(
             f"@keyframes {name} {{ 0% {{ fill: var(--food); }} "

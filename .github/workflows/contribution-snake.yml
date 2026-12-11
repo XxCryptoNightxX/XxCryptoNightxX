@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/contribution-snake.yml'
       - '.github/scripts/style-contribution-calendar.py'
+      - '.github/scripts/github_calendar.py'
       - '.github/scripts/snake_render.py'
       - '.github/scripts/snake_route.py'
 
@@ -26,15 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
-      - name: Generate light and dark animations
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?palette=github-light&color_snake=%23c2410c&color_dots=%23ebedf0,%23c6e48b,%237bc96f,%23239a3b,%23196127
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=%23ffad66&color_dots=%2321272d,%2326422d,%233c703d,%23519e51,%2393cf67
-
-      - name: Render the winding route and growing snake
+      - name: Read public activity and render both themes
         run: python3 .github/scripts/style-contribution-calendar.py
 
       - name: Publish SVGs to the output branch
