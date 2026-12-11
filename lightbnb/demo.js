@@ -1,13 +1,18 @@
 (() => {
+  const day = 86400000;
+  const relativeDate = days => new Date(Date.now() + days * day).toISOString().slice(0, 10);
   const stored = JSON.parse(localStorage.getItem('portfolio:lightbnb') || '{}');
-  const state = { signedIn: true, hosted: [], trips: [], ...stored };
+  const completedStay = {
+    id: 'sample-stay', property_id: '1', title: 'Harbour House', city: 'Halifax',
+    cost_per_night: 18200, nights: 3, start_date: relativeDate(-30), end_date: relativeDate(-27),
+  };
+  const state = { signedIn: true, hosted: [], trips: [completedStay], ...stored };
   const sampleListings = fetch('./listings.json').then(response => {
     if (!response.ok) throw new Error('The sample listings could not load.');
     return response.json();
   });
   const guest = { id: 'demo', name: 'Demo guest' };
-  const day = 86400000;
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => relativeDate(0);
   const save = () => localStorage.setItem('portfolio:lightbnb', JSON.stringify(state));
   const available = (id, start, end) => !state.trips.some(trip =>
     trip.property_id === id && !trip.cancelled && start < trip.end_date && trip.start_date < end
