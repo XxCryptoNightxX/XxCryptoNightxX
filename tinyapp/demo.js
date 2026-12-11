@@ -1,5 +1,14 @@
 const key = 'portfolio:tinyapp:links';
-const links = JSON.parse(localStorage.getItem(key) || '{}');
+const demoBase = new URL('../', location.href);
+const samples = [
+  ['story', 'Live Storybook', new URL('storybook/?path=/story/web-development-projects--catalog', demoBase).href],
+  ['notes', 'Lighthouse Labs bootcamp notes', 'https://github.com/XxCryptoNightxX/lighthouse-web-notes'],
+  ['course', 'Original Lighthouse Labs curriculum (PDF)', new URL('resources/lighthouse-labs-web-development-curriculum.pdf', demoBase).href],
+  ['demos', 'Web development demo catalog', demoBase.href],
+];
+const sampleLinks = () => Object.fromEntries(samples.map(([code, title, url]) => [code, { title, url, visits: 0 }]));
+const saved = localStorage.getItem(key);
+const links = saved === null ? sampleLinks() : JSON.parse(saved);
 const feedback = document.querySelector('#feedback');
 const list = document.querySelector('#links');
 const save = () => localStorage.setItem(key, JSON.stringify(links));
@@ -43,6 +52,7 @@ function render() {
       try { link.url = destination(address.value); save(); render(); feedback.textContent = 'Link updated.'; }
       catch { feedback.textContent = 'Enter a valid HTTP or HTTPS address.'; }
     };
+    if (link.title) item.append(create('h3', link.title));
     item.append(anchor, create('p', link.visits + (link.visits === 1 ? ' visit' : ' visits')), form);
     list.append(item);
   }
@@ -74,4 +84,20 @@ document.querySelector('#create-link').onsubmit = event => {
     feedback.textContent = 'Short link created.';
   } catch { feedback.textContent = 'Enter a valid HTTP or HTTPS address and enable browser storage.'; }
 };
+
+document.querySelector('#add-sample-links').onclick = () => {
+  const destinations = new Set(Object.values(links).map(link => link.url));
+  const additions = Object.entries(sampleLinks()).filter(([code, link]) =>
+    !Object.hasOwn(links, code) && !destinations.has(link.url)
+  );
+  if (!additions.length) {
+    feedback.textContent = 'The sample links are already in your collection.';
+    return;
+  }
+  Object.assign(links, Object.fromEntries(additions));
+  save();
+  render();
+  feedback.textContent = 'Sample links added.';
+};
+
 render();
