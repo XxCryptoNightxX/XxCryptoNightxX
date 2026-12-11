@@ -26,3 +26,10 @@ I build web apps and write step-by-step guides that show how they work. I’m re
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-315A78?style=flat-square&logo=postgresql&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-20516C?style=flat-square&logo=sqlite&logoColor=white)
 ![Storybook](https://img.shields.io/badge/Storybook-9F275A?style=flat-square&logo=storybook&logoColor=white)
+
+## Contribution snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake.svg" alt="Animated snake moving across my GitHub contribution calendar">
+</picture>
