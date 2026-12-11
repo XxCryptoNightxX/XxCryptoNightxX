@@ -33,10 +33,19 @@
     </linearGradient>
     <radialGradient id="horizon" cx="819" cy="87" r="237" gradientUnits="userSpaceOnUse"
       gradientTransform="translate(0 43.5) scale(1 .5)">
-      <stop stop-color="#b8bac0" stop-opacity=".24"/>
-      <stop offset=".59" stop-color="#97999f" stop-opacity=".09"/>
-      <stop offset="1" stop-color="#97999f" stop-opacity="0"/>
+      <stop stop-color="#ed2737" stop-opacity=".25"/>
+      <stop offset=".59" stop-color="#a31823" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#a31823" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="grid-fade" cx="833" cy="175" r="260" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(0 29.75) scale(1 .83)">
+      <stop offset=".45" stop-color="white"/>
+      <stop offset=".82" stop-color="white" stop-opacity=".6"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="floor-grid" maskUnits="userSpaceOnUse" x="590" y="0" width="410" height="245">
+      <rect x="590" width="410" height="245" fill="url(#grid-fade)"/>
+    </mask>
     <linearGradient id="plane" x2="1" y2="1">
       <stop stop-color="#24252a"/>
       <stop offset=".65" stop-color="#141519"/>
@@ -68,9 +77,11 @@
     <g clip-path="url(#scene)">
       <rect x="603" width="357" height="236" fill="url(#horizon)"/>
       <g class="scene">
-        <g fill="none" stroke="#9a9ca1" stroke-opacity=".19" stroke-width=".8">
-          <path d="M602 167 801 72l165 79M607 191 827 86l139 66M631 213l220-105 115 55M677 234l201-96 88 42"/>
-          <path d="M606 149l181 87M631 136l210 100M665 121l241 115M698 105l262 124M728 90l238 113"/>
+        <g fill="none" stroke="#ff343e" mask="url(#floor-grid)">
+          <path d="M591 149l292-139M591 175l350-167M591 201l410-195M591 227l410-195M591 253l410-195M591 279l410-195M591 305l410-195M591 331l410-195M591 357l410-195M591 383l410-195"
+            stroke-opacity=".56" stroke-width="1.2"/>
+          <path d="M613 139l244 117M641 125l274 131M669 112l300 144M697 99l290 139M725 85l262 126M753 72l234 112M781 59l206 99"
+            stroke-opacity=".52" stroke-width="1.1"/>
         </g>
 
         <g fill="#0a0a0c" stroke="#3e4046" stroke-width=".9" stroke-linejoin="round">
