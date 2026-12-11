@@ -8,6 +8,7 @@
     .signal { stroke-dasharray: 9 3 2 86; }
 
     @media (prefers-reduced-motion: no-preference) {
+      .terminal-cursor { animation: terminal-blink 1.2s step-end infinite; }
       .username-frame { animation: username-scramble 10s step-end var(--frame-delay) infinite; }
       .username-settled { animation: username-resolve 10s step-end infinite; }
       .scene { animation: drift 12s ease-in-out infinite; }
@@ -16,6 +17,11 @@
       .grid-patch { animation: grid-flicker var(--period) linear var(--phase) infinite; }
       .signal { animation: transfer 12s linear var(--delay) infinite; }
       .contact { animation: contact 12s ease-out var(--delay) infinite; }
+    }
+
+    @keyframes terminal-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
 
     @keyframes username-scramble {
@@ -230,7 +236,7 @@
       </g>
     </g>
 
-    <path d="M48 73l4-7h34l-4 7Z" fill="#ec0000"/>
+    <path class="terminal-cursor" d="M48 73l4-7h34l-4 7Z" fill="#ec0000"/>
     <text x="98" y="76" fill="#f8f8f8" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="600" letter-spacing="3">WEB DEVELOPMENT</text>
     <text x="46" y="152" fill="#f8f8f8" font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5">Guillaume Langelier</text>
     <path d="M50 180h505l14-14h24" fill="none" stroke="#a7a9ac" stroke-opacity=".35"/>
