@@ -25,6 +25,7 @@
       <rect x="640" width="320" height="236" fill="url(#grid-fade)"/>
     </mask>
     <clipPath id="edge"><rect width="960" height="236" rx="10"/></clipPath>
+    <clipPath id="map-window"><rect x="650" y="23" width="284" height="190"/></clipPath>
     <path id="upper-link" d="M690 52h36l40 44h79l39-44h25" pathLength="100"/>
     <path id="middle-link" d="M690 118h219" pathLength="100"/>
     <path id="lower-link" d="M690 184h36l40-44h79l39 44h25" pathLength="100"/>
@@ -36,11 +37,23 @@
   </defs>
   <g clip-path="url(#edge)">
     <path fill="url(#background)" d="M0 0h960v236H0z"/>
-    <path d="M714 0h246v236H592Z" fill="#661e26" opacity=".16"/>
-    <path d="M715 0 593 236M752 0 630 236" fill="none" stroke="#bc2530" stroke-opacity=".24"/>
-    <path d="M710 12l-14 27m-59 114-14 27m-16 31-7 13" fill="none" stroke="#ed2d39" stroke-width="2" opacity=".7"/>
+    <path d="M714 0h246v236H592Z" fill="#661e26" opacity=".14"/>
+    <path d="M715 0 593 236M752 0 630 236" fill="none" stroke="#bc2530" stroke-opacity=".2"/>
     <path fill="url(#network-glow)" d="M632 0h328v236H632z"/>
     <path fill="url(#grid)" mask="url(#network-grid)" d="M640 0h320v236H640z"/>
+
+    <g clip-path="url(#map-window)">
+      <g fill="#a7a9ac" fill-opacity=".09" stroke="#a7a9ac" stroke-opacity=".21" stroke-width="1">
+        <path d="M655 34h27v24l-15 12h-12Zm82-11h40l12 12v24h-35l-17-13Zm63 12h34l18 16v18h-52Zm74-9h39l18 14v32h-28l-29-20Z"/>
+        <path d="M655 87h32l18 17v30l-16 16h-34Zm59-24h25l19 16v29h-33l-11-12Zm146 15h27l13 16v31h-40Zm52 8h24v38l-12 13h-12Z"/>
+        <path d="M655 167h26l13 15v31h-39Zm53-13h35v37l-16 17h-19Zm42 30h45v22l-16 10h-29Zm70-13h35l18 17v24h-53Zm66-22h25l17 15v27l-11 11h-31Z"/>
+      </g>
+      <g fill="none" stroke="#c1babc" stroke-width="1" stroke-opacity=".29" stroke-linejoin="round">
+        <path d="M647 76h40l26-24h31l24 21h79l30-13h54m-286 77h43l26-19h145l25 24h51m-291 20h53l25-17h146l31 17h37"/>
+        <path d="M704 23v32l12 17v32m73-81v37l13 11m77-48v38l-20 19v27m-111 34v29l-17 17v26m67-43v26l-12 17m81-64v21l18 12v31"/>
+      </g>
+    </g>
+    <path d="M650 39V23h16m252 0h16v16m0 158v16h-16m-252 0h-16v-16" fill="none" stroke="#a7a9ac" stroke-width="1.2" opacity=".64"/>
 
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
       <g stroke="#c76b72" stroke-width="1.6" opacity=".68">
@@ -54,8 +67,8 @@
     </g>
 
     <g>
-      <path d="M769 78h62l12 12v56l-12 12h-62l-12-12V90Z" fill="#110e12" stroke="#922630" stroke-opacity=".9"/>
-      <path d="M771 85h58l7 7v52l-7 7h-58l-7-7V92Z" fill="url(#switch-face)" stroke="#f1454b" stroke-opacity=".75"/>
+      <path d="M770 80h60l11 11v54l-11 11h-60l-11-11V91Z" fill="#110e12" stroke="#922630" stroke-opacity=".8"/>
+      <path d="M772 87h56l6 6v50l-6 6h-56l-6-6V93Z" fill="url(#switch-face)" stroke="#f1454b" stroke-opacity=".75"/>
       <path d="M776 106h12l22 24h14m-48 0h12l22-24h14" fill="none" stroke="#f8f8f8" stroke-width="1.8"
         stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
       <path d="m820 102 4 4-4 4m-40 16-4 4 4 4" fill="none" stroke="#ff5b62" stroke-opacity=".94"
