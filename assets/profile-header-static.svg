@@ -32,6 +32,9 @@
     <clipPath id="banner"><rect width="960" height="236" rx="10"/></clipPath>
     <clipPath id="scene"><rect x="603" width="357" height="236"/></clipPath>
 
+    <path id="upper-wire" d="M646 122V88l54-26 51 24 67-32 63 30 56-27" pathLength="100"/>
+    <path id="cross-wire" d="M700 62v32l51 24 67-32 63 30V84" pathLength="100"/>
+    <path id="lower-wire" d="M827 212l48-23 34 16 35-17v-35" pathLength="100"/>
     <path id="workstation-route" d="M667 155l65-31 27 13 30-15 46 22 41-20" pathLength="100"/>
     <path id="uplink-route" d="M917 121l-42 20-27-13-41 20-23-11-36 17-30-14-49 24" pathLength="100"/>
     <path id="mobile-route" d="M702 182l55-26 28 14 30-15 35 17 34-16" pathLength="100"/>
@@ -66,6 +69,29 @@
           <path d="m782 146 77-37 80 38-77 37Z"/>
           <path d="m680 191 89-43 82 39-89 43Z"/>
         </g>
+        <!-- Wireframe spans the background and follows the same perspective as the grid. -->
+        <g fill="none" stroke="#b4d1dd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M646 122l54-28m51-8v32m67-64v32m119-29v32l-56 27M673 75v32m52-33v32m59-36v32m65-33v32m59-31v32"
+            stroke-opacity=".47"/>
+          <path d="M646 105l54-26 51 24 67-32 63 30 56-27M827 212v-19l48-23 34 16 35-17m-69 1v19m34-3v19"
+            stroke-opacity=".42"/>
+          <g stroke-opacity=".77">
+            <use href="#upper-wire"/>
+            <use href="#cross-wire"/>
+            <use href="#lower-wire"/>
+          </g>
+        </g>
+        <g fill="#dcf5ff" fill-opacity=".85">
+          <circle cx="646" cy="88" r="1.35"/>
+          <circle cx="700" cy="62" r="1.35"/>
+          <circle cx="751" cy="86" r="1.35"/>
+          <circle cx="818" cy="54" r="1.35"/>
+          <circle cx="881" cy="84" r="1.35"/>
+          <circle cx="937" cy="57" r="1.35"/>
+          <circle cx="875" cy="189" r="1.35"/>
+          <circle cx="909" cy="205" r="1.35"/>
+        </g>
+
         <g fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path d="m613 158 56 26 89-43m-45-30 61 30 77-36m-69 41 80 38 77-37m-259 44 82 39 89-43"
             stroke="#c7c9cd" stroke-opacity=".65"/>
