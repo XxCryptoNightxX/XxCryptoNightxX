@@ -20,12 +20,12 @@
 
     @keyframes username-scramble {
       0% { opacity: 1; }
-      1%, 100% { opacity: 0; }
+      1.8%, 100% { opacity: 0; }
     }
 
     @keyframes username-resolve {
-      0%, 71%, 100% { opacity: 1; }
-      65% { opacity: 0; }
+      0%, 47%, 100% { opacity: 1; }
+      20% { opacity: 0; }
     }
 
     @keyframes drift {
@@ -239,12 +239,21 @@
       <text x="49" y="206">@</text>
       <text class="username-settled" x="61" y="206">XxCryptoNightxX</text>
       <g aria-hidden="true">
-        <text class="username-frame" x="61" y="206" style="--frame-delay: -3.5s">&amp;#*+%?£@§$#+%?*</text>
-        <text class="username-frame" x="61" y="206" style="--frame-delay: -3.4s">Xx+@?£§*$%#&amp;#@?</text>
-        <text class="username-frame" x="61" y="206" style="--frame-delay: -3.3s">XxCr$?@+%£#§*#%</text>
-        <text class="username-frame" x="61" y="206" style="--frame-delay: -3.2s">XxCryp§%N?£@t#$</text>
-        <text class="username-frame" x="61" y="206" style="--frame-delay: -3.1s">XxCryptoN%g?t@X</text>
-        <text class="username-frame" x="61" y="206" style="--frame-delay: -3s">XxCryptoNight§X</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -8s">&lt;&amp;?6*4H6BZQGI&gt;T</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -7.82s">Nx8?PN}&lt;*JD5M+D</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -7.64s">RxNI4p![L6R#08[</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -7.46s">Xx//&gt;pR]?D}C56H</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -7.28s">Xx#rCpW%/+28Q$$</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -7.1s">Xx%ryp5WU^}!U03</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -6.92s">XxCryp^%HGC[7^7</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -6.74s">XxCryp[X&lt;S[8tD0</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -6.56s">XxCryptI2Q56tKQ</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -6.38s">XxCrypt0DTOZtZX</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -6.2s">XxCryptR^i%&amp;t3X</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -6.02s">XxCrypt*Lig+t2X</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -5.84s">XxCrypt?WightMX</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -5.66s">XxCryptoYight4X</text>
+        <text class="username-frame" x="61" y="206" style="--frame-delay: -5.48s">XxCryptoHightxX</text>
       </g>
     </g>
   </g>
