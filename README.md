@@ -51,5 +51,5 @@ Demo activity is saved in your browser. TinyApp short links work in the browser 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake.svg" alt="Animated snake moving across my GitHub contribution calendar">
+  <img src="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake.svg" alt="Retro GitHub contribution calendar with an animated snake and an activity legend">
 </picture>
