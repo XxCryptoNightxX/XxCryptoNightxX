@@ -7,6 +7,7 @@ if (!root || !manifest) throw new Error('Pass a source directory and a path for 
 const sourceRoot = resolve(root);
 const sources = JSON.parse(await readFile(new URL('./sources.json', import.meta.url), 'utf8'));
 const builds = [];
+const npmCommand = process.platform === 'win32' ? ['cmd.exe', '/d', '/c', 'npm.cmd'] : ['npm'];
 await mkdir(sourceRoot, { recursive: true });
 
 for (const { repository, branch, directory, build } of sources) {
@@ -18,8 +19,9 @@ for (const { repository, branch, directory, build } of sources) {
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd, encoding: 'utf8' }).trim();
   builds.push({ repository, branch, commit });
   if (build) {
-    execFileSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd, stdio: 'inherit' });
-    for (const script of build) execFileSync('npm', ['run', script], { cwd, stdio: 'inherit' });
+    const [npm, ...prefix] = npmCommand;
+    execFileSync(npm, [...prefix, 'ci', '--no-audit', '--no-fund'], { cwd, stdio: 'inherit' });
+    for (const script of build) execFileSync(npm, [...prefix, 'run', script], { cwd, stdio: 'inherit' });
   }
 }
 await writeFile(manifest, JSON.stringify(builds, null, 2) + '\n');
