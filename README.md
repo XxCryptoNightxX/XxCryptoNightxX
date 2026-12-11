@@ -49,7 +49,7 @@ Demo activity is saved in your browser. TinyApp short links work in the browser 
 
 ### Contribution snake
 
-Purple squares are bonus food for the animation. Green squares show GitHub activity.
+Green squares show GitHub activity. Purple squares are bonus food. Both make the snake grow and fill the green progress bar.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake-dark.svg">
