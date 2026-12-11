@@ -1978,8 +1978,8 @@ export const NoMatches = () =&gt; &lt;p role=&quot;status&quot;&gt;No stays matc
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/WebDevelopmentProjects.stories.jsx: (67:0)
-&gt; 67 | export default {
+stories/WebDevelopmentProjects.stories.jsx: (66:0)
+&gt; 66 | export default {
      | ^
 
 ./stories/WebDevelopmentProjects.stories.jsx:
@@ -1988,8 +1988,7 @@ import { GitHubReadme } from &#39;./GitHubReadme.jsx&#39;;
 import &#39;./WebDevelopmentProjects.css&#39;;
 
 const demoBase = &#39;https://xxcryptonightxx.github.io/XxCryptoNightxX/&#39;;
-const isLocalStorybook = typeof window !== &#39;undefined&#39; &amp;&amp;
-  [&#39;localhost&#39;, &#39;127.0.0.1&#39;, &#39;[::1]&#39;].includes(window.location.hostname);
+const curriculumPdf = new URL(&#39;resources/lighthouse-labs-web-development-curriculum.pdf&#39;, demoBase).href;
 
 const projects = [
   {
@@ -2121,12 +2120,10 @@ export const CourseResources = () =&gt; (
     &lt;h1&gt;Lighthouse Labs course resources&lt;/h1&gt;
     &lt;p&gt;The full Compass course for Guillaume’s cohort hasn’t been recovered.&lt;/p&gt;
     &lt;ul&gt;
-      {isLocalStorybook &amp;&amp; (
-        &lt;li&gt;
-          &lt;a href=&quot;http://127.0.0.1:3006/assets/web-development-curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official Web Development curriculum outline (PDF)&lt;/a&gt;
-          {&#39; &#39;}— the recovered Lighthouse Labs brochure served from the NUC.
-        &lt;/li&gt;
-      )}
+      &lt;li&gt;
+        &lt;a href={curriculumPdf} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Original Lighthouse Labs Web Development curriculum (PDF)&lt;/a&gt;
+        {&#39; &#39;}— the recovered brochure for the Web Development program.
+      &lt;/li&gt;
       &lt;li&gt;
         &lt;a href=&quot;https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Lighthouse Labs Web Development Flex curriculum (PDF)&lt;/a&gt;
         {&#39; &#39;}— the published outline for the Flex program.
@@ -2266,12 +2263,10 @@ export const CourseResources = () =&gt; (
     &lt;h1&gt;Lighthouse Labs course resources&lt;/h1&gt;
     &lt;p&gt;The full Compass course for Guillaume’s cohort hasn’t been recovered.&lt;/p&gt;
     &lt;ul&gt;
-      {isLocalStorybook &amp;&amp; (
-        &lt;li&gt;
-          &lt;a href=&quot;http://127.0.0.1:3006/assets/web-development-curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official Web Development curriculum outline (PDF)&lt;/a&gt;
-          {&#39; &#39;}— the recovered Lighthouse Labs brochure served from the NUC.
-        &lt;/li&gt;
-      )}
+      &lt;li&gt;
+        &lt;a href={curriculumPdf} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Original Lighthouse Labs Web Development curriculum (PDF)&lt;/a&gt;
+        {&#39; &#39;}— the recovered brochure for the Web Development program.
+      &lt;/li&gt;
       &lt;li&gt;
         &lt;a href=&quot;https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Lighthouse Labs Web Development Flex curriculum (PDF)&lt;/a&gt;
         {&#39; &#39;}— the published outline for the Flex program.
@@ -3815,8 +3810,8 @@ export const NoMatches = () =&gt; &lt;p role=&quot;status&quot;&gt;No stays matc
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/WebDevelopmentProjects.stories.jsx: (67:0)
-&gt; 67 | export default {
+stories/WebDevelopmentProjects.stories.jsx: (66:0)
+&gt; 66 | export default {
      | ^
 
 ./stories/WebDevelopmentProjects.stories.jsx:
@@ -3825,8 +3820,7 @@ import { GitHubReadme } from &#39;./GitHubReadme.jsx&#39;;
 import &#39;./WebDevelopmentProjects.css&#39;;
 
 const demoBase = &#39;https://xxcryptonightxx.github.io/XxCryptoNightxX/&#39;;
-const isLocalStorybook = typeof window !== &#39;undefined&#39; &amp;&amp;
-  [&#39;localhost&#39;, &#39;127.0.0.1&#39;, &#39;[::1]&#39;].includes(window.location.hostname);
+const curriculumPdf = new URL(&#39;resources/lighthouse-labs-web-development-curriculum.pdf&#39;, demoBase).href;
 
 const projects = [
   {
@@ -3958,12 +3952,10 @@ export const CourseResources = () =&gt; (
     &lt;h1&gt;Lighthouse Labs course resources&lt;/h1&gt;
     &lt;p&gt;The full Compass course for Guillaume’s cohort hasn’t been recovered.&lt;/p&gt;
     &lt;ul&gt;
-      {isLocalStorybook &amp;&amp; (
-        &lt;li&gt;
-          &lt;a href=&quot;http://127.0.0.1:3006/assets/web-development-curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official Web Development curriculum outline (PDF)&lt;/a&gt;
-          {&#39; &#39;}— the recovered Lighthouse Labs brochure served from the NUC.
-        &lt;/li&gt;
-      )}
+      &lt;li&gt;
+        &lt;a href={curriculumPdf} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Original Lighthouse Labs Web Development curriculum (PDF)&lt;/a&gt;
+        {&#39; &#39;}— the recovered brochure for the Web Development program.
+      &lt;/li&gt;
       &lt;li&gt;
         &lt;a href=&quot;https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Lighthouse Labs Web Development Flex curriculum (PDF)&lt;/a&gt;
         {&#39; &#39;}— the published outline for the Flex program.
@@ -4103,12 +4095,10 @@ export const CourseResources = () =&gt; (
     &lt;h1&gt;Lighthouse Labs course resources&lt;/h1&gt;
     &lt;p&gt;The full Compass course for Guillaume’s cohort hasn’t been recovered.&lt;/p&gt;
     &lt;ul&gt;
-      {isLocalStorybook &amp;&amp; (
-        &lt;li&gt;
-          &lt;a href=&quot;http://127.0.0.1:3006/assets/web-development-curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official Web Development curriculum outline (PDF)&lt;/a&gt;
-          {&#39; &#39;}— the recovered Lighthouse Labs brochure served from the NUC.
-        &lt;/li&gt;
-      )}
+      &lt;li&gt;
+        &lt;a href={curriculumPdf} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Original Lighthouse Labs Web Development curriculum (PDF)&lt;/a&gt;
+        {&#39; &#39;}— the recovered brochure for the Web Development program.
+      &lt;/li&gt;
       &lt;li&gt;
         &lt;a href=&quot;https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Lighthouse Labs Web Development Flex curriculum (PDF)&lt;/a&gt;
         {&#39; &#39;}— the published outline for the Flex program.
