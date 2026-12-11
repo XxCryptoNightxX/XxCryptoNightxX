@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title">
-  <title id="title">Guillaume Langelier</title>
+  <title id="title">Guillaume Langelier, @XxCryptoNightxX</title>
   <defs>
     <linearGradient id="background">
       <stop stop-color="#09090b"/>
@@ -148,5 +148,9 @@
     <text x="46" y="152" fill="#f8f8f8" font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5">Guillaume Langelier</text>
     <path d="M50 180h505l14-14h24" fill="none" stroke="#a7a9ac" stroke-opacity=".35"/>
     <path d="M570 166h23" stroke="#ec0000" stroke-width="2"/>
+    <g fill="#bcc6cc" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="600" letter-spacing=".9">
+      <text x="49" y="206">@</text>
+      <text x="61" y="206">XxCryptoNightxX</text>
+    </g>
   </g>
 </svg>
