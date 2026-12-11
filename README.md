@@ -17,6 +17,12 @@ I build web apps and write step-by-step guides that show how they work. I’m re
 
 Demo activity is saved in your browser. TinyApp short links work in the browser that created them.
 
+### Interview Scheduler case study
+
+[![Open the live Scheduler demo. The animation moves Maya’s sample interview from 10:00 AM to 9:00 AM.](./assets/scheduler-reschedule.gif)](https://xxcryptonightxx.github.io/XxCryptoNightxX/scheduler/)
+
+I turned a Lighthouse Labs exercise into a standalone React app for booking and moving interviews. The rescheduling form disables occupied slots, and the app checks availability again before saving. Bookings stay in the browser and can be exported as a JSON backup. I used Storybook to exercise the available, booked, and rescheduling states.
+
 ## Tools I use
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222)
