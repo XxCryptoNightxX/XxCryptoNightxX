@@ -1,0 +1,80 @@
+name: Profile stats cards
+
+on:
+  schedule:
+    - cron: '41 */12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-stats.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Generate light stats card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: show_icons=true&theme=default&custom_title=GitHub%20Stats
+          path: dist/stats-light.svg
+          core_version: '2.3.1'
+          fail_on_error: 'true'
+
+      - name: Generate dark stats card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: show_icons=true&theme=github_dark&custom_title=GitHub%20Stats
+          path: dist/stats-dark.svg
+          core_version: '2.3.1'
+          fail_on_error: 'true'
+
+      - name: Generate light languages card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: layout=compact&langs_count=6&card_width=380&theme=default&custom_title=Most-used%20languages
+          path: dist/languages-light.svg
+          core_version: '2.3.1'
+          fail_on_error: 'true'
+
+      - name: Generate dark languages card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: layout=compact&langs_count=6&card_width=380&theme=github_dark&custom_title=Most-used%20languages
+          path: dist/languages-dark.svg
+          core_version: '2.3.1'
+          fail_on_error: 'true'
+
+      - name: Publish the card images
+        shell: bash
+        run: |
+          git fetch --no-tags origin 'refs/heads/*:refs/remotes/origin/*'
+          if git show-ref --verify --quiet refs/remotes/origin/profile-stats; then
+            git switch --track origin/profile-stats
+          else
+            git switch --orphan profile-stats
+          fi
+
+          mv dist/{stats,languages}-{light,dark}.svg .
+          git add -- {stats,languages}-{light,dark}.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh profile stats cards'
+          git push origin HEAD:refs/heads/profile-stats
