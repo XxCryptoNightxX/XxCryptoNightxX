@@ -48,7 +48,8 @@ await cp(project('gary-app-preview', 'dist'), page('quote-generator'), { recursi
 for (const slug of ['scheduler', 'quote-generator']) {
   const index = page(slug, 'index.html');
   const html = cleanHtml(await read(index));
-  await write(index, slug === 'scheduler' ? html.replace('<div id="root">', '<div id="root" data-sample-week>') : html);
+  const attribute = slug === 'scheduler' ? 'data-sample-week' : 'data-sample-quotes';
+  await write(index, html.replace('<div id="root">', '<div id="root" ' + attribute + '>'));
 }
 
 const relativeAssets = html => html.replace(/(href|src)="\/(?!\/)/g, '$1="./');
@@ -112,7 +113,8 @@ for (const product of products) {
 for (const [slug, title, body] of [
   ['tinyapp', 'TinyApp', '<h1>TinyApp</h1><p>Create, edit, and try short links. They work only in the browser that created them.</p>' +
     '<form id="create-link" class="bar panel"><label>Destination URL <input name="destination" type="url" placeholder="https://example.com/" required></label>' +
-    '<button>Shorten link</button></form><p id="feedback" role="status"></p><h2>Your short links</h2><ul class="links" id="links"></ul>'],
+    '<button>Shorten link</button></form><p id="feedback" role="status"></p><div class="bar"><h2>Your short links</h2>' +
+    '<button id="add-sample-links" type="button">Add sample links</button></div><ul class="links" id="links"></ul>'],
   ['jungle', 'Jungle Rails', '<h1>Jungle Rails</h1><p>Browse the storefront and try checkout. Orders are saved in this browser and no payment is taken.</p>' +
     '<div class="bar"><label>Category <select id="category"><option value="">All categories</option></select></label><a href="#cart-title">View cart</a></div>' +
     '<p id="feedback" role="status"></p><div class="grid" id="products"></div><section aria-labelledby="cart-title"><h2 id="cart-title">Your cart</h2>' +
