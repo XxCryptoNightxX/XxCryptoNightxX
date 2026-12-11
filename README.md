@@ -1,4 +1,7 @@
-<h1><img src="./assets/profile-header.svg" alt="Guillaume Langelier" width="960"></h1>
+<h1><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/main/assets/profile-header-static.svg">
+  <img src="./assets/profile-header.svg" alt="Guillaume Langelier" width="960">
+</picture></h1>
 
 I build web apps and write step-by-step guides that show how they work. I’m revisiting my Lighthouse Labs Web Development Bootcamp projects and turning them into runnable demos, isolated component examples, and build guides.
 
