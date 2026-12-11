@@ -6,14 +6,16 @@ I build web apps and write step-by-step guides that show how they work. I’m re
 
 ## Featured projects
 
-| Project | What you can do |
-| --- | --- |
-| [Interview Scheduler](https://github.com/XxCryptoNightxX/react-scheduler) | Book and reschedule interviews, check weekly availability, and back up your schedule. |
-| [LightBnB](https://github.com/XxCryptoNightxX/LightBnB_WebApp) | Search vacation rentals, host a listing, book a stay, and leave a review. |
-| [Jungle Rails](https://github.com/XxCryptoNightxX/jungle-rails) | Browse a storefront, add products to your cart, and try a demo checkout. |
-| [Tweeter](https://github.com/XxCryptoNightxX/tweeter) | Publish short posts and follow a timeline that updates without a page reload. |
-| [TinyApp](https://github.com/XxCryptoNightxX/tinyapp) | Shorten links, manage them from your account, and see how often they’re visited. |
-| [Quote Generator](https://github.com/XxCryptoNightxX/quote-generator) | Discover quotes, copy favorites, and revisit your collection offline. |
+| Project | What you can do | Live demo |
+| --- | --- | --- |
+| [Interview Scheduler](https://github.com/XxCryptoNightxX/react-scheduler) | Book and reschedule interviews, check weekly availability, and back up your schedule. | [Try Scheduler](https://xxcryptonightxx.github.io/XxCryptoNightxX/scheduler/) |
+| [LightBnB](https://github.com/XxCryptoNightxX/LightBnB_WebApp) | Search vacation rentals, host a listing, book a stay, and leave a review. | [Try LightBnB](https://xxcryptonightxx.github.io/XxCryptoNightxX/lightbnb/) |
+| [Jungle Rails](https://github.com/XxCryptoNightxX/jungle-rails) | Browse a storefront, add products to your cart, and try a demo checkout. | [Try Jungle Rails](https://xxcryptonightxx.github.io/XxCryptoNightxX/jungle/) |
+| [Tweeter](https://github.com/XxCryptoNightxX/tweeter) | Publish short posts and follow a timeline that updates without a page reload. | [Try Tweeter](https://xxcryptonightxx.github.io/XxCryptoNightxX/tweeter/) |
+| [TinyApp](https://github.com/XxCryptoNightxX/tinyapp) | Shorten links, manage them from your account, and see how often they’re visited. | [Try TinyApp](https://xxcryptonightxx.github.io/XxCryptoNightxX/tinyapp/) |
+| [Quote Generator](https://github.com/XxCryptoNightxX/quote-generator) | Discover quotes, copy favorites, and revisit your collection offline. | [Try Quote Generator](https://xxcryptonightxx.github.io/XxCryptoNightxX/quote-generator/) |
+
+Demo activity is saved in your browser. TinyApp short links work in the browser that created them.
 
 ## Tools I use
 

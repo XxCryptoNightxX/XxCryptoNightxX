@@ -14,6 +14,7 @@ async function write(file, content) {
   await writeFile(file, content);
 }
 const json = (file, data) => write(file, JSON.stringify(data, null, 2) + '\n');
+const cleanHtml = html => html.replace(/\r+/g, '').replace(/[ \t]+$/gm, '');
 const style = href => '<link rel="stylesheet" href="' + href + '">';
 const script = src => '<script type="module" src="' + src + '"></script>';
 
@@ -44,10 +45,21 @@ await write(page('index.html'), document('Web development demos',
   ).join('') + '</div>', null, true));
 await cp(project('react-scheduler-storybook', 'dist'), page('scheduler'), { recursive: true });
 await cp(project('gary-app-preview', 'dist'), page('quote-generator'), { recursive: true });
+for (const slug of ['scheduler', 'quote-generator']) {
+  const index = page(slug, 'index.html');
+  await write(index, cleanHtml(await read(index)));
+}
 
 const relativeAssets = html => html.replace(/(href|src)="\/(?!\/)/g, '$1="./');
-for (const [repo, slug] of [['tweeter', 'tweeter'], ['lightbnb', 'lightbnb']]) {
-  await cp(project(repo, 'public'), page(slug), { recursive: true });
+for (const [repo, slug, assets] of [
+  ['tweeter', 'tweeter', ['styles/timeline.css', 'scripts/client.js']],
+  ['lightbnb', 'lightbnb', ['styles/main.css', 'javascript/index.js', 'images']],
+]) {
+  for (const asset of assets) {
+    const target = page(slug, asset);
+    await mkdir(dirname(target), { recursive: true });
+    await cp(project(repo, 'public', asset), target, { recursive: true });
+  }
   await mkdir(page(slug, 'vendor'), { recursive: true });
   await cp(project(repo, 'node_modules', 'jquery', 'dist', 'jquery.min.js'), page(slug, 'vendor', 'jquery.js'));
   let html = relativeAssets(await read(project(repo, 'public', 'index.html')));
@@ -65,7 +77,7 @@ for (const [repo, slug] of [['tweeter', 'tweeter'], ['lightbnb', 'lightbnb']]) {
         'Browse Canadian stays and make sample reservations. Bookings and listings stay in this browser.')
       .replace('<div class="shell header-content">', '<div class="shell header-content"><a href="../">All demos</a>');
   }
-  await write(page(slug, 'index.html'), html);
+  await write(page(slug, 'index.html'), cleanHtml(html));
   await cp(join(sources, slug + '.js'), page(slug, 'demo.js'));
 }
 
