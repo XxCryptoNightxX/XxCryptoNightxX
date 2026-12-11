@@ -1,0 +1,21 @@
+name: Receive demo source update
+
+on:
+  push:
+    tags: ['demo-updates/**']
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Dispatch a Pages build from main
+        run: gh workflow run deploy-demos.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Remove the processed notification tag
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$GITHUB_REF_NAME"

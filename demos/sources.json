@@ -1,0 +1,8 @@
+[
+  { "repository": "react-scheduler", "branch": "storybook/course-exercises", "directory": "react-scheduler-storybook", "build": ["build", "build-storybook"] },
+  { "repository": "quote-generator", "branch": "finish/quote-generator", "directory": "gary-app-preview", "build": ["build"] },
+  { "repository": "tinyapp", "branch": "master", "directory": "tinyapp" },
+  { "repository": "tweeter", "branch": "master", "directory": "tweeter", "build": [] },
+  { "repository": "jungle-rails", "branch": "master", "directory": "jungle-rails" },
+  { "repository": "LightBnB_WebApp", "branch": "master", "directory": "lightbnb", "build": [] }
+]

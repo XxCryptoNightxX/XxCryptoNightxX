@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const sources = dirname(fileURLToPath(import.meta.url));
-const workspace = resolve(sources, '../..');
+const workspace = resolve(process.env.DEMO_SOURCE_ROOT ?? resolve(sources, '../..'));
 if (!process.argv[2]) throw new Error('Pass the path of the GitHub Pages checkout.');
 const output = resolve(process.argv[2]);
 const project = (...parts) => join(workspace, ...parts);
@@ -110,17 +110,11 @@ for (const product of products) {
   const image = product.image.split('/').at(-1);
   await cp(project('jungle-rails', 'db', 'seed_assets', image), page('jungle', 'images', image));
 }
-for (const [slug, title, body] of [
-  ['tinyapp', 'TinyApp', '<h1>TinyApp</h1><p>Create, edit, and try short links. They work only in the browser that created them.</p>' +
-    '<form id="create-link" class="bar panel"><label>Destination URL <input name="destination" type="url" placeholder="https://example.com/" required></label>' +
-    '<button>Shorten link</button></form><p id="feedback" role="status"></p><div class="bar"><h2>Your short links</h2>' +
-    '<button id="add-sample-links" type="button">Add sample links</button></div><ul class="links" id="links"></ul>'],
-  ['jungle', 'Jungle Rails', '<h1>Jungle Rails</h1><p>Browse the storefront and try checkout. Orders are saved in this browser and no payment is taken.</p>' +
-    '<div class="bar"><label>Category <select id="category"><option value="">All categories</option></select></label><a href="#cart-title">View cart</a></div>' +
-    '<p id="feedback" role="status"></p><div class="grid" id="products"></div><section aria-labelledby="cart-title"><h2 id="cart-title">Your cart</h2>' +
-    '<ul id="cart"></ul><p>Total <strong id="total"></strong></p><button id="checkout" type="button" disabled>Place demo order</button></section>' +
-    '<section><h2>Order history</h2><ul id="orders"></ul></section>'],
-]) {
-  await write(page(slug, 'index.html'), document(title, body, './demo.js'));
-  await cp(join(sources, slug + '.js'), page(slug, 'demo.js'));
-}
+await cp(project('tinyapp', 'demo'), page('tinyapp'), { recursive: true });
+const jungle = '<h1>Jungle Rails</h1><p>Browse the storefront and try checkout. Orders are saved in this browser and no payment is taken.</p>' +
+  '<div class="bar"><label>Category <select id="category"><option value="">All categories</option></select></label><a href="#cart-title">View cart</a></div>' +
+  '<p id="feedback" role="status"></p><div class="grid" id="products"></div><section aria-labelledby="cart-title"><h2 id="cart-title">Your cart</h2>' +
+  '<ul id="cart"></ul><p>Total <strong id="total"></strong></p><button id="checkout" type="button" disabled>Place demo order</button></section>' +
+  '<section><h2>Order history</h2><ul id="orders"></ul></section>';
+await write(page('jungle', 'index.html'), document('Jungle Rails', jungle, './demo.js'));
+await cp(join(sources, 'jungle.js'), page('jungle', 'demo.js'));

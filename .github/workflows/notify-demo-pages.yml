@@ -1,0 +1,33 @@
+name: Notify portfolio Pages
+
+on:
+  workflow_call:
+    secrets:
+      deploy_key:
+        required: true
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send the update to the portfolio repository
+        shell: bash
+        env:
+          DEMO_DEPLOY_KEY: ${{ secrets.deploy_key }}
+        run: |
+          test -n "$DEMO_DEPLOY_KEY"
+          key_file=$(mktemp)
+          hosts_file=$(mktemp)
+          trap 'rm -f "$key_file" "$hosts_file"' EXIT
+          printf '%s\n' "$DEMO_DEPLOY_KEY" > "$key_file"
+          chmod 600 "$key_file"
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$hosts_file"
+          export GIT_SSH_COMMAND="ssh -i $key_file -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$hosts_file"
+          git init --quiet
+          git remote add origin git@github.com:XxCryptoNightxX/XxCryptoNightxX.git
+          git fetch --quiet --depth=1 origin main
+          channel=${GITHUB_REPOSITORY#*/}
+          git push origin "FETCH_HEAD:refs/tags/demo-updates/$channel/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"

@@ -1,8 +1,7 @@
 # GitHub Pages demos
 
-The public demo site is built from the sibling project checkouts on the NUC. Scheduler and Quote Generator use their Vite production builds. LightBnB and Tweeter use their original frontends with browser storage in place of the server. Jungle Rails uses the original seed catalog and images in a browser storefront. TinyApp creates short links that resolve in the browser that created them. No demo takes payments or requires a real account.
+Push to a published branch listed in [sources.json](sources.json) to rebuild the six demos and Storybook. The source repository sends a notification and [Deploy portfolio demos](https://github.com/XxCryptoNightxX/XxCryptoNightxX/actions/workflows/deploy-demos.yml) builds the latest revision of each branch and publishes one GitHub Pages artifact. You can also run the deployment manually from that workflow, or choose a build-only run. The public `demo-build.json` records the source commits used in the deployment.
 
-1. Install dependencies in `react-scheduler-storybook`, `gary-app-preview`, `lightbnb`, and `tweeter` with `npm ci` if needed.
-2. Run `npm run build` in `react-scheduler-storybook` and `gary-app-preview`.
-3. Run `node demos/build.mjs ../github-demos-site` from the profile repository. The sibling `github-demos-site` checkout holds the generated `gh-pages` branch.
-4. Review the output and commit the generated files on `gh-pages`. GitHub Pages publishes that branch from its root.
+Scheduler and Quote Generator use their Vite builds. LightBnB and Tweeter use their frontends with browser storage. Jungle Rails uses the seed catalog and images in a browser storefront. TinyApp's browser edition lives in the TinyApp repository's `demo/` folder. Backend services are outside the GitHub Pages build.
+
+For a local build, run `node demos/checkout-sources.mjs /path/to/sources /path/to/demo-build.json` with Node.js 26 and npm available, then run `node demos/build.mjs /path/to/output` with `DEMO_SOURCE_ROOT` set to the cloned source directory. The GitHub workflow adds the compiled Storybook and copies the recovered curriculum from the `gh-pages` archive.
