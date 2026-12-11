@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title">
+  <title id="title">Guillaume Langelier</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="960" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101c2b"/>
+      <stop offset="1" stop-color="#153d43"/>
+    </linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" fill="none" stroke="#93e0d7" stroke-opacity=".18"/>
+    </pattern>
+    <clipPath id="edge"><rect width="960" height="236" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="url(#background)" d="M0 0h960v236H0z"/>
+    <path fill="url(#grid)" d="M644 0h316v236H644z"/>
+    <path d="M710 236v-30l60-60h64l105-105h21M758 236v-17l49-49h72l81-81M814 236v-18l26-26h70l50-50M685 145v-28l77-77h90l40-40"
+      fill="none" stroke="#7cddce" stroke-width="2" stroke-opacity=".68"/>
+    <circle cx="685" cy="145" r="5" fill="#a5eee0"/>
+    <circle cx="834" cy="146" r="5" fill="#ffca94"/>
+    <circle cx="762" cy="40" r="4" fill="#a5eee0"/>
+    <path d="M48 70h34" stroke="#ffca94" stroke-width="3" stroke-linecap="round"/>
+    <text x="98" y="76" fill="#bbefe7" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="600" letter-spacing="3">WEB DEVELOPMENT</text>
+    <text x="46" y="152" fill="#f6fafc" font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5">Guillaume Langelier</text>
+    <path d="M50 180h560" stroke="#a5eee0" stroke-opacity=".32"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<h1><img src="./assets/profile-header.svg" alt="Guillaume Langelier" width="960"></h1>
+
+I build web apps and write step-by-step guides that show how they work. I’m revisiting my Lighthouse Labs Web Development Bootcamp projects and turning them into runnable demos, isolated component examples, and build guides.
+
+[Explore the Storybook exercises](https://github.com/XxCryptoNightxX/react-scheduler/tree/storybook/course-exercises) · [Browse my bootcamp notes](https://github.com/XxCryptoNightxX/lighthouse-web-notes)
+
+## Featured projects
+
+| Project | What you can do |
+| --- | --- |
+| [Interview Scheduler](https://github.com/XxCryptoNightxX/react-scheduler) | Book and reschedule interviews, check weekly availability, and back up your schedule. |
+| [LightBnB](https://github.com/XxCryptoNightxX/LightBnB_WebApp) | Search vacation rentals, host a listing, book a stay, and leave a review. |
+| [Jungle Rails](https://github.com/XxCryptoNightxX/jungle-rails) | Browse a storefront, add products to your cart, and try a demo checkout. |
+| [Tweeter](https://github.com/XxCryptoNightxX/tweeter) | Publish short posts and follow a timeline that updates without a page reload. |
+| [TinyApp](https://github.com/XxCryptoNightxX/tinyapp) | Shorten links, manage them from your account, and see how often they’re visited. |
+| [Quote Generator](https://github.com/XxCryptoNightxX/quote-generator) | Discover quotes, copy favorites, and revisit your collection offline. |
+
+## Tools I use
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222)
+![React](https://img.shields.io/badge/React-173D4B?style=flat-square&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-32683B?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-222222?style=flat-square&logo=express&logoColor=white)
+![Ruby](https://img.shields.io/badge/Ruby-9B2528?style=flat-square&logo=ruby&logoColor=white)
+![Rails](https://img.shields.io/badge/Rails-A71930?style=flat-square&logo=rubyonrails&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-315A78?style=flat-square&logo=postgresql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-20516C?style=flat-square&logo=sqlite&logoColor=white)
+![Storybook](https://img.shields.io/badge/Storybook-9F275A?style=flat-square&logo=storybook&logoColor=white)
