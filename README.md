@@ -55,3 +55,6 @@ Green squares show GitHub activity. Purple squares are bonus food. Both make the
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake-dark.svg">
   <img src="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake.svg" alt="Animated snake eating green activity squares and purple demo bonus squares">
 </picture>
+
+<!-- Recolored from the GitHub Docs footer divider: https://docs.github.com/assets/images/site/footer-divider.png -->
+<img src="./assets/profile-footer-divider.png" alt="" width="960">
