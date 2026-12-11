@@ -1,27 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title">
   <title id="title">Guillaume Langelier</title>
   <style>
+    .packet, .node-flare, .terminal-ack, .relay-glow, .map-scan { opacity: 0; }
     .packet {
       --from: 100;
       --to: 0;
-      opacity: 0;
       stroke-dasharray: 4 3 1 92;
     }
     .return { --from: 0; --to: 100; }
-    .map-scan { opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
-      .packet { animation: packet-exchange var(--period) linear var(--phase) infinite; }
-      .map-scan { animation: map-scan 11s linear -3s infinite; }
+      .packet { animation: packet-exchange 10s linear var(--row-delay) infinite; }
+      .node-flare { animation: node-flare 10s linear var(--row-delay) infinite; }
+      .terminal-ack { animation: terminal-ack 10s linear var(--row-delay) infinite; }
+      .relay-glow { animation: relay-glow 10s ease-in-out infinite; }
+      .map-scan { animation: map-scan 10s linear infinite; }
+    }
+    /* The scan reaches the three node rows at about 18%, 44%, and 70%. */
+    @keyframes node-flare {
+      0%, 15%, 33%, 100% { opacity: 0; }
+      18%, 22% { opacity: 1; }
     }
     @keyframes packet-exchange {
-      0%, 10% { stroke-dashoffset: var(--from); opacity: 0; }
-      18%, 68% { opacity: .86; }
-      78%, 100% { stroke-dashoffset: var(--to); opacity: 0; }
+      0%, 19% { stroke-dashoffset: var(--from); opacity: 0; }
+      22%, 35% { opacity: .96; }
+      40%, 100% { stroke-dashoffset: var(--to); opacity: 0; }
+    }
+    @keyframes terminal-ack {
+      0%, 35%, 46%, 100% { opacity: 0; }
+      39%, 41% { opacity: .94; }
+    }
+    @keyframes relay-glow {
+      0%, 25%, 35%, 51%, 61%, 77%, 87%, 100% { opacity: 0; }
+      30%, 56%, 82% { opacity: .85; }
     }
     @keyframes map-scan {
-      0%, 12% { transform: translateY(0); opacity: 0; }
-      22%, 71% { opacity: .5; }
-      82%, 100% { transform: translateY(155px); opacity: 0; }
+      0%, 10% { transform: translateY(0); opacity: 0; }
+      16%, 74% { opacity: .66; }
+      78%, 100% { transform: translateY(171px); opacity: 0; }
     }
   </style>
   <defs>
@@ -36,6 +51,10 @@
     <linearGradient id="switch-face" x2="0" y2="1">
       <stop stop-color="#302126"/>
       <stop offset="1" stop-color="#171116"/>
+    </linearGradient>
+    <linearGradient id="scan-glow" x2="0" y2="1">
+      <stop stop-color="#ff555e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff555e" stop-opacity=".36"/>
     </linearGradient>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#a7a9ac" opacity=".24"/>
@@ -58,6 +77,16 @@
       <path d="M-7-11H7l4 4V7l-4 4H-7l-4-4V-7Z" fill="#1b1519" stroke="#b14b53" stroke-opacity=".8"/>
       <path d="M0-3l3 3-3 3-3-3Z" fill="currentColor"/>
     </g>
+    <g id="port-pair">
+      <circle cx="690" r="15" fill="none" stroke="#ff626d" stroke-width="1.6"/>
+      <circle cx="909" r="15" fill="none" stroke="#ff626d" stroke-width="1.6"/>
+      <circle cx="690" r="5" fill="#fff0ef"/>
+      <circle cx="909" r="5" fill="#fff0ef"/>
+    </g>
+    <g id="arrival">
+      <circle r="18" fill="none" stroke="#ffc0c1" stroke-width="1.2"/>
+      <circle r="5" fill="#fff8f7"/>
+    </g>
   </defs>
   <g clip-path="url(#edge)">
     <path fill="url(#background)" d="M0 0h960v236H0z"/>
@@ -76,7 +105,10 @@
         <path d="M647 76h40l26-24h31l24 21h79l30-13h54m-286 77h43l26-19h145l25 24h51m-291 20h53l25-17h146l31 17h37"/>
         <path d="M704 23v32l12 17v32m73-81v37l13 11m77-48v38l-20 19v27m-111 34v29l-17 17v26m67-43v26l-12 17m81-64v21l18 12v31"/>
       </g>
-      <path class="map-scan" d="M653 45h277" stroke="#ffe0e1" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <g class="map-scan">
+        <rect x="653" y="24" width="277" height="9" fill="url(#scan-glow)"/>
+        <path d="M653 33h277" stroke="#ffe0e1" stroke-width="1.3" stroke-dasharray="4 5"/>
+      </g>
     </g>
     <path d="M650 39V23h16m252 0h16v16m0 158v16h-16m-252 0h-16v-16" fill="none" stroke="#a7a9ac" stroke-width="1.2" opacity=".64"/>
 
@@ -89,29 +121,35 @@
       </g>
       <path d="M690 184v17h42l20-12h91l20 12h46v-17"
         stroke="#c76b72" stroke-width="1.25" stroke-dasharray="3 5" opacity=".42"/>
-      <g stroke-width="3">
-        <use href="#upper-link" class="packet" stroke="#ff4f58" style="--period: 7.8s; --phase: -2s"/>
-        <use href="#middle-link" class="packet return" stroke="#fff0ef" style="--period: 6.4s; --phase: -4s"/>
-        <use href="#lower-link" class="packet" stroke="#ff4f58" style="--period: 7s; --phase: -5.8s"/>
-        <use href="#outer-link" class="packet return" stroke="#ffe6e6" style="--period: 12s; --phase: -2.8s"/>
-      </g>
     </g>
 
     <g>
-      <path d="M770 80h60l11 11v54l-11 11h-60l-11-11V91Z" fill="#110e12" stroke="#922630" stroke-opacity=".8"/>
-      <path d="M772 87h56l6 6v50l-6 6h-56l-6-6V93Z" fill="url(#switch-face)" stroke="#f1454b" stroke-opacity=".75"/>
-      <path d="M776 106h12l22 24h14m-48 0h12l22-24h14" fill="none" stroke="#f8f8f8" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
-      <path d="m820 102 4 4-4 4m-40 16-4 4 4 4" fill="none" stroke="#ff5b62" stroke-opacity=".94"
-        stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M765 97h6m-6 21h6m-6 21h6m57-42h6m-6 21h6m-6 21h6" stroke="#ed6870" opacity=".75"/>
-      <circle cx="800" cy="118" r="3" fill="#ff555e"/>
+      <circle cx="800" cy="118" r="43" fill="#160f14" fill-opacity=".82" stroke="#b04149" stroke-dasharray="29 6 17 8" stroke-opacity=".8"/>
+      <circle cx="800" cy="118" r="35" fill="url(#switch-face)" fill-opacity=".72" stroke="#f1454b" stroke-opacity=".72"/>
+      <path d="M800 89v8m0 42v8m-29-29h8m42 0h8" stroke="#ef858a" stroke-linecap="round" opacity=".75"/>
+      <path d="m800 102 16 16-16 16-16-16Z" fill="#1b1016" stroke="#ed6870" stroke-width="1.5"/>
+      <path d="M792 118h16m-8-8v16" fill="none" stroke="#ffe1e2" stroke-width="1.5" stroke-linecap="round"/>
       <use href="#terminal" x="690" y="52" color="#ff5059"/>
       <use href="#terminal" x="690" y="118" color="#f8f8f8"/>
       <use href="#terminal" x="690" y="184" color="#ff5059"/>
       <use href="#terminal" x="909" y="52" color="#ff5059"/>
       <use href="#terminal" x="909" y="118" color="#f8f8f8"/>
       <use href="#terminal" x="909" y="184" color="#ff5059"/>
+    </g>
+
+    <g class="motion-overlay">
+      <circle class="relay-glow" cx="800" cy="118" r="39" fill="none" stroke="#ff646f" stroke-width="2" stroke-dasharray="12 7"/>
+      <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#upper-link" class="packet" stroke="#ff5862" style="--row-delay: 0s"/>
+        <use href="#middle-link" class="packet return" stroke="#fff0ef" style="--row-delay: 2.6s"/>
+        <use href="#lower-link" class="packet" stroke="#ff5862" style="--row-delay: 5.2s"/>
+      </g>
+      <use href="#port-pair" class="node-flare" y="52" style="--row-delay: 0s"/>
+      <use href="#port-pair" class="node-flare" y="118" style="--row-delay: 2.6s"/>
+      <use href="#port-pair" class="node-flare" y="184" style="--row-delay: 5.2s"/>
+      <use href="#arrival" class="terminal-ack" x="909" y="52" style="--row-delay: 0s"/>
+      <use href="#arrival" class="terminal-ack" x="690" y="118" style="--row-delay: 2.6s"/>
+      <use href="#arrival" class="terminal-ack" x="909" y="184" style="--row-delay: 5.2s"/>
     </g>
 
     <path d="M48 73l4-7h34l-4 7Z" fill="#ec0000"/>
