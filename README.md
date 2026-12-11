@@ -27,7 +27,20 @@ I build web apps and write step-by-step guides that show how they work. I’m re
 ![SQLite](https://img.shields.io/badge/SQLite-20516C?style=flat-square&logo=sqlite&logoColor=white)
 ![Storybook](https://img.shields.io/badge/Storybook-9F275A?style=flat-square&logo=storybook&logoColor=white)
 
-## Contribution snake
+## GitHub activity
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/profile-stats/stats-dark.svg">
+  <img src="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/profile-stats/stats-light.svg" alt="GitHub stats for Guillaume Langelier" width="380">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/profile-stats/languages-dark.svg">
+  <img src="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/profile-stats/languages-light.svg" alt="Most-used languages in my public repositories" width="380">
+</picture>
+</p>
+
+### Contribution snake
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake-dark.svg">
