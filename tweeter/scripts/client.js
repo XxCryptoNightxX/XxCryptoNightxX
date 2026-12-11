@@ -4,7 +4,12 @@ $(function () {
   const examples = [
     { author: 'Jordan Park', handle: 'jordanbuilds', minutes: 8, text: 'My first layout now works on my phone. Checking at a narrow width caught the bug.' },
     { author: 'Casey Chen', handle: 'caseydev', minutes: 35, text: 'Today’s win: the character counter and the server finally agree about emoji.' },
-    { author: 'Morgan Reed', handle: 'morganmakes', minutes: 72, text: 'I got the feed loading without a page refresh. Next up: checking what happens if the request fails.' }
+    { author: 'Morgan Reed', handle: 'morganmakes', minutes: 72, text: 'I got the feed loading without a page refresh. Next up: checking what happens if the request fails.' },
+    { author: 'Maya Desai', handle: 'mayamakes', minutes: 118, text: 'Practised my portfolio walkthrough today. Three minutes goes quickly when you explain the trade-offs.' },
+    { author: 'Lucas Tremblay', handle: 'lucaslearns', minutes: 184, text: 'Finally got the TinyApp redirect working. The visit counter was my favourite part to test.' },
+    { author: 'Amara Brooks', handle: 'amaracodes', minutes: 305, text: 'Our checkout flow now has a useful empty cart state. The before and after is worth a look.' },
+    { author: 'Sofia Laurent', handle: 'sofiasql', minutes: 490, text: 'Built a date filter for my rental search. Testing two overlapping bookings caught a mistake in my query.' },
+    { author: 'Eli Dubois', handle: 'elidev', minutes: 1370, text: 'Tomorrow’s study session: pair on a JavaScript exercise, then trade feedback on our project READMEs.' },
   ];
   const $form = $('#post-form');
   const $text = $form.find('[name="text"]');
@@ -104,8 +109,7 @@ $(function () {
   $text.on('input', countCharacters);
   $toggle.on('click', () => setComposer($compose.prop('hidden')));
   $('#edit-profile').on('click', () => setComposer(true, $author));
-  $exampleToggle.on('click', () => {
-    const opening = $examples.prop('hidden');
+  function showExamples(opening) {
     if (opening) {
       const now = Date.now();
       $('#sample-feed').empty().append(examples.map(example =>
@@ -114,7 +118,9 @@ $(function () {
     }
     $examples.prop('hidden', !opening);
     $exampleToggle.attr('aria-expanded', String(opening)).text(opening ? 'Hide sample posts' : 'Show sample posts');
-  });
+  }
+  $exampleToggle.on('click', () => showExamples($examples.prop('hidden')));
+  if ($examples.is('[data-show-on-load]')) showExamples(true);
   $('#refresh').on('click', loadTimeline);
   $form.on('submit', event => {
     event.preventDefault();
