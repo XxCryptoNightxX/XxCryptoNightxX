@@ -1,15 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title">
   <title id="title">Guillaume Langelier</title>
   <style>
-    .circuit-signal { opacity: 0; }
-    @media (prefers-reduced-motion: no-preference) {
-      .circuit-signal { animation: circuit-signal 10s linear infinite; }
+    .packet {
+      --from: 100;
+      --to: 0;
+      opacity: 0;
+      stroke-dasharray: 4 3 1 92;
     }
-    @keyframes circuit-signal {
-      0%, 8% { stroke-dashoffset: 100; opacity: 0; }
-      20% { opacity: .8; }
-      58% { opacity: .8; }
-      68%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    .return { --from: 0; --to: 100; }
+    @media (prefers-reduced-motion: no-preference) {
+      .packet { animation: packet-exchange var(--period) linear var(--phase) infinite; }
+    }
+    @keyframes packet-exchange {
+      0%, 10% { stroke-dashoffset: var(--from); opacity: 0; }
+      18%, 68% { opacity: .86; }
+      78%, 100% { stroke-dashoffset: var(--to); opacity: 0; }
     }
   </style>
   <defs>
@@ -17,21 +22,75 @@
       <stop stop-color="#101c2b"/>
       <stop offset="1" stop-color="#153d43"/>
     </linearGradient>
-    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
-      <path d="M26 0H0V26" fill="none" stroke="#93e0d7" stroke-opacity=".18"/>
+    <radialGradient id="network-glow" cx="806" cy="118" r="178" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3ba398" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#3ba398" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="switch-face" x2="0" y2="1">
+      <stop stop-color="#24545a"/>
+      <stop offset="1" stop-color="#142934"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#a5eee0" opacity=".22"/>
     </pattern>
+    <linearGradient id="grid-fade" x1="0" x2="1">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".45"/>
+    </linearGradient>
+    <mask id="network-grid">
+      <rect x="640" width="320" height="236" fill="url(#grid-fade)"/>
+    </mask>
     <clipPath id="edge"><rect width="960" height="236" rx="18"/></clipPath>
+    <path id="upper-link" d="M690 52h36l40 44h79l39-44h25" pathLength="100"/>
+    <path id="middle-link" d="M690 118h219" pathLength="100"/>
+    <path id="lower-link" d="M690 184h36l40-44h79l39 44h25" pathLength="100"/>
+    <path id="outer-link" d="M690 52v-18h43l20 12h93l20-12h43v18" pathLength="100"/>
+    <g id="terminal">
+      <circle r="12" fill="#17353e" stroke="#62b6af" stroke-opacity=".68"/>
+      <circle r="5" fill="currentColor"/>
+      <path d="M-3 0h6" stroke="#142934" stroke-width="1.25" stroke-linecap="round"/>
+    </g>
   </defs>
   <g clip-path="url(#edge)">
     <path fill="url(#background)" d="M0 0h960v236H0z"/>
-    <path fill="url(#grid)" d="M644 0h316v236H644z"/>
-    <path d="M710 236v-30l60-60h64l105-105h21M758 236v-17l49-49h72l81-81M814 236v-18l26-26h70l50-50M685 145v-28l77-77h90l40-40"
-      fill="none" stroke="#7cddce" stroke-width="2" stroke-opacity=".68"/>
-    <path class="circuit-signal" d="M710 236v-30l60-60h64l105-105h21" pathLength="100"
-      fill="none" stroke="#bbefe7" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 91"/>
-    <circle cx="685" cy="145" r="5" fill="#a5eee0"/>
-    <circle cx="834" cy="146" r="5" fill="#ffca94"/>
-    <circle cx="762" cy="40" r="4" fill="#a5eee0"/>
+    <path fill="url(#network-glow)" d="M632 0h328v236H632z"/>
+    <path fill="url(#grid)" mask="url(#network-grid)" d="M640 0h320v236H640z"/>
+
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#73c7bd" stroke-width="1.6" opacity=".56">
+        <use href="#upper-link"/>
+        <use href="#middle-link"/>
+        <use href="#lower-link"/>
+        <use href="#outer-link" opacity=".45" stroke-dasharray="1 2"/>
+      </g>
+      <path d="M690 184v17h42l20-12h91l20 12h46v-17"
+        stroke="#73c7bd" stroke-width="1.25" stroke-dasharray="3 5" opacity=".32"/>
+      <g stroke-width="3">
+        <use href="#upper-link" class="packet" stroke="#c1fff1" style="--period: 7.8s; --phase: -2s"/>
+        <use href="#middle-link" class="packet return" stroke="#ffca94" style="--period: 6.4s; --phase: -4s"/>
+        <use href="#lower-link" class="packet" stroke="#a5eee0" style="--period: 7s; --phase: -5.8s"/>
+        <use href="#outer-link" class="packet return" stroke="#a5eee0" style="--period: 12s; --phase: -2.8s"/>
+      </g>
+    </g>
+
+    <g>
+      <rect x="757" y="78" width="86" height="80" rx="17" fill="#102531" stroke="#397b79" stroke-opacity=".65"/>
+      <rect x="763" y="84" width="74" height="68" rx="12" fill="url(#switch-face)" stroke="#8bd9cc" stroke-opacity=".62"/>
+      <path d="M776 106h12l22 24h14m-48 0h12l22-24h14" fill="none" stroke="#acf2e4" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+      <path d="m820 102 4 4-4 4m-40 16-4 4 4 4" fill="none" stroke="#ffca94" stroke-opacity=".94"
+        stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M765 97h6m-6 21h6m-6 21h6m57-42h6m-6 21h6m-6 21h6" stroke="#70b8ad" opacity=".62"/>
+      <circle cx="800" cy="118" r="3" fill="#bff5e7"/>
+      <use href="#terminal" x="690" y="52" color="#a5eee0"/>
+      <use href="#terminal" x="690" y="118" color="#ffca94"/>
+      <use href="#terminal" x="690" y="184" color="#a5eee0"/>
+      <use href="#terminal" x="909" y="52" color="#a5eee0"/>
+      <use href="#terminal" x="909" y="118" color="#ffca94"/>
+      <use href="#terminal" x="909" y="184" color="#a5eee0"/>
+    </g>
+
     <path d="M48 70h34" stroke="#ffca94" stroke-width="3" stroke-linecap="round"/>
     <text x="98" y="76" fill="#bbefe7" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="600" letter-spacing="3">WEB DEVELOPMENT</text>
     <text x="46" y="152" fill="#f6fafc" font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5">Guillaume Langelier</text>
