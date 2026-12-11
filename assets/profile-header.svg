@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title">
   <title id="title">Guillaume Langelier</title>
   <style>
-    .signal, .contact { opacity: 0; }
+    .signal, .contact, .grid-patch { opacity: 0; }
+    .grid-flicker { display: none; }
     .signal { stroke-dasharray: 9 3 2 86; }
 
     @media (prefers-reduced-motion: no-preference) {
       .scene { animation: drift 12s ease-in-out infinite; }
+      .grid-flicker { display: inline; }
+      .grid-patch { animation: grid-flicker var(--period) linear var(--phase) infinite; }
       .signal { animation: transfer 12s linear var(--delay) infinite; }
       .contact { animation: contact 12s ease-out var(--delay) infinite; }
     }
@@ -13,6 +16,12 @@
     @keyframes drift {
       0%, 100% { transform: translate(0, 0); }
       50% { transform: translate(-5px, 3px); }
+    }
+
+    @keyframes grid-flicker {
+      0%, 9%, 13%, 21%, 25%, 46%, 50%, 69%, 73%, 100% { opacity: 0; }
+      10%, 47%, 70% { opacity: .88; }
+      22% { opacity: .5; }
     }
 
     @keyframes transfer {
@@ -82,6 +91,26 @@
             stroke-opacity=".56" stroke-width="1.2"/>
           <path d="M613 139l244 117M641 125l274 131M669 112l300 144M697 99l290 139M725 85l262 126M753 72l234 112M781 59l206 99"
             stroke-opacity=".52" stroke-width="1.1"/>
+
+          <!-- Separate periods and phases keep the small grid patches out of sync. -->
+          <g class="grid-flicker" fill="#f04472" fill-opacity=".15" stroke="#ff6684" stroke-width="1.35">
+            <path class="grid-patch" style="--period: 7s; --phase: -4.9s" d="M640 125l27-13 27 13-27 13Z"/>
+            <path class="grid-patch" style="--period: 11s; --phase: -2.4s" d="M724 86l27-13 27 13-27 13Z"/>
+            <g class="grid-patch" style="--period: 13s; --phase: -5.4s">
+              <path d="M807 98l27-13 27 13-27 13Z"/>
+              <path d="M807 98V79l27-13 27 13v19m-27 13V92l-27-13m27 13 27-13m-27-13v19"
+                fill="none" stroke="#ffd0d9" stroke-width=".8"/>
+              <circle cx="834" cy="66" r="1.35" fill="#fff2f4" fill-opacity="1" stroke="none"/>
+            </g>
+            <path class="grid-patch" style="--period: 17s; --phase: -9.2s" d="M888 111l27-13 27 13-27 13Z"/>
+            <path class="grid-patch" style="--period: 19s; --phase: -8.7s" d="M804 204l27-13 27 13-27 13Z"/>
+            <g class="grid-patch" style="--period: 23s; --phase: -5.3s">
+              <path d="M914 203l27-13 27 13-27 13Z"/>
+              <path d="M914 203v-12l27-13 27 13m-27-13v12m0 26v-12l-27-13"
+                fill="none" stroke="#ffd0d9" stroke-width=".8"/>
+              <circle cx="914" cy="191" r="1.35" fill="#fff2f4" fill-opacity="1" stroke="none"/>
+            </g>
+          </g>
         </g>
 
         <g fill="#0a0a0c" stroke="#3e4046" stroke-width=".9" stroke-linejoin="round">
