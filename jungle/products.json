@@ -1,0 +1,164 @@
+[
+  {
+    "id": "1",
+    "category": "Plants",
+    "name": "Houseplant",
+    "description": "An easy-care plant for a bright corner.",
+    "image": "./images/plante_1.jpg",
+    "price": 2499,
+    "quantity": 10
+  },
+  {
+    "id": "2",
+    "category": "Plants",
+    "name": "Desk plant",
+    "description": "Bring a little greenery to your workspace.",
+    "image": "./images/plante_2.jpg",
+    "price": 1899,
+    "quantity": 8
+  },
+  {
+    "id": "3",
+    "category": "Furniture",
+    "name": "Accent chair",
+    "description": "A compact chair for a quieter corner of the room.",
+    "image": "./images/furniture1.jpg",
+    "price": 15999,
+    "quantity": 4
+  },
+  {
+    "id": "4",
+    "category": "Electronics",
+    "name": "Desktop accessory",
+    "description": "A practical addition to your everyday setup.",
+    "image": "./images/electronics1.jpg",
+    "price": 5999,
+    "quantity": 7
+  },
+  {
+    "id": "5",
+    "category": "Apparel",
+    "name": "Everyday wear",
+    "description": "An easy piece to add to your daily rotation.",
+    "image": "./images/apparel1.jpg",
+    "price": 3499,
+    "quantity": 15
+  },
+  {
+    "id": "6",
+    "category": "Plants",
+    "name": "Variegated Snake Plant",
+    "description": "Upright leaves with pale edges make a good fit for a narrow shelf. Let the soil dry before watering.",
+    "image": "./images/catalog-snake-plant.jpg",
+    "price": 2999,
+    "quantity": 12
+  },
+  {
+    "id": "7",
+    "category": "Plants",
+    "name": "Terracotta Monstera",
+    "description": "Broad split leaves spill over an earthy clay pot. Give it bright, indirect light and room for the next leaf to unfurl.",
+    "image": "./images/catalog-terracotta-monstera.jpg",
+    "price": 4499,
+    "quantity": 7
+  },
+  {
+    "id": "8",
+    "category": "Plants",
+    "name": "Tabletop Succulent Garden",
+    "description": "A small white bowl of sculptural greenery for a sunny sill. Its low profile leaves plenty of space on a coffee table.",
+    "image": "./images/catalog-succulent-garden.jpg",
+    "price": 2199,
+    "quantity": 14
+  },
+  {
+    "id": "9",
+    "category": "Plants",
+    "name": "Windowsill Planter Set",
+    "description": "A mix of small pots for your cuttings, kitchen herbs, and the plants you keep meaning to repot. Line them up in the window or split them between rooms.",
+    "image": "./images/catalog-windowsill-planters.jpg",
+    "price": 3299,
+    "quantity": 9
+  },
+  {
+    "id": "10",
+    "category": "Furniture",
+    "name": "Woven Reading Chair",
+    "description": "A woven seat with a relaxed back and room for your favourite cushion. Pull it up to a window or use it to finish a quiet corner.",
+    "image": "./images/catalog-woven-reading-chair.jpg",
+    "price": 18999,
+    "quantity": 4
+  },
+  {
+    "id": "11",
+    "category": "Furniture",
+    "name": "Arched Side Table",
+    "description": "A compact wooden table with an arched opening. The top has room for a lamp and a mug, with space below for your current reads.",
+    "image": "./images/catalog-arch-side-table.jpg",
+    "price": 8499,
+    "quantity": 6
+  },
+  {
+    "id": "12",
+    "category": "Furniture",
+    "name": "Wooden Plant Stand",
+    "description": "A sturdy, low wooden stand that gives a trailing plant room to hang. Its small footprint fits beside a sofa or at the end of a hall.",
+    "image": "./images/catalog-wooden-plant-stand.jpg",
+    "price": 3999,
+    "quantity": 8
+  },
+  {
+    "id": "13",
+    "category": "Electronics",
+    "name": "Studio Headphones",
+    "description": "Cushioned over-ear headphones for a focused work session or a late-night album. The understated black finish suits a tidy desktop.",
+    "image": "./images/catalog-studio-headphones.jpg",
+    "price": 8999,
+    "quantity": 10
+  },
+  {
+    "id": "14",
+    "category": "Electronics",
+    "name": "Compact Desk Keyboard",
+    "description": "A compact mechanical keyboard with light keys and a warm wood-tone base. The small layout frees up room for a mouse and a notebook.",
+    "image": "./images/catalog-compact-desk-keyboard.jpg",
+    "price": 6499,
+    "quantity": 11
+  },
+  {
+    "id": "15",
+    "category": "Electronics",
+    "name": "Portable Desk Speaker",
+    "description": "A small speaker for a podcast while you work or a playlist while you make dinner. Tuck it on a bookshelf when you want your desk clear.",
+    "image": "./images/catalog-portable-desk-speaker.jpg",
+    "price": 5499,
+    "quantity": 9
+  },
+  {
+    "id": "16",
+    "category": "Apparel",
+    "name": "Canvas Market Tote",
+    "description": "An everyday canvas bag for produce, library books, or a spare sweater. Fold it flat and keep it handy for unplanned stops.",
+    "image": "./images/catalog-canvas-market-tote.jpg",
+    "price": 1999,
+    "quantity": 18
+  },
+  {
+    "id": "17",
+    "category": "Apparel",
+    "name": "Cloud Knit Pullover",
+    "description": "A cream knit with a relaxed shape for cool mornings. Wear it over a collared shirt or keep it by the door for a late walk.",
+    "image": "./images/catalog-cloud-knit-pullover.jpg",
+    "price": 5499,
+    "quantity": 7
+  },
+  {
+    "id": "18",
+    "category": "Apparel",
+    "name": "Ribbed Beanie",
+    "description": "A soft grey beanie with a fold-over cuff. Slip it in a coat pocket for the first cold stretch of the commute.",
+    "image": "./images/catalog-ribbed-beanie.jpg",
+    "price": 2299,
+    "quantity": 13
+  }
+]

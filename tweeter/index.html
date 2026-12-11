@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tweeter</title>
+  <link href="./styles/timeline.css" rel="stylesheet">
+  <script defer src="./vendor/jquery.js"></script>
+  <script defer src="./demo.js"></script>
+  <script defer src="./scripts/client.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap"><a href="./">Tweeter</a><button id="toggle-composer" type="button" aria-expanded="true" aria-controls="compose">Write a post</button></div></header>
+  <p class="wrap">Browser demo. Posts and your posting profile stay on this device. <a href="../">All demos</a></p>
+  <main class="wrap page-grid">
+    <aside class="panel profile-panel" aria-labelledby="profile-heading">
+      <div class="profile-cover"><span class="avatar profile-avatar" id="profile-avatar" aria-hidden="true">G</span></div>
+      <div class="profile-details">
+        <h2 id="profile-heading">Posting profile</h2>
+        <p id="profile-name">Guest</p>
+        <p class="handle" id="profile-handle" hidden></p>
+        <button class="secondary" type="button" id="edit-profile">Edit posting profile</button>
+      </div>
+    </aside>
+    <div class="feed">
+      <section class="panel" id="compose" aria-labelledby="compose-heading">
+        <h1 id="compose-heading">Write a post</h1>
+        <form id="post-form">
+          <div class="identity">
+            <label>Display name <input name="author" maxlength="36" placeholder="Guest"></label>
+            <label>Handle <input name="handle" maxlength="21" placeholder="@guest" autocapitalize="none"></label>
+          </div>
+          <label>Post <textarea name="text" rows="3" required aria-describedby="counter"></textarea></label>
+          <div class="controls"><span id="counter">140 characters left</span><button type="submit">Post</button></div>
+          <p id="publish-error" role="alert" hidden></p>
+        </form>
+      </section>
+      <section aria-labelledby="timeline-heading">
+        <div class="timeline-header">
+          <h2 id="timeline-heading">Timeline</h2>
+          <div class="timeline-actions">
+            <button class="secondary" type="button" id="refresh">Refresh</button>
+            <button class="secondary" type="button" id="toggle-examples" aria-expanded="false" aria-controls="example-posts">Show sample posts</button>
+          </div>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="tweets-container" aria-busy="false"></div>
+      </section>
+      <section id="example-posts" aria-labelledby="examples-heading" hidden>
+        <h2 id="examples-heading">Sample posts</h2>
+        <p>Example posts for exploring the layout.</p>
+        <div id="sample-feed"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
