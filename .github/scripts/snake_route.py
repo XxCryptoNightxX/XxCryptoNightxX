@@ -15,6 +15,38 @@ def scatter_bonus_cells(empty_cells, width, limit, random):
     return set(interleaved[:limit])
 
 
+def schedule_powerups(route, food, bonuses):
+    """Return the real bite times and the bonus squares pulled by magnets."""
+    bite_times = {cell: step for step, cell in enumerate(route) if cell in food}
+    ordered_bonus = sorted(bonuses, key=bite_times.get)
+    count = min(6, len(ordered_bonus))
+    powers = {
+        ordered_bonus[(index + 1) * len(ordered_bonus) // (count + 1)]: (
+            "magnet" if index % 2 == 0 else "growth"
+        )
+        for index in range(count)
+    }
+    pulls = {}
+    for magnet, power in powers.items():
+        if power != "magnet":
+            continue
+        step = bite_times[magnet]
+        nearby = sorted(
+            (cell for cell in bonuses - powers.keys() - pulls.keys() if bite_times[cell] > step + 5),
+            key=lambda cell: (
+                abs(cell[0] - magnet[0]) + abs(cell[1] - magnet[1]),
+                bite_times[cell],
+            ),
+        )
+        for offset, cell in enumerate(nearby[:2], start=3):
+            if abs(cell[0] - magnet[0]) + abs(cell[1] - magnet[1]) > 9:
+                break
+            arrival = step + offset
+            pulls[cell] = (step, arrival, route[arrival])
+            bite_times[cell] = arrival
+    return bite_times, powers, pulls
+
+
 def winding_cycle(width, height, seed):
     # Each 2×2 block starts as a loop. Joining loops along a spanning tree
     # makes one larger loop without reusing any position.

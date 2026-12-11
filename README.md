@@ -49,7 +49,7 @@ Demo activity is saved in your browser. TinyApp short links work in the browser 
 
 ### Contribution snake
 
-Green squares combine my public GitHub activity since 2018 by month and day. Purple squares are demo bonus food. Both make the snake grow and fill the green progress bar.
+Green squares combine my public GitHub activity since 2018 by month and day. The game adds purple snacks, cyan magnets that pull snacks in, and gold squares that add two segments. Every square eaten advances the progress bar.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake-dark.svg">

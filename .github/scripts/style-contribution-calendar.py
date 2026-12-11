@@ -7,7 +7,7 @@ import os
 from xml.etree import ElementTree as ET
 
 from github_calendar import public_history
-from snake_render import CELL_SIZE, SVG, add_element, render_snake
+from snake_render import CELL_SIZE, POWER_COLORS, SVG, add_element, render_snake
 
 ET.register_namespace("", SVG)
 
@@ -28,7 +28,7 @@ def style_calendar(path, activity, text_color, bonus_color, snake_color, border_
         "viewBox": f"-54 -32 {width} {height}", "width": str(width), "height": str(height),
     })
     add_element(root, "desc").text = (
-        "Public GitHub contribution levels by month and day across years, with purple demo food."
+        "Public GitHub contribution levels by month and day across years, with demo food and arcade power-ups."
     )
     colors = [f"--c{level}:{color}" for level, color in enumerate(palette)]
     colors.extend((f"--ce:{palette[0]}", f"--cb:{border_color}", f"--cs:{snake_color}"))
@@ -51,8 +51,8 @@ def style_calendar(path, activity, text_color, bonus_color, snake_color, border_
     snake_styles, bonus_count = render_snake(root, cells, rows, bonus_color)
     add_element(root, "style").text = snake_styles + """
       @media (prefers-reduced-motion: reduce) {
-        .c { animation: none !important; }
-        .s, .progress { display: none; }
+        .c, .power-symbol { animation: none !important; }
+        .s, .progress, .pull, .power-pulse { display: none; }
       }
     """
 
@@ -75,6 +75,10 @@ def style_calendar(path, activity, text_color, bonus_color, snake_color, border_
     if bonus_count:
         add_element(labels, "rect", x="2", y=str(legend_y - 10), width="12", height="12", rx="2", fill=bonus_color)
         add_element(labels, "text", x="22", y=str(legend_y)).text = "Demo bonus squares"
+        for x, power, label in ((156, "magnet", "Magnet"), (235, "growth", "Double growth")):
+            add_element(labels, "rect", x=str(x), y=str(legend_y - 10), width="12", height="12",
+                        rx="2", fill=POWER_COLORS[power])
+            add_element(labels, "text", x=str(x + 18), y=str(legend_y)).text = label
     ET.ElementTree(root).write(path, encoding="utf-8")
 
 
