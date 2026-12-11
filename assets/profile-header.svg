@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title">
   <title id="title">Guillaume Langelier</title>
+  <style>
+    .circuit-signal { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .circuit-signal { animation: circuit-signal 10s linear infinite; }
+    }
+    @keyframes circuit-signal {
+      0%, 8% { stroke-dashoffset: 100; opacity: 0; }
+      20% { opacity: .8; }
+      58% { opacity: .8; }
+      68%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+  </style>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="960" y2="236" gradientUnits="userSpaceOnUse">
       <stop stop-color="#101c2b"/>
@@ -15,6 +27,8 @@
     <path fill="url(#grid)" d="M644 0h316v236H644z"/>
     <path d="M710 236v-30l60-60h64l105-105h21M758 236v-17l49-49h72l81-81M814 236v-18l26-26h70l50-50M685 145v-28l77-77h90l40-40"
       fill="none" stroke="#7cddce" stroke-width="2" stroke-opacity=".68"/>
+    <path class="circuit-signal" d="M710 236v-30l60-60h64l105-105h21" pathLength="100"
+      fill="none" stroke="#bbefe7" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 91"/>
     <circle cx="685" cy="145" r="5" fill="#a5eee0"/>
     <circle cx="834" cy="146" r="5" fill="#ffca94"/>
     <circle cx="762" cy="40" r="4" fill="#a5eee0"/>

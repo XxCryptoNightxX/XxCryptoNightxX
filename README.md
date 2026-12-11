@@ -2,9 +2,11 @@
 
 I build web apps and write step-by-step guides that show how they work. I’m revisiting my Lighthouse Labs Web Development Bootcamp projects and turning them into runnable demos, isolated component examples, and build guides.
 
-[Explore the live Storybook](https://xxcryptonightxx.github.io/XxCryptoNightxX/storybook/?path=/story/web-development-projects--catalog) · [Browse my bootcamp notes](https://github.com/XxCryptoNightxX/lighthouse-web-notes) · [Original Lighthouse Labs curriculum (PDF)](https://xxcryptonightxx.github.io/XxCryptoNightxX/resources/lighthouse-labs-web-development-curriculum.pdf)
+[Explore the live Storybook](https://xxcryptonightxx.github.io/XxCryptoNightxX/storybook/?path=/story/web-development-projects--catalog) · [Browse my bootcamp notes](https://github.com/XxCryptoNightxX/lighthouse-web-notes) · [Original Lighthouse Labs curriculum (PDF)](https://xxcryptonightxx.github.io/XxCryptoNightxX/resources/lighthouse-labs-web-development-curriculum.pdf) · [Connect on LinkedIn](https://ca.linkedin.com/in/langelierg/en)
 
 ## Featured projects
+
+[![Live demos deployment status](https://github.com/XxCryptoNightxX/XxCryptoNightxX/actions/workflows/deploy-demos.yml/badge.svg?branch=main)](https://github.com/XxCryptoNightxX/XxCryptoNightxX/actions/workflows/deploy-demos.yml?query=branch%3Amain+is%3Asuccess)
 
 | Project | What you can do | Live demo |
 | --- | --- | --- |
