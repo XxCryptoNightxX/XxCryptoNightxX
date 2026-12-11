@@ -2,7 +2,7 @@
 
 I build web apps and write step-by-step guides that show how they work. I’m revisiting my Lighthouse Labs Web Development Bootcamp projects and turning them into runnable demos, isolated component examples, and build guides.
 
-[Explore the Storybook exercises](https://github.com/XxCryptoNightxX/react-scheduler/tree/storybook/course-exercises) · [Browse my bootcamp notes](https://github.com/XxCryptoNightxX/lighthouse-web-notes)
+[Explore the live Storybook](https://xxcryptonightxx.github.io/XxCryptoNightxX/storybook/?path=/story/web-development-projects--catalog) · [Browse my bootcamp notes](https://github.com/XxCryptoNightxX/lighthouse-web-notes)
 
 ## Featured projects
 
