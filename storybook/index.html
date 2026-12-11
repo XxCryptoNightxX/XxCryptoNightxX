@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <title>storybook - Storybook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    
+    <style>
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-regular.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-italic.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-bold.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: italic;
+        font-weight: 700;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-bold-italic.woff2') format('woff2');
+      }
+    </style>
+
+    <link href="./sb-manager/runtime.js" rel="modulepreload" />
+
+    
+    <link href="./sb-addons/storybook-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-react-docs-1/register-print-hole-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/docs-2/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/a11y-3/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/vitest-4/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/themes-5/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/links-6/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/designs-7/register-panel-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/onboarding-8/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-9/manager-bundle.js" rel="modulepreload" />
+      <style>
+  body {
+    background:
+      radial-gradient(ellipse at 0 12%, #b9ddfc 0%, transparent 50%),
+      radial-gradient(ellipse at 76% 0, #cfc5ff 0%, transparent 44%),
+      #eaf2fb;
+  }
+
+  body .sidebar-container,
+  body [aria-label="Navigation controls"],
+  body [data-testid="sb-preview-toolbar"] {
+    background: #eaf1fa;
+    background-clip: padding-box;
+    box-shadow: inset 0 1px 0 #fff, 0 4px 16px #233c6220;
+  }
+
+  [role="dialog"][aria-label="Storybook menu"] > div:has([data-radix-scroll-area-viewport]),
+  body > div:has(> [role="listbox"]:is([aria-label="Preview background"], [aria-label="Vision filter"])) {
+    background-color: #fff;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    body .sidebar-container,
+    body [aria-label="Navigation controls"],
+    body [data-testid="sb-preview-toolbar"] {
+      background-color: rgb(250 253 255 / 67%);
+      backdrop-filter: blur(14px) saturate(1.3);
+    }
+
+    body .sidebar-container,
+    body [aria-label="Navigation controls"] {
+      background-image: linear-gradient(155deg, #c1ddfc91, transparent 50%, #d5cff962);
+    }
+
+    body [data-testid="sb-preview-toolbar"] {
+      background-image: linear-gradient(110deg, #c5defa80, #f6faff40 46%, #d7d0f988);
+    }
+  }
+
+  .sidebar-container :is(a, button):focus-visible,
+  [aria-label="Navigation controls"] :is(a, button):focus-visible,
+  [data-testid="sb-preview-toolbar"] :is(a, button):focus-visible {
+    outline: 2px solid #174b95;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    body { background: #eaf1fa; }
+    body .sidebar-container,
+    body [aria-label="Navigation controls"],
+    body [data-testid="sb-preview-toolbar"] {
+      background-color: #eaf1fa;
+      background-image: none;
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .sidebar-container :is(a, button):focus-visible,
+    [aria-label="Navigation controls"] :is(a, button):focus-visible,
+    [data-testid="sb-preview-toolbar"] :is(a, button):focus-visible {
+      outline-color: Highlight;
+    }
+  }
+</style>
+ 
+
+    <style>
+      #storybook-root[hidden] {
+        display: none !important;
+      }
+    </style>
+
+    
+  </head>
+  <body>
+    <div id="root"></div>
+
+    
+    <script>
+      
+        
+          window['FEATURES'] = {
+  "actions": true,
+  "babelRemoveBugfixes": false,
+  "backgrounds": true,
+  "componentsManifest": true,
+  "experimentalChunkedPreviewRuntime": false,
+  "experimentalLiveServerSnippets": true,
+  "controls": true,
+  "docgenServer": true,
+  "highlight": true,
+  "interactions": true,
+  "measure": true,
+  "outline": true,
+  "menuOnboardingChecklist": true,
+  "sidebarOnboardingChecklist": true,
+  "viewport": true
+};
+        
+      
+        
+          window['REFS'] = {};
+        
+      
+        
+          window['LOGLEVEL'] = "info";
+        
+      
+        
+          window['DOCS_OPTIONS'] = {
+  "defaultName": "Docs"
+};
+        
+      
+        
+          window['CONFIG_TYPE'] = "PRODUCTION";
+        
+      
+        
+          window['DOCGEN_STORY_PREPARED'] = false;
+        
+      
+        
+      
+        
+          window['TAGS_OPTIONS'] = {};
+        
+      
+        
+          window['STORYBOOK_BUILDER'] = "vite";
+        
+      
+        
+          window['STORYBOOK_FRAMEWORK'] = "react-vite";
+        
+      
+        
+          window['STORYBOOK_RENDERER'] = "react";
+        
+      
+        
+      
+    </script>
+    
+
+    <script type="module">
+      import './sb-manager/globals-runtime.js';
+
+      
+        import './sb-addons/storybook-core-server-presets-0/common-manager-bundle.js';
+      
+        import './sb-addons/storybook-react-docs-1/register-print-hole-bundle.js';
+      
+        import './sb-addons/docs-2/manager-bundle.js';
+      
+        import './sb-addons/a11y-3/manager-bundle.js';
+      
+        import './sb-addons/vitest-4/manager-bundle.js';
+      
+        import './sb-addons/themes-5/manager-bundle.js';
+      
+        import './sb-addons/links-6/manager-bundle.js';
+      
+        import './sb-addons/designs-7/register-panel-bundle.js';
+      
+        import './sb-addons/onboarding-8/manager-bundle.js';
+      
+        import './sb-addons/storybook-9/manager-bundle.js';
+      
+
+      import './sb-manager/runtime.js';
+    </script>
+  </body>
+</html>

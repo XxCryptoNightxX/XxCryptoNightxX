@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "components": {
+    "web-development-projects": {
+      "id": "web-development-projects",
+      "name": "Projects",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-development-projects.json#/components/web-development-projects"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-development-projects.json#/components/web-development-projects"
+      }
+    },
+    "scheduler-button": {
+      "id": "scheduler-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/scheduler-button.json#/components/scheduler-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/scheduler-button.json#/components/scheduler-button"
+      }
+    },
+    "scheduler-day-list-item": {
+      "id": "scheduler-day-list-item",
+      "name": "DayListItem",
+      "docgen": {
+        "$ref": "../services/core/docgen/scheduler-day-list-item.json#/components/scheduler-day-list-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/scheduler-day-list-item.json#/components/scheduler-day-list-item"
+      }
+    },
+    "scheduler-week-navigation": {
+      "id": "scheduler-week-navigation",
+      "name": "DayList",
+      "docgen": {
+        "$ref": "../services/core/docgen/scheduler-week-navigation.json#/components/scheduler-week-navigation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/scheduler-week-navigation.json#/components/scheduler-week-navigation"
+      }
+    },
+    "scheduler-appointment": {
+      "id": "scheduler-appointment",
+      "name": "Appointment",
+      "docgen": {
+        "$ref": "../services/core/docgen/scheduler-appointment.json#/components/scheduler-appointment"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/scheduler-appointment.json#/components/scheduler-appointment"
+      }
+    },
+    "components-quote-generator": {
+      "id": "components-quote-generator",
+      "name": "QuoteGenerator",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-quote-generator.json#/components/components-quote-generator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-quote-generator.json#/components/components-quote-generator"
+      }
+    },
+    "components-tinyapp": {
+      "id": "components-tinyapp",
+      "name": "TinyApp",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tinyapp.json#/components/components-tinyapp"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tinyapp.json#/components/components-tinyapp"
+      }
+    },
+    "components-tweeter": {
+      "id": "components-tweeter",
+      "name": "Tweeter",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tweeter.json#/components/components-tweeter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tweeter.json#/components/components-tweeter"
+      }
+    },
+    "components-jungle-rails": {
+      "id": "components-jungle-rails",
+      "name": "JungleRails",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-jungle-rails.json#/components/components-jungle-rails"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-jungle-rails.json#/components/components-jungle-rails"
+      }
+    },
+    "components-lightbnb": {
+      "id": "components-lightbnb",
+      "name": "LightBnB",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lightbnb.json#/components/components-lightbnb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lightbnb.json#/components/components-lightbnb"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

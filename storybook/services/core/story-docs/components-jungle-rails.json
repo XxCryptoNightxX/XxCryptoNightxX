@@ -1,0 +1,60 @@
+{
+  "components": {
+    "components-jungle-rails": {
+      "id": "components-jungle-rails",
+      "name": "JungleRails",
+      "path": "./stories/JungleRails.stories.jsx",
+      "stories": {
+        "components-jungle-rails--category-filter": {
+          "id": "components-jungle-rails--category-filter",
+          "name": "Category Filter",
+          "snippet": "function CategoryFilter() {\n  const [category, setCategory] = useState('All categories');\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      setCategory(new FormData(event.currentTarget).get('category'));\n    }}>\n      <label>Category\n        <select name=\"category\">\n          {['All categories', 'Apparel', 'Electronics', 'Furniture', 'Plants'].map((name) => <option key={name}>{name}</option>)}\n        </select>\n      </label>\n      <button type=\"submit\">Filter</button>\n      <p role=\"status\">Showing {category}.</p>\n    </form>\n  );\n}",
+          "template": [
+            "function CategoryFilter() {\n  const [category, setCategory] = useState('All categories');\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      setCategory(new FormData(event.currentTarget).get('category'));\n    }}>\n      <label>Category\n        <select name=\"category\">\n          {['All categories', 'Apparel', 'Electronics', 'Furniture', 'Plants'].map((name) => <option key={name}>{name}</option>)}\n        </select>\n      </label>\n      <button type=\"submit\">Filter</button>\n      <p role=\"status\">Showing {category}.</p>\n    </form>\n  );\n}"
+          ]
+        },
+        "components-jungle-rails--product-card": {
+          "id": "components-jungle-rails--product-card",
+          "name": "Product Card",
+          "snippet": "function ProductCard({ inStock = true }) {\n  const [added, setAdded] = useState(false);\n  return (\n    <article>\n      <img src={productPhoto} alt=\"Monstera in a terracotta pot\" />\n      <h2>{product.name}</h2>\n      <p>{cad(product.price)}</p>\n      {inStock\n        ? <button type=\"button\" onClick={() => setAdded(true)}>Add to cart</button>\n        : <p className=\"component-highlight\">Sold out</p>}\n      {added && <p role=\"status\">Added to the sample cart.</p>}\n    </article>\n  );\n}",
+          "template": [
+            "function ProductCard({ inStock = true }) {\n  const [added, setAdded] = useState(false);\n  return (\n    <article>\n      <img src={productPhoto} alt=\"Monstera in a terracotta pot\" />\n      <h2>{product.name}</h2>\n      <p>{cad(product.price)}</p>\n      {inStock\n        ? <button type=\"button\" onClick={() => setAdded(true)}>Add to cart</button>\n        : <p className=\"component-highlight\">Sold out</p>}\n      {added && <p role=\"status\">Added to the sample cart.</p>}\n    </article>\n  );\n}"
+          ]
+        },
+        "components-jungle-rails--sold-out-card": {
+          "id": "components-jungle-rails--sold-out-card",
+          "name": "Sold Out Card",
+          "snippet": "function SoldOutCard({ inStock = true }) {\n  const [added, setAdded] = useState(false);\n  return (\n    <article>\n      <img src={productPhoto} alt=\"Monstera in a terracotta pot\" />\n      <h2>{product.name}</h2>\n      <p>{cad(product.price)}</p>\n      {inStock\n        ? <button type=\"button\" onClick={() => setAdded(true)}>Add to cart</button>\n        : <p className=\"component-highlight\">Sold out</p>}\n      {added && <p role=\"status\">Added to the sample cart.</p>}\n    </article>\n  );\n}",
+          "template": [
+            "function SoldOutCard({ inStock = true }) {\n  const [added, setAdded] = useState(false);\n  return (\n    <article>\n      <img src={productPhoto} alt=\"Monstera in a terracotta pot\" />\n      <h2>{product.name}</h2>\n      <p>{cad(product.price)}</p>\n      {inStock\n        ? <button type=\"button\" onClick={() => setAdded(true)}>Add to cart</button>\n        : <p className=\"component-highlight\">Sold out</p>}\n      {added && <p role=\"status\">Added to the sample cart.</p>}\n    </article>\n  );\n}"
+          ]
+        },
+        "components-jungle-rails--cart-item": {
+          "id": "components-jungle-rails--cart-item",
+          "name": "Cart Item",
+          "snippet": "function CartItem() {\n  const [quantity, setQuantity] = useState(1);\n  return (\n    <section aria-label=\"Cart item\">\n      <h2>{product.name}</h2>\n      <p>{cad(product.price)} each</p>\n      <div className=\"component-actions\">\n        <button type=\"button\" disabled={quantity === 1} onClick={() => setQuantity(quantity - 1)}>Reduce quantity</button>\n        <span>Quantity {quantity}</span>\n        <button type=\"button\" onClick={() => setQuantity(quantity + 1)}>Increase quantity</button>\n      </div>\n      <p role=\"status\">Subtotal {cad(product.price * quantity)}</p>\n    </section>\n  );\n}",
+          "template": [
+            "function CartItem() {\n  const [quantity, setQuantity] = useState(1);\n  return (\n    <section aria-label=\"Cart item\">\n      <h2>{product.name}</h2>\n      <p>{cad(product.price)} each</p>\n      <div className=\"component-actions\">\n        <button type=\"button\" disabled={quantity === 1} onClick={() => setQuantity(quantity - 1)}>Reduce quantity</button>\n        <span>Quantity {quantity}</span>\n        <button type=\"button\" onClick={() => setQuantity(quantity + 1)}>Increase quantity</button>\n      </div>\n      <p role=\"status\">Subtotal {cad(product.price * quantity)}</p>\n    </section>\n  );\n}"
+          ]
+        },
+        "components-jungle-rails--demo-checkout": {
+          "id": "components-jungle-rails--demo-checkout",
+          "name": "Demo Checkout",
+          "snippet": "function DemoCheckout() {\n  const [complete, setComplete] = useState(false);\n  return (\n    <section>\n      <h2>Checkout</h2>\n      <p>1 item · {cad(product.price)}</p>\n      <button type=\"button\" disabled={complete} onClick={() => setComplete(true)}>Place demo order</button>\n      {complete && <p role=\"status\">Sample order placed.</p>}\n    </section>\n  );\n}",
+          "template": [
+            "function DemoCheckout() {\n  const [complete, setComplete] = useState(false);\n  return (\n    <section>\n      <h2>Checkout</h2>\n      <p>1 item · {cad(product.price)}</p>\n      <button type=\"button\" disabled={complete} onClick={() => setComplete(true)}>Place demo order</button>\n      {complete && <p role=\"status\">Sample order placed.</p>}\n    </section>\n  );\n}"
+          ]
+        },
+        "components-jungle-rails--order-receipt": {
+          "id": "components-jungle-rails--order-receipt",
+          "name": "Order Receipt",
+          "snippet": "const OrderReceipt = () => (\n  <section>\n    <h2>Order receipt</h2>\n    <dl className=\"component-pairs\">\n      <dt>Status</dt><dd>Demo order</dd>\n      <dt>{product.name} × 1</dt><dd>{cad(product.price)}</dd>\n      <dt>Total</dt><dd>{cad(product.price)}</dd>\n    </dl>\n  </section>\n);",
+          "template": [
+            "const OrderReceipt = () => (\n  <section>\n    <h2>Order receipt</h2>\n    <dl className=\"component-pairs\">\n      <dt>Status</dt><dd>Demo order</dd>\n      <dt>{product.name} × 1</dt><dd>{cad(product.price)}</dd>\n      <dt>Total</dt><dd>{cad(product.price)}</dd>\n    </dl>\n  </section>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

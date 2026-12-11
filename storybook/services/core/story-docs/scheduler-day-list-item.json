@@ -1,0 +1,144 @@
+{
+  "components": {
+    "scheduler-day-list-item": {
+      "id": "scheduler-day-list-item",
+      "name": "DayListItem",
+      "path": "./stories/DayListItem.stories.jsx",
+      "import": "import DayListItem from '../src/components/DayListItem.jsx';",
+      "stories": {
+        "scheduler-day-list-item--unselected": {
+          "id": "scheduler-day-list-item--unselected",
+          "name": "Unselected",
+          "snippet": "const Unselected = () => (\n  <DayListItem name=\"Monday\" dateNumber={16} spots={5} selected={false} />\n);",
+          "template": [
+            "const Unselected = () => (\n  <DayListItem",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Monday\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dateNumber",
+              "text": " dateNumber={16}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spots",
+              "text": " spots={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "dateNumber",
+                "spots",
+                "selected"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "scheduler-day-list-item--selected": {
+          "id": "scheduler-day-list-item--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => (\n  <DayListItem name=\"Monday\" dateNumber={16} spots={5} selected />\n);",
+          "template": [
+            "const Selected = () => (\n  <DayListItem",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Monday\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dateNumber",
+              "text": " dateNumber={16}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spots",
+              "text": " spots={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "dateNumber",
+                "spots",
+                "selected"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "scheduler-day-list-item--full": {
+          "id": "scheduler-day-list-item--full",
+          "name": "Full",
+          "snippet": "const Full = () => <DayListItem name=\"Monday\" dateNumber={16} spots={0} />;",
+          "template": [
+            "const Full = () => <DayListItem",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Monday\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dateNumber",
+              "text": " dateNumber={16}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spots",
+              "text": " spots={0}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "dateNumber",
+                "spots"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

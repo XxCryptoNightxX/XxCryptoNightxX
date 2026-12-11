@@ -1,0 +1,88 @@
+{
+  "components": {
+    "scheduler-week-navigation": {
+      "id": "scheduler-week-navigation",
+      "path": "./stories/WeekNavigation.stories.jsx",
+      "name": "DayList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DayList",
+        "exportName": "default",
+        "filePath": "src/components/DayList.jsx",
+        "props": {
+          "days": {
+            "name": "days",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "day": {
+            "name": "day",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "setDay": {
+            "name": "setDay",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          }
+        }
+      },
+      "argTypes": {
+        "days": {
+          "name": "days",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "day": {
+          "name": "day",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "setDay": {
+          "name": "setDay",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "components": {
+    "scheduler-appointment": {
+      "id": "scheduler-appointment",
+      "path": "./stories/Appointment.stories.jsx",
+      "name": "Appointment",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Appointment",
+        "exportName": "default",
+        "filePath": "src/components/Appointment/index.jsx",
+        "props": {
+          "time": {
+            "name": "time",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'09:00'"
+            }
+          },
+          "date": {
+            "name": "date",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "isTimeBooked": {
+            "name": "isTimeBooked",
+            "required": false,
+            "type": {
+              "name": "() => boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "() => false"
+            }
+          },
+          "booking": {
+            "name": "booking",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "onSave": {
+            "name": "onSave",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "() => {}"
+            }
+          },
+          "onDelete": {
+            "name": "onDelete",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "() => {}"
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "time": {
+          "name": "time",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'09:00'"
+            }
+          }
+        },
+        "date": {
+          "name": "date",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "isTimeBooked": {
+          "name": "isTimeBooked",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "() => boolean"
+            },
+            "defaultValue": {
+              "summary": "() => false"
+            }
+          }
+        },
+        "booking": {
+          "name": "booking",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "onSave": {
+          "name": "onSave",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {
+              "summary": "() => {}"
+            }
+          }
+        },
+        "onDelete": {
+          "name": "onDelete",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {
+              "summary": "() => {}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

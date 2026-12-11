@@ -1,0 +1,21 @@
+{
+  "components": {
+    "scheduler-week-navigation": {
+      "id": "scheduler-week-navigation",
+      "name": "DayList",
+      "path": "./stories/WeekNavigation.stories.jsx",
+      "import": "import DayList from '../src/components/DayList.jsx';",
+      "stories": {
+        "scheduler-week-navigation--choose-a-day": {
+          "id": "scheduler-week-navigation--choose-a-day",
+          "name": "Choose A Day",
+          "snippet": "const ChooseADay = () => {\n  const [day, setDay] = useState('Monday');\n  return (\n    <div className=\"sidebar\" style={{ maxWidth: 300 }}>\n      <DayList day={day} setDay={setDay} days={sampleDays} />\n    </div>\n  );\n};",
+          "template": [
+            "const ChooseADay = () => {\n  const [day, setDay] = useState('Monday');\n  return (\n    <div className=\"sidebar\" style={{ maxWidth: 300 }}>\n      <DayList day={day} setDay={setDay} days={sampleDays} />\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

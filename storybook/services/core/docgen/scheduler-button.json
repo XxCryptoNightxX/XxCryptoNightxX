@@ -1,0 +1,188 @@
+{
+  "components": {
+    "scheduler-button": {
+      "id": "scheduler-button",
+      "path": "./stories/Button.stories.jsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "default",
+        "filePath": "src/components/Button.jsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "confirm": {
+            "name": "confirm",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "danger": {
+            "name": "danger",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "clickable": {
+            "name": "clickable",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": true,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'button'"
+            }
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "confirm": {
+          "name": "confirm",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "danger": {
+          "name": "danger",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "clickable": {
+          "name": "clickable",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'button'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

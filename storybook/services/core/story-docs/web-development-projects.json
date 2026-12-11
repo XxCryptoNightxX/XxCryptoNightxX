@@ -1,0 +1,77 @@
+{
+  "components": {
+    "web-development-projects": {
+      "id": "web-development-projects",
+      "name": "Projects",
+      "path": "./stories/WebDevelopmentProjects.stories.jsx",
+      "import": "import { GitHubReadme } from './GitHubReadme.jsx';",
+      "stories": {
+        "web-development-projects--catalog": {
+          "id": "web-development-projects--catalog",
+          "name": "Catalog",
+          "snippet": "const Catalog = () => (\n  <main className=\"course-catalog\">\n    <h1>Project catalog</h1>\n    <p>Choose a project to open its demo and GitHub build guide.</p>\n    <ul className=\"course-projects\">\n      {projects.map(({ id, name, description }) => (\n        <li className=\"course-project\" key={id}>\n          <a href={projectStory(id)} target=\"_top\" aria-label={'Open ' + name + ' in Storybook'}>\n            <h2>{name}</h2>\n            <p>{description}</p>\n          </a>\n        </li>\n      ))}\n    </ul>\n    <p><a href={projectStory('course-resources')} target=\"_top\">Lighthouse Labs course resources</a></p>\n  </main>\n);",
+          "template": [
+            "const Catalog = () => (\n  <main className=\"course-catalog\">\n    <h1>Project catalog</h1>\n    <p>Choose a project to open its demo and GitHub build guide.</p>\n    <ul className=\"course-projects\">\n      {projects.map(({ id, name, description }) => (\n        <li className=\"course-project\" key={id}>\n          <a href={projectStory(id)} target=\"_top\" aria-label={'Open ' + name + ' in Storybook'}>\n            <h2>{name}</h2>\n            <p>{description}</p>\n          </a>\n        </li>\n      ))}\n    </ul>\n    <p><a href={projectStory('course-resources')} target=\"_top\">Lighthouse Labs course resources</a></p>\n  </main>\n);"
+          ]
+        },
+        "web-development-projects--interview-scheduler": {
+          "id": "web-development-projects--interview-scheduler",
+          "name": "Interview Scheduler",
+          "snippet": "const InterviewScheduler = () => <ProjectGuide id=\"interview-scheduler\" />;",
+          "template": [
+            "const InterviewScheduler = () => <ProjectGuide id=\"interview-scheduler\" />;"
+          ]
+        },
+        "web-development-projects--quote-generator": {
+          "id": "web-development-projects--quote-generator",
+          "name": "Quote Generator",
+          "snippet": "const QuoteGenerator = () => <ProjectGuide id=\"quote-generator\" />;",
+          "template": [
+            "const QuoteGenerator = () => <ProjectGuide id=\"quote-generator\" />;"
+          ]
+        },
+        "web-development-projects--tiny-app": {
+          "id": "web-development-projects--tiny-app",
+          "name": "TinyApp",
+          "snippet": "const TinyApp = () => <ProjectGuide id=\"tiny-app\" />;",
+          "template": [
+            "const TinyApp = () => <ProjectGuide id=\"tiny-app\" />;"
+          ]
+        },
+        "web-development-projects--tweeter": {
+          "id": "web-development-projects--tweeter",
+          "name": "Tweeter",
+          "snippet": "const Tweeter = () => <ProjectGuide id=\"tweeter\" />;",
+          "template": [
+            "const Tweeter = () => <ProjectGuide id=\"tweeter\" />;"
+          ]
+        },
+        "web-development-projects--jungle-rails": {
+          "id": "web-development-projects--jungle-rails",
+          "name": "Jungle Rails",
+          "snippet": "const JungleRails = () => <ProjectGuide id=\"jungle-rails\" />;",
+          "template": [
+            "const JungleRails = () => <ProjectGuide id=\"jungle-rails\" />;"
+          ]
+        },
+        "web-development-projects--light-bnb": {
+          "id": "web-development-projects--light-bnb",
+          "name": "LightBnB",
+          "snippet": "const LightBnb = () => <ProjectGuide id=\"light-bnb\" />;",
+          "template": [
+            "const LightBnb = () => <ProjectGuide id=\"light-bnb\" />;"
+          ]
+        },
+        "web-development-projects--course-resources": {
+          "id": "web-development-projects--course-resources",
+          "name": "Course Resources",
+          "snippet": "const CourseResources = () => (\n  <main className=\"course-catalog course-guide\">\n    <a href={projectStory('catalog')} target=\"_top\">Back to project catalog</a>\n    <h1>Lighthouse Labs course resources</h1>\n    <p>The full Compass course for Guillaume’s cohort hasn’t been recovered.</p>\n    <ul>\n      {isLocalStorybook && (\n        <li>\n          <a href=\"http://127.0.0.1:3006/assets/web-development-curriculum.pdf\" target=\"_blank\" rel=\"noreferrer\">Official Web Development curriculum outline (PDF)</a>\n          {' '}— the recovered Lighthouse Labs brochure served from the NUC.\n        </li>\n      )}\n      <li>\n        <a href=\"https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf\" target=\"_blank\" rel=\"noreferrer\">Lighthouse Labs Web Development Flex curriculum (PDF)</a>\n        {' '}— the published outline for the Flex program.\n      </li>\n      <li>\n        <a href=\"https://github.com/andydlindsay/lectures#web-immersive-lectures\" target=\"_blank\" rel=\"noreferrer\">Andy Lindsay’s Web Immersive lecture notes</a>\n        {' '}— week-by-week instructor notes. See Week 5 for SQL, database design, and querying PostgreSQL from an app.\n      </li>\n      <li>\n        <a href=\"https://github.com/XxCryptoNightxX/lighthouse-web-notes\" target=\"_blank\" rel=\"noreferrer\">Guillaume’s 2020 bootcamp notes</a>\n        {' '}— personal notes beginning in Week 1.\n      </li>\n    </ul>\n  </main>\n);",
+          "template": [
+            "const CourseResources = () => (\n  <main className=\"course-catalog course-guide\">\n    <a href={projectStory('catalog')} target=\"_top\">Back to project catalog</a>\n    <h1>Lighthouse Labs course resources</h1>\n    <p>The full Compass course for Guillaume’s cohort hasn’t been recovered.</p>\n    <ul>\n      {isLocalStorybook && (\n        <li>\n          <a href=\"http://127.0.0.1:3006/assets/web-development-curriculum.pdf\" target=\"_blank\" rel=\"noreferrer\">Official Web Development curriculum outline (PDF)</a>\n          {' '}— the recovered Lighthouse Labs brochure served from the NUC.\n        </li>\n      )}\n      <li>\n        <a href=\"https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf\" target=\"_blank\" rel=\"noreferrer\">Lighthouse Labs Web Development Flex curriculum (PDF)</a>\n        {' '}— the published outline for the Flex program.\n      </li>\n      <li>\n        <a href=\"https://github.com/andydlindsay/lectures#web-immersive-lectures\" target=\"_blank\" rel=\"noreferrer\">Andy Lindsay’s Web Immersive lecture notes</a>\n        {' '}— week-by-week instructor notes. See Week 5 for SQL, database design, and querying PostgreSQL from an app.\n      </li>\n      <li>\n        <a href=\"https://github.com/XxCryptoNightxX/lighthouse-web-notes\" target=\"_blank\" rel=\"noreferrer\">Guillaume’s 2020 bootcamp notes</a>\n        {' '}— personal notes beginning in Week 1.\n      </li>\n    </ul>\n  </main>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,60 @@
+{
+  "components": {
+    "components-quote-generator": {
+      "id": "components-quote-generator",
+      "name": "QuoteGenerator",
+      "path": "./stories/QuoteGenerator.stories.jsx",
+      "stories": {
+        "components-quote-generator--featured-quote": {
+          "id": "components-quote-generator--featured-quote",
+          "name": "Featured Quote",
+          "snippet": "const FeaturedQuote = () => (\n  <section aria-labelledby=\"featured-title\">\n    <h2 id=\"featured-title\">Current quote</h2>\n    <blockquote>{sampleQuote}</blockquote>\n    <p>Local collection</p>\n  </section>\n);",
+          "template": [
+            "const FeaturedQuote = () => (\n  <section aria-labelledby=\"featured-title\">\n    <h2 id=\"featured-title\">Current quote</h2>\n    <blockquote>{sampleQuote}</blockquote>\n    <p>Local collection</p>\n  </section>\n);"
+          ]
+        },
+        "components-quote-generator--quote-actions": {
+          "id": "components-quote-generator--quote-actions",
+          "name": "Quote Actions",
+          "snippet": "function QuoteActions() {\n  const [quote, setQuote] = useState(sampleQuote);\n  const [notice, setNotice] = useState('');\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(quote);\n      setNotice('Quote copied.');\n    } catch {\n      setNotice('You can select and copy the quote.');\n    }\n  }\n  return (\n    <>\n      <blockquote>{quote}</blockquote>\n      <div className=\"component-actions\">\n        <button type=\"button\" onClick={() => {\n          setQuote(quote === sampleQuote ? secondQuote : sampleQuote);\n          setNotice('Quote added to history.');\n        }}>Add quote</button>\n        <button type=\"button\" onClick={copy}>Copy current quote</button>\n      </div>\n      <p role=\"status\">{notice}</p>\n    </>\n  );\n}",
+          "template": [
+            "function QuoteActions() {\n  const [quote, setQuote] = useState(sampleQuote);\n  const [notice, setNotice] = useState('');\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(quote);\n      setNotice('Quote copied.');\n    } catch {\n      setNotice('You can select and copy the quote.');\n    }\n  }\n  return (\n    <>\n      <blockquote>{quote}</blockquote>\n      <div className=\"component-actions\">\n        <button type=\"button\" onClick={() => {\n          setQuote(quote === sampleQuote ? secondQuote : sampleQuote);\n          setNotice('Quote added to history.');\n        }}>Add quote</button>\n        <button type=\"button\" onClick={copy}>Copy current quote</button>\n      </div>\n      <p role=\"status\">{notice}</p>\n    </>\n  );\n}"
+          ]
+        },
+        "components-quote-generator--favorite-toggle": {
+          "id": "components-quote-generator--favorite-toggle",
+          "name": "Favorite Toggle",
+          "snippet": "function FavoriteToggle() {\n  const [favorite, setFavorite] = useState(false);\n  return (\n    <div className=\"component-actions\">\n      <span>{sampleQuote}</span>\n      <button type=\"button\" aria-pressed={favorite} onClick={() => setFavorite(!favorite)}>\n        {favorite ? 'Saved' : 'Save to favorites'}\n      </button>\n    </div>\n  );\n}",
+          "template": [
+            "function FavoriteToggle() {\n  const [favorite, setFavorite] = useState(false);\n  return (\n    <div className=\"component-actions\">\n      <span>{sampleQuote}</span>\n      <button type=\"button\" aria-pressed={favorite} onClick={() => setFavorite(!favorite)}>\n        {favorite ? 'Saved' : 'Save to favorites'}\n      </button>\n    </div>\n  );\n}"
+          ]
+        },
+        "components-quote-generator--collection-filter": {
+          "id": "components-quote-generator--collection-filter",
+          "name": "Collection Filter",
+          "snippet": "function CollectionFilter() {\n  const [favoritesOnly, setFavoritesOnly] = useState(false);\n  return (\n    <>\n      <div className=\"component-actions\" aria-label=\"Quote filters\">\n        <button type=\"button\" aria-pressed={!favoritesOnly} onClick={() => setFavoritesOnly(false)}>All quotes</button>\n        <button type=\"button\" aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly(true)}>Favorites</button>\n      </div>\n      <ul><li>{sampleQuote}</li>{!favoritesOnly && <li>{secondQuote}</li>}</ul>\n    </>\n  );\n}",
+          "template": [
+            "function CollectionFilter() {\n  const [favoritesOnly, setFavoritesOnly] = useState(false);\n  return (\n    <>\n      <div className=\"component-actions\" aria-label=\"Quote filters\">\n        <button type=\"button\" aria-pressed={!favoritesOnly} onClick={() => setFavoritesOnly(false)}>All quotes</button>\n        <button type=\"button\" aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly(true)}>Favorites</button>\n      </div>\n      <ul><li>{sampleQuote}</li>{!favoritesOnly && <li>{secondQuote}</li>}</ul>\n    </>\n  );\n}"
+          ]
+        },
+        "components-quote-generator--clear-history": {
+          "id": "components-quote-generator--clear-history",
+          "name": "Clear History",
+          "snippet": "function ClearHistory() {\n  const [confirming, setConfirming] = useState(false);\n  const [cleared, setCleared] = useState(false);\n  if (cleared) return <p role=\"status\">History cleared. Favorites were kept.</p>;\n  if (!confirming) return <button type=\"button\" onClick={() => setConfirming(true)}>Clear history</button>;\n  return (\n    <section aria-label=\"Clear history confirmation\">\n      <p>Remove quotes from history and keep your favorites?</p>\n      <div className=\"component-actions\">\n        <button type=\"button\" onClick={() => setConfirming(false)}>Keep history</button>\n        <button type=\"button\" onClick={() => setCleared(true)}>Confirm clear</button>\n      </div>\n    </section>\n  );\n}",
+          "template": [
+            "function ClearHistory() {\n  const [confirming, setConfirming] = useState(false);\n  const [cleared, setCleared] = useState(false);\n  if (cleared) return <p role=\"status\">History cleared. Favorites were kept.</p>;\n  if (!confirming) return <button type=\"button\" onClick={() => setConfirming(true)}>Clear history</button>;\n  return (\n    <section aria-label=\"Clear history confirmation\">\n      <p>Remove quotes from history and keep your favorites?</p>\n      <div className=\"component-actions\">\n        <button type=\"button\" onClick={() => setConfirming(false)}>Keep history</button>\n        <button type=\"button\" onClick={() => setCleared(true)}>Confirm clear</button>\n      </div>\n    </section>\n  );\n}"
+          ]
+        },
+        "components-quote-generator--empty-collection": {
+          "id": "components-quote-generator--empty-collection",
+          "name": "Empty Collection",
+          "snippet": "const EmptyCollection = () => <p>Your history is empty. Add a quote to start your collection.</p>;",
+          "template": [
+            "const EmptyCollection = () => <p>Your history is empty. Add a quote to start your collection.</p>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

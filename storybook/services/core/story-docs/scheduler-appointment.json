@@ -1,0 +1,70 @@
+{
+  "components": {
+    "scheduler-appointment": {
+      "id": "scheduler-appointment",
+      "name": "Appointment",
+      "path": "./stories/Appointment.stories.jsx",
+      "import": "import Appointment from '../src/components/Appointment/index.jsx';",
+      "stories": {
+        "scheduler-appointment--available": {
+          "id": "scheduler-appointment--available",
+          "name": "Available",
+          "snippet": "function Available({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}",
+          "template": [
+            "function Available({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}"
+          ]
+        },
+        "scheduler-appointment--booked": {
+          "id": "scheduler-appointment--booked",
+          "name": "Booked",
+          "snippet": "function Booked({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}",
+          "template": [
+            "function Booked({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}"
+          ]
+        },
+        "scheduler-appointment--create-form": {
+          "id": "scheduler-appointment--create-form",
+          "name": "Create Form",
+          "snippet": "function CreateForm({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}",
+          "template": [
+            "function CreateForm({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}"
+          ]
+        },
+        "scheduler-appointment--validation-error": {
+          "id": "scheduler-appointment--validation-error",
+          "name": "Validation Error",
+          "snippet": "function ValidationError({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}",
+          "template": [
+            "function ValidationError({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}"
+          ]
+        },
+        "scheduler-appointment--edit-form": {
+          "id": "scheduler-appointment--edit-form",
+          "name": "Edit Form",
+          "snippet": "function EditForm({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}",
+          "template": [
+            "function EditForm({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}"
+          ]
+        },
+        "scheduler-appointment--reschedule": {
+          "id": "scheduler-appointment--reschedule",
+          "name": "Reschedule",
+          "snippet": "function Reschedule({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}",
+          "template": [
+            "function Reschedule({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}"
+          ],
+          "warning": "Incomplete snippet: `exampleDate` could not be resolved statically."
+        },
+        "scheduler-appointment--cancel-confirmation": {
+          "id": "scheduler-appointment--cancel-confirmation",
+          "name": "Cancel Confirmation",
+          "snippet": "function CancelConfirmation({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}",
+          "template": [
+            "function CancelConfirmation({ booking, isTimeBooked }) {\n  const [slot, setSlot] = useState({ booking, date: exampleDate, time: '09:00' });\n  return (\n    <Appointment\n      key={`${slot.date}|${slot.time}`}\n      time={slot.time}\n      date={slot.date}\n      booking={slot.booking}\n      isTimeBooked={isTimeBooked}\n      onSave={(nextBooking, date, time) => {\n        if (isTimeBooked?.(date, time)) return 'That time is already booked. Choose another time.';\n        setSlot({ booking: nextBooking, date, time });\n      }}\n      onDelete={() => setSlot({ ...slot, booking: undefined })}\n    />\n  );\n}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

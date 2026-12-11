@@ -1,0 +1,52 @@
+{
+  "components": {
+    "components-tweeter": {
+      "id": "components-tweeter",
+      "name": "Tweeter",
+      "path": "./stories/Tweeter.stories.jsx",
+      "stories": {
+        "components-tweeter--compose-post": {
+          "id": "components-tweeter--compose-post",
+          "name": "Compose Post",
+          "snippet": "function ComposePost({ initialText = '' }) {\n  const [text, setText] = useState(initialText);\n  const [status, setStatus] = useState('');\n  const remaining = 140 - Array.from(text).length;\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      setText('');\n      setStatus('Sample post published.');\n    }}>\n      <label>Write a post <textarea rows={3} value={text} onChange={(event) => setText(event.target.value)} /></label>\n      <output aria-live=\"polite\">{remaining < 0 ? (-remaining) + ' characters over the limit' : remaining + ' characters left'}</output>\n      <button type=\"submit\" disabled={!text.trim() || remaining < 0}>Post</button>\n      <p role=\"status\">{status}</p>\n    </form>\n  );\n}",
+          "template": [
+            "function ComposePost({ initialText = '' }) {\n  const [text, setText] = useState(initialText);\n  const [status, setStatus] = useState('');\n  const remaining = 140 - Array.from(text).length;\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      setText('');\n      setStatus('Sample post published.');\n    }}>\n      <label>Write a post <textarea rows={3} value={text} onChange={(event) => setText(event.target.value)} /></label>\n      <output aria-live=\"polite\">{remaining < 0 ? (-remaining) + ' characters over the limit' : remaining + ' characters left'}</output>\n      <button type=\"submit\" disabled={!text.trim() || remaining < 0}>Post</button>\n      <p role=\"status\">{status}</p>\n    </form>\n  );\n}"
+          ]
+        },
+        "components-tweeter--over-limit": {
+          "id": "components-tweeter--over-limit",
+          "name": "Over Limit",
+          "snippet": "function OverLimit({ initialText = '' }) {\n  const [text, setText] = useState(initialText);\n  const [status, setStatus] = useState('');\n  const remaining = 140 - Array.from(text).length;\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      setText('');\n      setStatus('Sample post published.');\n    }}>\n      <label>Write a post <textarea rows={3} value={text} onChange={(event) => setText(event.target.value)} /></label>\n      <output aria-live=\"polite\">{remaining < 0 ? (-remaining) + ' characters over the limit' : remaining + ' characters left'}</output>\n      <button type=\"submit\" disabled={!text.trim() || remaining < 0}>Post</button>\n      <p role=\"status\">{status}</p>\n    </form>\n  );\n}",
+          "template": [
+            "function OverLimit({ initialText = '' }) {\n  const [text, setText] = useState(initialText);\n  const [status, setStatus] = useState('');\n  const remaining = 140 - Array.from(text).length;\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      setText('');\n      setStatus('Sample post published.');\n    }}>\n      <label>Write a post <textarea rows={3} value={text} onChange={(event) => setText(event.target.value)} /></label>\n      <output aria-live=\"polite\">{remaining < 0 ? (-remaining) + ' characters over the limit' : remaining + ' characters left'}</output>\n      <button type=\"submit\" disabled={!text.trim() || remaining < 0}>Post</button>\n      <p role=\"status\">{status}</p>\n    </form>\n  );\n}"
+          ]
+        },
+        "components-tweeter--posting-profile": {
+          "id": "components-tweeter--posting-profile",
+          "name": "Posting Profile",
+          "snippet": "function PostingProfile() {\n  const [profile, setProfile] = useState({ name: 'Avery Chen', handle: 'averyc' });\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      const data = new FormData(event.currentTarget);\n      setProfile({ name: data.get('name'), handle: data.get('handle').replace(/^@/, '') });\n    }}>\n      <label>Display name <input name=\"name\" defaultValue={profile.name} maxLength={36} required /></label>\n      <label>Handle <input name=\"handle\" defaultValue={profile.handle} maxLength={20} pattern=\"@?[a-zA-Z0-9_]+\" required /></label>\n      <button type=\"submit\">Save profile</button>\n      <p role=\"status\">{profile.name} · @{profile.handle}</p>\n    </form>\n  );\n}",
+          "template": [
+            "function PostingProfile() {\n  const [profile, setProfile] = useState({ name: 'Avery Chen', handle: 'averyc' });\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      const data = new FormData(event.currentTarget);\n      setProfile({ name: data.get('name'), handle: data.get('handle').replace(/^@/, '') });\n    }}>\n      <label>Display name <input name=\"name\" defaultValue={profile.name} maxLength={36} required /></label>\n      <label>Handle <input name=\"handle\" defaultValue={profile.handle} maxLength={20} pattern=\"@?[a-zA-Z0-9_]+\" required /></label>\n      <button type=\"submit\">Save profile</button>\n      <p role=\"status\">{profile.name} · @{profile.handle}</p>\n    </form>\n  );\n}"
+          ]
+        },
+        "components-tweeter--timeline-post": {
+          "id": "components-tweeter--timeline-post",
+          "name": "Timeline Post",
+          "snippet": "const TimelinePost = () => (\n  <article>\n    <h2>Avery Chen</h2>\n    <p>@averyc · 10 minutes ago</p>\n    <p>Today I wrote my first test for the character counter. It caught the emoji case.</p>\n  </article>\n);",
+          "template": [
+            "const TimelinePost = () => (\n  <article>\n    <h2>Avery Chen</h2>\n    <p>@averyc · 10 minutes ago</p>\n    <p>Today I wrote my first test for the character counter. It caught the emoji case.</p>\n  </article>\n);"
+          ]
+        },
+        "components-tweeter--empty-timeline": {
+          "id": "components-tweeter--empty-timeline",
+          "name": "Empty Timeline",
+          "snippet": "const EmptyTimeline = () => <p>No posts yet. Write something to start the timeline.</p>;",
+          "template": [
+            "const EmptyTimeline = () => <p>No posts yet. Write something to start the timeline.</p>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

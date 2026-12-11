@@ -1,0 +1,68 @@
+{
+  "components": {
+    "components-lightbnb": {
+      "id": "components-lightbnb",
+      "name": "LightBnB",
+      "path": "./stories/LightBnB.stories.jsx",
+      "stories": {
+        "components-lightbnb--search-filters": {
+          "id": "components-lightbnb--search-filters",
+          "name": "Search Filters",
+          "snippet": "function SearchFilters() {\n  const [result, setResult] = useState('');\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      const city = new FormData(event.currentTarget).get('city').trim();\n      setResult(city ? 'Showing sample stays in ' + city + '.' : 'Showing all sample stays.');\n    }} onReset={() => setResult('')}>\n      <div className=\"component-fields\">\n        <label>City <input name=\"city\" placeholder=\"e.g. Tofino\" /></label>\n        <label>Minimum CAD <input type=\"number\" name=\"minimum\" min=\"0\" /></label>\n        <label>Maximum CAD <input type=\"number\" name=\"maximum\" min=\"0\" /></label>\n        <label>Minimum rating <input type=\"number\" name=\"rating\" min=\"0\" max=\"5\" step=\"0.1\" /></label>\n      </div>\n      <div className=\"component-actions\"><button type=\"submit\">Search</button><button type=\"reset\">Reset</button></div>\n      <p role=\"status\">{result}</p>\n    </form>\n  );\n}",
+          "template": [
+            "function SearchFilters() {\n  const [result, setResult] = useState('');\n  return (\n    <form onSubmit={(event) => {\n      event.preventDefault();\n      const city = new FormData(event.currentTarget).get('city').trim();\n      setResult(city ? 'Showing sample stays in ' + city + '.' : 'Showing all sample stays.');\n    }} onReset={() => setResult('')}>\n      <div className=\"component-fields\">\n        <label>City <input name=\"city\" placeholder=\"e.g. Tofino\" /></label>\n        <label>Minimum CAD <input type=\"number\" name=\"minimum\" min=\"0\" /></label>\n        <label>Maximum CAD <input type=\"number\" name=\"maximum\" min=\"0\" /></label>\n        <label>Minimum rating <input type=\"number\" name=\"rating\" min=\"0\" max=\"5\" step=\"0.1\" /></label>\n      </div>\n      <div className=\"component-actions\"><button type=\"submit\">Search</button><button type=\"reset\">Reset</button></div>\n      <p role=\"status\">{result}</p>\n    </form>\n  );\n}"
+          ]
+        },
+        "components-lightbnb--rental-card": {
+          "id": "components-lightbnb--rental-card",
+          "name": "Rental Card",
+          "snippet": "const RentalCard = () => (\n  <article>\n    <img src={cabinPhoto} alt=\"A-frame cabin among trees\" />\n    <p>Tofino, British Columbia</p>\n    <h2>{cabin}</h2>\n    <p>A forest cabin with room to dry jackets after a beach walk.</p>\n    <p className=\"component-highlight\">{cad(26400)} per night</p>\n  </article>\n);",
+          "template": [
+            "const RentalCard = () => (\n  <article>\n    <img src={cabinPhoto} alt=\"A-frame cabin among trees\" />\n    <p>Tofino, British Columbia</p>\n    <h2>{cabin}</h2>\n    <p>A forest cabin with room to dry jackets after a beach walk.</p>\n    <p className=\"component-highlight\">{cad(26400)} per night</p>\n  </article>\n);"
+          ]
+        },
+        "components-lightbnb--booking-dates": {
+          "id": "components-lightbnb--booking-dates",
+          "name": "Booking Dates",
+          "snippet": "function BookingDates() {\n  const [message, setMessage] = useState('');\n  function book(event) {\n    event.preventDefault();\n    const fields = new FormData(event.currentTarget);\n    setMessage(fields.get('checkout') > fields.get('checkin')\n      ? 'Sample booking added.'\n      : 'Checkout needs to be after check-in.');\n  }\n  return (\n    <form onSubmit={book}>\n      <h2>Select dates</h2>\n      <div className=\"component-fields\">\n        <label>Check-in <input type=\"date\" name=\"checkin\" defaultValue=\"2032-07-08\" required /></label>\n        <label>Checkout <input type=\"date\" name=\"checkout\" defaultValue=\"2032-07-10\" required /></label>\n      </div>\n      <button type=\"submit\">Book stay</button>\n      <p role=\"status\">{message}</p>\n    </form>\n  );\n}",
+          "template": [
+            "function BookingDates() {\n  const [message, setMessage] = useState('');\n  function book(event) {\n    event.preventDefault();\n    const fields = new FormData(event.currentTarget);\n    setMessage(fields.get('checkout') > fields.get('checkin')\n      ? 'Sample booking added.'\n      : 'Checkout needs to be after check-in.');\n  }\n  return (\n    <form onSubmit={book}>\n      <h2>Select dates</h2>\n      <div className=\"component-fields\">\n        <label>Check-in <input type=\"date\" name=\"checkin\" defaultValue=\"2032-07-08\" required /></label>\n        <label>Checkout <input type=\"date\" name=\"checkout\" defaultValue=\"2032-07-10\" required /></label>\n      </div>\n      <button type=\"submit\">Book stay</button>\n      <p role=\"status\">{message}</p>\n    </form>\n  );\n}"
+          ]
+        },
+        "components-lightbnb--trip-card": {
+          "id": "components-lightbnb--trip-card",
+          "name": "Trip Card",
+          "snippet": "function TripCard() {\n  const [cancelled, setCancelled] = useState(false);\n  return (\n    <article>\n      <h2>{cabin}</h2>\n      <p>July 8–10 · {cad(52800)} total</p>\n      <p role=\"status\">{cancelled ? 'Cancelled' : 'Upcoming'}</p>\n      <button type=\"button\" disabled={cancelled} onClick={() => setCancelled(true)}>Cancel reservation</button>\n    </article>\n  );\n}",
+          "template": [
+            "function TripCard() {\n  const [cancelled, setCancelled] = useState(false);\n  return (\n    <article>\n      <h2>{cabin}</h2>\n      <p>July 8–10 · {cad(52800)} total</p>\n      <p role=\"status\">{cancelled ? 'Cancelled' : 'Upcoming'}</p>\n      <button type=\"button\" disabled={cancelled} onClick={() => setCancelled(true)}>Cancel reservation</button>\n    </article>\n  );\n}"
+          ]
+        },
+        "components-lightbnb--host-listing-form": {
+          "id": "components-lightbnb--host-listing-form",
+          "name": "Host Listing Form",
+          "snippet": "function HostListingForm() {\n  const [published, setPublished] = useState(false);\n  return (\n    <form onSubmit={(event) => { event.preventDefault(); setPublished(true); }}>\n      <h2>Host a stay</h2>\n      <label>Listing title <input name=\"title\" required /></label>\n      <label>Description <textarea rows={3} name=\"description\" required /></label>\n      <label>Nightly price (CAD) <input type=\"number\" name=\"price\" min=\"1\" step=\"0.01\" required /></label>\n      <button type=\"submit\">Publish listing</button>\n      {published && <p role=\"status\">Sample listing published.</p>}\n    </form>\n  );\n}",
+          "template": [
+            "function HostListingForm() {\n  const [published, setPublished] = useState(false);\n  return (\n    <form onSubmit={(event) => { event.preventDefault(); setPublished(true); }}>\n      <h2>Host a stay</h2>\n      <label>Listing title <input name=\"title\" required /></label>\n      <label>Description <textarea rows={3} name=\"description\" required /></label>\n      <label>Nightly price (CAD) <input type=\"number\" name=\"price\" min=\"1\" step=\"0.01\" required /></label>\n      <button type=\"submit\">Publish listing</button>\n      {published && <p role=\"status\">Sample listing published.</p>}\n    </form>\n  );\n}"
+          ]
+        },
+        "components-lightbnb--review-form": {
+          "id": "components-lightbnb--review-form",
+          "name": "Review Form",
+          "snippet": "function ReviewForm() {\n  const [saved, setSaved] = useState(false);\n  return (\n    <form onSubmit={(event) => { event.preventDefault(); setSaved(true); }}>\n      <label>Rating (1–5)\n        <select name=\"rating\" defaultValue=\"5\">\n          {[1, 2, 3, 4, 5].map((rating) => <option key={rating}>{rating}</option>)}\n        </select>\n      </label>\n      <label>Review <textarea rows={3} maxLength={500} required /></label>\n      <button type=\"submit\">Submit review</button>\n      {saved && <p role=\"status\">Sample review saved.</p>}\n    </form>\n  );\n}",
+          "template": [
+            "function ReviewForm() {\n  const [saved, setSaved] = useState(false);\n  return (\n    <form onSubmit={(event) => { event.preventDefault(); setSaved(true); }}>\n      <label>Rating (1–5)\n        <select name=\"rating\" defaultValue=\"5\">\n          {[1, 2, 3, 4, 5].map((rating) => <option key={rating}>{rating}</option>)}\n        </select>\n      </label>\n      <label>Review <textarea rows={3} maxLength={500} required /></label>\n      <button type=\"submit\">Submit review</button>\n      {saved && <p role=\"status\">Sample review saved.</p>}\n    </form>\n  );\n}"
+          ]
+        },
+        "components-lightbnb--no-matches": {
+          "id": "components-lightbnb--no-matches",
+          "name": "No Matches",
+          "snippet": "const NoMatches = () => <p role=\"status\">No stays match your search.</p>;",
+          "template": [
+            "const NoMatches = () => <p role=\"status\">No stays match your search.</p>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,60 @@
+{
+  "components": {
+    "components-tinyapp": {
+      "id": "components-tinyapp",
+      "name": "TinyApp",
+      "path": "./stories/TinyApp.stories.jsx",
+      "stories": {
+        "components-tinyapp--sign-in": {
+          "id": "components-tinyapp--sign-in",
+          "name": "Sign In",
+          "snippet": "const SignIn = () => <AccountForm register={false} />;",
+          "template": [
+            "const SignIn = () => <AccountForm register={false} />;"
+          ]
+        },
+        "components-tinyapp--create-account": {
+          "id": "components-tinyapp--create-account",
+          "name": "Create Account",
+          "snippet": "const CreateAccount = () => <AccountForm register />;",
+          "template": [
+            "const CreateAccount = () => <AccountForm register />;"
+          ]
+        },
+        "components-tinyapp--shorten-url": {
+          "id": "components-tinyapp--shorten-url",
+          "name": "Shorten Url",
+          "snippet": "const ShortenUrl = () => <DestinationForm editing={false} />;",
+          "template": [
+            "const ShortenUrl = () => <DestinationForm editing={false} />;"
+          ]
+        },
+        "components-tinyapp--edit-destination": {
+          "id": "components-tinyapp--edit-destination",
+          "name": "Edit Destination",
+          "snippet": "const EditDestination = () => <DestinationForm editing />;",
+          "template": [
+            "const EditDestination = () => <DestinationForm editing />;"
+          ]
+        },
+        "components-tinyapp--saved-link": {
+          "id": "components-tinyapp--saved-link",
+          "name": "Saved Link",
+          "snippet": "const SavedLink = () => (\n  <dl className=\"component-pairs\">\n    <dt>Short link</dt><dd><code>/u/example</code></dd>\n    <dt>Destination</dt><dd>{sampleLink}</dd>\n    <dt>Visits</dt><dd>24</dd>\n  </dl>\n);",
+          "template": [
+            "const SavedLink = () => (\n  <dl className=\"component-pairs\">\n    <dt>Short link</dt><dd><code>/u/example</code></dd>\n    <dt>Destination</dt><dd>{sampleLink}</dd>\n    <dt>Visits</dt><dd>24</dd>\n  </dl>\n);"
+          ]
+        },
+        "components-tinyapp--delete-link": {
+          "id": "components-tinyapp--delete-link",
+          "name": "Delete Link",
+          "snippet": "function DeleteLink() {\n  const [deleted, setDeleted] = useState(false);\n  return deleted ? <p role=\"status\">Sample link deleted.</p> : (\n    <details>\n      <summary>Delete this link</summary>\n      <p>Delete <code>/u/example</code> from the sample list?</p>\n      <button type=\"button\" onClick={() => setDeleted(true)}>Delete link</button>\n    </details>\n  );\n}",
+          "template": [
+            "function DeleteLink() {\n  const [deleted, setDeleted] = useState(false);\n  return deleted ? <p role=\"status\">Sample link deleted.</p> : (\n    <details>\n      <summary>Delete this link</summary>\n      <p>Delete <code>/u/example</code> from the sample list?</p>\n      <button type=\"button\" onClick={() => setDeleted(true)}>Delete link</button>\n    </details>\n  );\n}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

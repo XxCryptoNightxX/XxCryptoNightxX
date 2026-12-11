@@ -1,0 +1,142 @@
+{
+  "components": {
+    "scheduler-button": {
+      "id": "scheduler-button",
+      "name": "Button",
+      "path": "./stories/Button.stories.jsx",
+      "import": "import { ArgTypes, Description, Title } from '@storybook/addon-docs/blocks';\nimport Button from '../src/components/Button.jsx';",
+      "stories": {
+        "scheduler-button--base": {
+          "id": "scheduler-button--base",
+          "name": "Base",
+          "snippet": "const Base = () => <Button>Base</Button>;",
+          "template": [
+            "const Base = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Base"
+            },
+            "</Button>;"
+          ]
+        },
+        "scheduler-button--confirm": {
+          "id": "scheduler-button--confirm",
+          "name": "Confirm",
+          "snippet": "const Confirm = () => <Button confirm>Confirm</Button>;",
+          "template": [
+            "const Confirm = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "confirm",
+              "text": " confirm",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "confirm",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Confirm"
+            },
+            "</Button>;"
+          ]
+        },
+        "scheduler-button--danger": {
+          "id": "scheduler-button--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Button danger>Cancel</Button>;",
+          "template": [
+            "const Danger = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "danger",
+              "text": " danger",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "danger",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Cancel"
+            },
+            "</Button>;"
+          ]
+        },
+        "scheduler-button--disabled": {
+          "id": "scheduler-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Disabled</Button>;",
+          "template": [
+            "const Disabled = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Disabled"
+            },
+            "</Button>;"
+          ]
+        },
+        "scheduler-button--clickable": {
+          "id": "scheduler-button--clickable",
+          "name": "Clickable",
+          "snippet": "function Clickable() {\n  const [clicks, setClicks] = useState(0);\n  return (\n    <>\n      <Button clickable onClick={() => setClicks((count) => count + 1)}>Clickable</Button>\n      <p role=\"status\">Clicks: {clicks}</p>\n    </>\n  );\n}",
+          "template": [
+            "function Clickable() {\n  const [clicks, setClicks] = useState(0);\n  return (\n    <>\n      <Button clickable onClick={() => setClicks((count) => count + 1)}>Clickable</Button>\n      <p role=\"status\">Clicks: {clicks}</p>\n    </>\n  );\n}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

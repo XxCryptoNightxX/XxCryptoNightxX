@@ -1,0 +1,4937 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/10 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/10 infos</a><span class="filter-pill ok" aria-disabled="true">54 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">1/54 incomplete snippets</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="scheduler-appointment"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Appointment">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Appointment</h2>
+      <div class="badges">
+        <label for="c-0-scheduler-appointment-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-0-scheduler-appointment-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-scheduler-appointment-stories" class="badge ok as-toggle">7 stories · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/Appointment.stories.jsx">scheduler-appointment · ./stories/Appointment.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-scheduler-appointment-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-scheduler-appointment-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-scheduler-appointment-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Appointment\index.jsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>booking: any
+
+date: any
+
+isTimeBooked?: () =&gt; boolean = () =&gt; false
+
+onDelete?: () =&gt; void = () =&gt; {}
+
+onSave?: () =&gt; void = () =&gt; {}
+
+time?: string = &#39;09:00&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import Appointment from '../src/components/Appointment/index.jsx';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Available</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function Available({ booking, isTimeBooked }) {
+  const [slot, setSlot] = useState({ booking, date: exampleDate, time: &#39;09:00&#39; });
+  return (
+    &lt;Appointment
+      key={`${slot.date}|${slot.time}`}
+      time={slot.time}
+      date={slot.date}
+      booking={slot.booking}
+      isTimeBooked={isTimeBooked}
+      onSave={(nextBooking, date, time) =&gt; {
+        if (isTimeBooked?.(date, time)) return &#39;That time is already booked. Choose another time.&#39;;
+        setSlot({ booking: nextBooking, date, time });
+      }}
+      onDelete={() =&gt; setSlot({ ...slot, booking: undefined })}
+    /&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Booked</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function Booked({ booking, isTimeBooked }) {
+  const [slot, setSlot] = useState({ booking, date: exampleDate, time: &#39;09:00&#39; });
+  return (
+    &lt;Appointment
+      key={`${slot.date}|${slot.time}`}
+      time={slot.time}
+      date={slot.date}
+      booking={slot.booking}
+      isTimeBooked={isTimeBooked}
+      onSave={(nextBooking, date, time) =&gt; {
+        if (isTimeBooked?.(date, time)) return &#39;That time is already booked. Choose another time.&#39;;
+        setSlot({ booking: nextBooking, date, time });
+      }}
+      onDelete={() =&gt; setSlot({ ...slot, booking: undefined })}
+    /&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Create Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function CreateForm({ booking, isTimeBooked }) {
+  const [slot, setSlot] = useState({ booking, date: exampleDate, time: &#39;09:00&#39; });
+  return (
+    &lt;Appointment
+      key={`${slot.date}|${slot.time}`}
+      time={slot.time}
+      date={slot.date}
+      booking={slot.booking}
+      isTimeBooked={isTimeBooked}
+      onSave={(nextBooking, date, time) =&gt; {
+        if (isTimeBooked?.(date, time)) return &#39;That time is already booked. Choose another time.&#39;;
+        setSlot({ booking: nextBooking, date, time });
+      }}
+      onDelete={() =&gt; setSlot({ ...slot, booking: undefined })}
+    /&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Validation Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ValidationError({ booking, isTimeBooked }) {
+  const [slot, setSlot] = useState({ booking, date: exampleDate, time: &#39;09:00&#39; });
+  return (
+    &lt;Appointment
+      key={`${slot.date}|${slot.time}`}
+      time={slot.time}
+      date={slot.date}
+      booking={slot.booking}
+      isTimeBooked={isTimeBooked}
+      onSave={(nextBooking, date, time) =&gt; {
+        if (isTimeBooked?.(date, time)) return &#39;That time is already booked. Choose another time.&#39;;
+        setSlot({ booking: nextBooking, date, time });
+      }}
+      onDelete={() =&gt; setSlot({ ...slot, booking: undefined })}
+    /&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Edit Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function EditForm({ booking, isTimeBooked }) {
+  const [slot, setSlot] = useState({ booking, date: exampleDate, time: &#39;09:00&#39; });
+  return (
+    &lt;Appointment
+      key={`${slot.date}|${slot.time}`}
+      time={slot.time}
+      date={slot.date}
+      booking={slot.booking}
+      isTimeBooked={isTimeBooked}
+      onSave={(nextBooking, date, time) =&gt; {
+        if (isTimeBooked?.(date, time)) return &#39;That time is already booked. Choose another time.&#39;;
+        setSlot({ booking: nextBooking, date, time });
+      }}
+      onDelete={() =&gt; setSlot({ ...slot, booking: undefined })}
+    /&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Reschedule</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>function Reschedule({ booking, isTimeBooked }) {
+  const [slot, setSlot] = useState({ booking, date: exampleDate, time: &#39;09:00&#39; });
+  return (
+    &lt;Appointment
+      key={`${slot.date}|${slot.time}`}
+      time={slot.time}
+      date={slot.date}
+      booking={slot.booking}
+      isTimeBooked={isTimeBooked}
+      onSave={(nextBooking, date, time) =&gt; {
+        if (isTimeBooked?.(date, time)) return &#39;That time is already booked. Choose another time.&#39;;
+        setSlot({ booking: nextBooking, date, time });
+      }}
+      onDelete={() =&gt; setSlot({ ...slot, booking: undefined })}
+    /&gt;
+  );
+}</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `exampleDate` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cancel Confirmation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function CancelConfirmation({ booking, isTimeBooked }) {
+  const [slot, setSlot] = useState({ booking, date: exampleDate, time: &#39;09:00&#39; });
+  return (
+    &lt;Appointment
+      key={`${slot.date}|${slot.time}`}
+      time={slot.time}
+      date={slot.date}
+      booking={slot.booking}
+      isTimeBooked={isTimeBooked}
+      onSave={(nextBooking, date, time) =&gt; {
+        if (isTimeBooked?.(date, time)) return &#39;That time is already booked. Choose another time.&#39;;
+        setSlot({ booking: nextBooking, date, time });
+      }}
+      onDelete={() =&gt; setSlot({ ...slot, booking: undefined })}
+    /&gt;
+  );
+}</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="scheduler-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-1-scheduler-button-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-1-scheduler-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-scheduler-button-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/Button.stories.jsx">scheduler-button · ./stories/Button.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-scheduler-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-scheduler-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-scheduler-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">7 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Button.jsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children: any
+
+className?: string = &#39;&#39;
+
+clickable: any
+
+confirm: any
+
+danger: any
+
+disabled: any
+
+type?: string = &#39;button&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ArgTypes, Description, Title } from '@storybook/addon-docs/blocks';
+import Button from '../src/components/Button.jsx';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Base</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Base = () =&gt; &lt;Button&gt;Base&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Confirm</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Confirm = () =&gt; &lt;Button confirm&gt;Confirm&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Danger</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Danger = () =&gt; &lt;Button danger&gt;Cancel&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; &lt;Button disabled&gt;Disabled&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clickable</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function Clickable() {
+  const [clicks, setClicks] = useState(0);
+  return (
+    &lt;&gt;
+      &lt;Button clickable onClick={() =&gt; setClicks((count) =&gt; count + 1)}&gt;Clickable&lt;/Button&gt;
+      &lt;p role=&quot;status&quot;&gt;Clicks: {clicks}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="scheduler-week-navigation"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DayList">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DayList</h2>
+      <div class="badges">
+        <label for="c-2-scheduler-week-navigation-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-2-scheduler-week-navigation-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-scheduler-week-navigation-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/WeekNavigation.stories.jsx">scheduler-week-navigation · ./stories/WeekNavigation.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-scheduler-week-navigation-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-scheduler-week-navigation-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-scheduler-week-navigation-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src\components\DayList.jsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>day: any
+
+days: any
+
+setDay: any</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import DayList from '../src/components/DayList.jsx';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Choose A Day</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ChooseADay = () =&gt; {
+  const [day, setDay] = useState(&#39;Monday&#39;);
+  return (
+    &lt;div className=&quot;sidebar&quot; style={{ maxWidth: 300 }}&gt;
+      &lt;DayList day={day} setDay={setDay} days={sampleDays} /&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="scheduler-day-list-item"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DayListItem">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DayListItem</h2>
+      <div class="badges">
+        <label for="c-3-scheduler-day-list-item-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-3-scheduler-day-list-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-scheduler-day-list-item-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/DayListItem.stories.jsx">scheduler-day-list-item · ./stories/DayListItem.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-scheduler-day-list-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-scheduler-day-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-scheduler-day-list-item-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src\components\DayListItem.jsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>date: any
+
+dateNumber: any
+
+name?: string = &#39;Day&#39;
+
+selected?: boolean = false
+
+setDay: any
+
+spots?: number = 0</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import DayListItem from '../src/components/DayListItem.jsx';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Unselected</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Unselected = () =&gt; (
+  &lt;DayListItem name=&quot;Monday&quot; dateNumber={16} spots={5} selected={false} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Selected</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Selected = () =&gt; (
+  &lt;DayListItem name=&quot;Monday&quot; dateNumber={16} spots={5} selected /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Full</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Full = () =&gt; &lt;DayListItem name=&quot;Monday&quot; dateNumber={16} spots={0} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-jungle-rails"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="JungleRails">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> JungleRails</h2>
+      <div class="badges">
+        <label for="c-4-components-jungle-rails-err" class="badge err as-toggle">API error</label>
+        <label for="c-4-components-jungle-rails-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-4-components-jungle-rails-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/JungleRails.stories.jsx">components-jungle-rails · ./stories/JungleRails.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-4-components-jungle-rails-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-4-components-jungle-rails-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-components-jungle-rails-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/JungleRails.stories.jsx: (10:0)
+&gt; 10 | export default {
+     | ^
+
+./stories/JungleRails.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { cad, componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const repo = &#39;https://github.com/XxCryptoNightxX/jungle-rails/blob/master/app/views/&#39;;
+const product = { name: &#39;Terracotta Monstera&#39;, price: 4499 };
+const productPhoto = &#39;https://raw.githubusercontent.com/XxCryptoNightxX/jungle-rails/74de8143adecb8e7bcc982af4d51e0bd0e15867d/db/seed_assets/catalog-terracotta-monstera.jpg&#39;;
+const productSource = { implementation: repo + &#39;products/_product.html.erb&#39; };
+
+export default {
+  id: &#39;components-jungle-rails&#39;,
+  title: &#39;Components/Jungle Rails&#39;,
+  decorators: [componentExample],
+};
+
+function Filter() {
+  const [category, setCategory] = useState(&#39;All categories&#39;);
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setCategory(new FormData(event.currentTarget).get(&#39;category&#39;));
+    }}&gt;
+      &lt;label&gt;Category
+        &lt;select name=&quot;category&quot;&gt;
+          {[&#39;All categories&#39;, &#39;Apparel&#39;, &#39;Electronics&#39;, &#39;Furniture&#39;, &#39;Plants&#39;].map((name) =&gt; &lt;option key={name}&gt;{name}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Filter&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;Showing {category}.&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const CategoryFilter = { render: Filter, parameters: { implementation: repo + &#39;products/index.html.erb&#39; } };
+
+function ProductCardExample({ inStock = true }) {
+  const [added, setAdded] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;img src={productPhoto} alt=&quot;Monstera in a terracotta pot&quot; /&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)}&lt;/p&gt;
+      {inStock
+        ? &lt;button type=&quot;button&quot; onClick={() =&gt; setAdded(true)}&gt;Add to cart&lt;/button&gt;
+        : &lt;p className=&quot;component-highlight&quot;&gt;Sold out&lt;/p&gt;}
+      {added &amp;&amp; &lt;p role=&quot;status&quot;&gt;Added to the sample cart.&lt;/p&gt;}
+    &lt;/article&gt;
+  );
+}
+
+export const ProductCard = { render: ProductCardExample, parameters: productSource };
+export const SoldOutCard = { render: ProductCardExample, args: { inStock: false }, parameters: productSource };
+
+function CartLine() {
+  const [quantity, setQuantity] = useState(1);
+  return (
+    &lt;section aria-label=&quot;Cart item&quot;&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)} each&lt;/p&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; disabled={quantity === 1} onClick={() =&gt; setQuantity(quantity - 1)}&gt;Reduce quantity&lt;/button&gt;
+        &lt;span&gt;Quantity {quantity}&lt;/span&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setQuantity(quantity + 1)}&gt;Increase quantity&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;Subtotal {cad(product.price * quantity)}&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export const CartItem = {
+  render: CartLine,
+  parameters: { implementation: repo + &#39;carts/show.html.erb&#39; },
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Increase quantity&#39; }));
+    await expect(canvas.getByText(&#39;Quantity 2&#39;)).toBeVisible();
+    await expect(canvas.getByRole(&#39;status&#39;)).toHaveTextContent(cad(product.price * 2));
+  },
+};
+
+function CheckoutExample() {
+  const [complete, setComplete] = useState(false);
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Checkout&lt;/h2&gt;
+      &lt;p&gt;1 item · {cad(product.price)}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; disabled={complete} onClick={() =&gt; setComplete(true)}&gt;Place demo order&lt;/button&gt;
+      {complete &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample order placed.&lt;/p&gt;}
+    &lt;/section&gt;
+  );
+}
+
+export const DemoCheckout = { render: CheckoutExample, parameters: { implementation: repo + &#39;carts/show.html.erb&#39; } };
+
+export const OrderReceipt = {
+  render: () =&gt; (
+    &lt;section&gt;
+      &lt;h2&gt;Order receipt&lt;/h2&gt;
+      &lt;dl className=&quot;component-pairs&quot;&gt;
+        &lt;dt&gt;Status&lt;/dt&gt;&lt;dd&gt;Demo order&lt;/dd&gt;
+        &lt;dt&gt;{product.name} × 1&lt;/dt&gt;&lt;dd&gt;{cad(product.price)}&lt;/dd&gt;
+        &lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;{cad(product.price)}&lt;/dd&gt;
+      &lt;/dl&gt;
+    &lt;/section&gt;
+  ),
+  parameters: { implementation: repo + &#39;orders/show.html.erb&#39; },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { JungleRails } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Category Filter</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function CategoryFilter() {
+  const [category, setCategory] = useState(&#39;All categories&#39;);
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setCategory(new FormData(event.currentTarget).get(&#39;category&#39;));
+    }}&gt;
+      &lt;label&gt;Category
+        &lt;select name=&quot;category&quot;&gt;
+          {[&#39;All categories&#39;, &#39;Apparel&#39;, &#39;Electronics&#39;, &#39;Furniture&#39;, &#39;Plants&#39;].map((name) =&gt; &lt;option key={name}&gt;{name}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Filter&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;Showing {category}.&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Product Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ProductCard({ inStock = true }) {
+  const [added, setAdded] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;img src={productPhoto} alt=&quot;Monstera in a terracotta pot&quot; /&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)}&lt;/p&gt;
+      {inStock
+        ? &lt;button type=&quot;button&quot; onClick={() =&gt; setAdded(true)}&gt;Add to cart&lt;/button&gt;
+        : &lt;p className=&quot;component-highlight&quot;&gt;Sold out&lt;/p&gt;}
+      {added &amp;&amp; &lt;p role=&quot;status&quot;&gt;Added to the sample cart.&lt;/p&gt;}
+    &lt;/article&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sold Out Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function SoldOutCard({ inStock = true }) {
+  const [added, setAdded] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;img src={productPhoto} alt=&quot;Monstera in a terracotta pot&quot; /&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)}&lt;/p&gt;
+      {inStock
+        ? &lt;button type=&quot;button&quot; onClick={() =&gt; setAdded(true)}&gt;Add to cart&lt;/button&gt;
+        : &lt;p className=&quot;component-highlight&quot;&gt;Sold out&lt;/p&gt;}
+      {added &amp;&amp; &lt;p role=&quot;status&quot;&gt;Added to the sample cart.&lt;/p&gt;}
+    &lt;/article&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cart Item</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function CartItem() {
+  const [quantity, setQuantity] = useState(1);
+  return (
+    &lt;section aria-label=&quot;Cart item&quot;&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)} each&lt;/p&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; disabled={quantity === 1} onClick={() =&gt; setQuantity(quantity - 1)}&gt;Reduce quantity&lt;/button&gt;
+        &lt;span&gt;Quantity {quantity}&lt;/span&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setQuantity(quantity + 1)}&gt;Increase quantity&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;Subtotal {cad(product.price * quantity)}&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Demo Checkout</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function DemoCheckout() {
+  const [complete, setComplete] = useState(false);
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Checkout&lt;/h2&gt;
+      &lt;p&gt;1 item · {cad(product.price)}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; disabled={complete} onClick={() =&gt; setComplete(true)}&gt;Place demo order&lt;/button&gt;
+      {complete &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample order placed.&lt;/p&gt;}
+    &lt;/section&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Order Receipt</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OrderReceipt = () =&gt; (
+  &lt;section&gt;
+    &lt;h2&gt;Order receipt&lt;/h2&gt;
+    &lt;dl className=&quot;component-pairs&quot;&gt;
+      &lt;dt&gt;Status&lt;/dt&gt;&lt;dd&gt;Demo order&lt;/dd&gt;
+      &lt;dt&gt;{product.name} × 1&lt;/dt&gt;&lt;dd&gt;{cad(product.price)}&lt;/dd&gt;
+      &lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;{cad(product.price)}&lt;/dd&gt;
+    &lt;/dl&gt;
+  &lt;/section&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-lightbnb"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="LightBnB">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> LightBnB</h2>
+      <div class="badges">
+        <label for="c-5-components-lightbnb-err" class="badge err as-toggle">API error</label>
+        <label for="c-5-components-lightbnb-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-5-components-lightbnb-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/LightBnB.stories.jsx">components-lightbnb · ./stories/LightBnB.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-5-components-lightbnb-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-5-components-lightbnb-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-components-lightbnb-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/LightBnB.stories.jsx: (9:0)
+&gt; 9 | export default {
+    | ^
+
+./stories/LightBnB.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { cad, componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const repo = &#39;https://github.com/XxCryptoNightxX/LightBnB_WebApp/blob/master/public/&#39;;
+const cabin = &#39;Cedarline Cabin&#39;;
+const cabinPhoto = &#39;https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/0f0d5df2279cf7cc72b80aff8e7b38de0462e63a/public/images/destinations/tofino-cabin.webp&#39;;
+
+export default {
+  id: &#39;components-lightbnb&#39;,
+  title: &#39;Components/LightBnB&#39;,
+  decorators: [componentExample],
+  parameters: { implementation: repo + &#39;javascript/index.js&#39; },
+};
+
+function SearchForm() {
+  const [result, setResult] = useState(&#39;&#39;);
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      const city = new FormData(event.currentTarget).get(&#39;city&#39;).trim();
+      setResult(city ? &#39;Showing sample stays in &#39; + city + &#39;.&#39; : &#39;Showing all sample stays.&#39;);
+    }} onReset={() =&gt; setResult(&#39;&#39;)}&gt;
+      &lt;div className=&quot;component-fields&quot;&gt;
+        &lt;label&gt;City &lt;input name=&quot;city&quot; placeholder=&quot;e.g. Tofino&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Minimum CAD &lt;input type=&quot;number&quot; name=&quot;minimum&quot; min=&quot;0&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Maximum CAD &lt;input type=&quot;number&quot; name=&quot;maximum&quot; min=&quot;0&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Minimum rating &lt;input type=&quot;number&quot; name=&quot;rating&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;0.1&quot; /&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;&lt;button type=&quot;reset&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{result}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const SearchFilters = { render: SearchForm, parameters: { implementation: repo + &#39;index.html&#39; } };
+
+export const RentalCard = () =&gt; (
+  &lt;article&gt;
+    &lt;img src={cabinPhoto} alt=&quot;A-frame cabin among trees&quot; /&gt;
+    &lt;p&gt;Tofino, British Columbia&lt;/p&gt;
+    &lt;h2&gt;{cabin}&lt;/h2&gt;
+    &lt;p&gt;A forest cabin with room to dry jackets after a beach walk.&lt;/p&gt;
+    &lt;p className=&quot;component-highlight&quot;&gt;{cad(26400)} per night&lt;/p&gt;
+  &lt;/article&gt;
+);
+
+function BookingForm() {
+  const [message, setMessage] = useState(&#39;&#39;);
+  function book(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    setMessage(fields.get(&#39;checkout&#39;) &gt; fields.get(&#39;checkin&#39;)
+      ? &#39;Sample booking added.&#39;
+      : &#39;Checkout needs to be after check-in.&#39;);
+  }
+  return (
+    &lt;form onSubmit={book}&gt;
+      &lt;h2&gt;Select dates&lt;/h2&gt;
+      &lt;div className=&quot;component-fields&quot;&gt;
+        &lt;label&gt;Check-in &lt;input type=&quot;date&quot; name=&quot;checkin&quot; defaultValue=&quot;2032-07-08&quot; required /&gt;&lt;/label&gt;
+        &lt;label&gt;Checkout &lt;input type=&quot;date&quot; name=&quot;checkout&quot; defaultValue=&quot;2032-07-10&quot; required /&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;submit&quot;&gt;Book stay&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{message}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const BookingDates = {
+  render: BookingForm,
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Book stay&#39; }));
+    await expect(canvas.getByRole(&#39;status&#39;)).toHaveTextContent(&#39;Sample booking added.&#39;);
+  },
+};
+
+function TripExample() {
+  const [cancelled, setCancelled] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{cabin}&lt;/h2&gt;
+      &lt;p&gt;July 8–10 · {cad(52800)} total&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;{cancelled ? &#39;Cancelled&#39; : &#39;Upcoming&#39;}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; disabled={cancelled} onClick={() =&gt; setCancelled(true)}&gt;Cancel reservation&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}
+
+export const TripCard = { render: TripExample };
+
+function HostForm() {
+  const [published, setPublished] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setPublished(true); }}&gt;
+      &lt;h2&gt;Host a stay&lt;/h2&gt;
+      &lt;label&gt;Listing title &lt;input name=&quot;title&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Description &lt;textarea rows={3} name=&quot;description&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Nightly price (CAD) &lt;input type=&quot;number&quot; name=&quot;price&quot; min=&quot;1&quot; step=&quot;0.01&quot; required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Publish listing&lt;/button&gt;
+      {published &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample listing published.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+export const HostListingForm = { render: HostForm, parameters: { implementation: repo + &#39;index.html&#39; } };
+
+function Review() {
+  const [saved, setSaved] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setSaved(true); }}&gt;
+      &lt;label&gt;Rating (1–5)
+        &lt;select name=&quot;rating&quot; defaultValue=&quot;5&quot;&gt;
+          {[1, 2, 3, 4, 5].map((rating) =&gt; &lt;option key={rating}&gt;{rating}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;label&gt;Review &lt;textarea rows={3} maxLength={500} required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Submit review&lt;/button&gt;
+      {saved &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample review saved.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+export const ReviewForm = { render: Review };
+export const NoMatches = () =&gt; &lt;p role=&quot;status&quot;&gt;No stays match your search.&lt;/p&gt;;
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { LightBnB } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Search Filters</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function SearchFilters() {
+  const [result, setResult] = useState(&#39;&#39;);
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      const city = new FormData(event.currentTarget).get(&#39;city&#39;).trim();
+      setResult(city ? &#39;Showing sample stays in &#39; + city + &#39;.&#39; : &#39;Showing all sample stays.&#39;);
+    }} onReset={() =&gt; setResult(&#39;&#39;)}&gt;
+      &lt;div className=&quot;component-fields&quot;&gt;
+        &lt;label&gt;City &lt;input name=&quot;city&quot; placeholder=&quot;e.g. Tofino&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Minimum CAD &lt;input type=&quot;number&quot; name=&quot;minimum&quot; min=&quot;0&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Maximum CAD &lt;input type=&quot;number&quot; name=&quot;maximum&quot; min=&quot;0&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Minimum rating &lt;input type=&quot;number&quot; name=&quot;rating&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;0.1&quot; /&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;&lt;button type=&quot;reset&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{result}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Rental Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RentalCard = () =&gt; (
+  &lt;article&gt;
+    &lt;img src={cabinPhoto} alt=&quot;A-frame cabin among trees&quot; /&gt;
+    &lt;p&gt;Tofino, British Columbia&lt;/p&gt;
+    &lt;h2&gt;{cabin}&lt;/h2&gt;
+    &lt;p&gt;A forest cabin with room to dry jackets after a beach walk.&lt;/p&gt;
+    &lt;p className=&quot;component-highlight&quot;&gt;{cad(26400)} per night&lt;/p&gt;
+  &lt;/article&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Booking Dates</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function BookingDates() {
+  const [message, setMessage] = useState(&#39;&#39;);
+  function book(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    setMessage(fields.get(&#39;checkout&#39;) &gt; fields.get(&#39;checkin&#39;)
+      ? &#39;Sample booking added.&#39;
+      : &#39;Checkout needs to be after check-in.&#39;);
+  }
+  return (
+    &lt;form onSubmit={book}&gt;
+      &lt;h2&gt;Select dates&lt;/h2&gt;
+      &lt;div className=&quot;component-fields&quot;&gt;
+        &lt;label&gt;Check-in &lt;input type=&quot;date&quot; name=&quot;checkin&quot; defaultValue=&quot;2032-07-08&quot; required /&gt;&lt;/label&gt;
+        &lt;label&gt;Checkout &lt;input type=&quot;date&quot; name=&quot;checkout&quot; defaultValue=&quot;2032-07-10&quot; required /&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;submit&quot;&gt;Book stay&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{message}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Trip Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function TripCard() {
+  const [cancelled, setCancelled] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{cabin}&lt;/h2&gt;
+      &lt;p&gt;July 8–10 · {cad(52800)} total&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;{cancelled ? &#39;Cancelled&#39; : &#39;Upcoming&#39;}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; disabled={cancelled} onClick={() =&gt; setCancelled(true)}&gt;Cancel reservation&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Host Listing Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function HostListingForm() {
+  const [published, setPublished] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setPublished(true); }}&gt;
+      &lt;h2&gt;Host a stay&lt;/h2&gt;
+      &lt;label&gt;Listing title &lt;input name=&quot;title&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Description &lt;textarea rows={3} name=&quot;description&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Nightly price (CAD) &lt;input type=&quot;number&quot; name=&quot;price&quot; min=&quot;1&quot; step=&quot;0.01&quot; required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Publish listing&lt;/button&gt;
+      {published &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample listing published.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Review Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ReviewForm() {
+  const [saved, setSaved] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setSaved(true); }}&gt;
+      &lt;label&gt;Rating (1–5)
+        &lt;select name=&quot;rating&quot; defaultValue=&quot;5&quot;&gt;
+          {[1, 2, 3, 4, 5].map((rating) =&gt; &lt;option key={rating}&gt;{rating}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;label&gt;Review &lt;textarea rows={3} maxLength={500} required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Submit review&lt;/button&gt;
+      {saved &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample review saved.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Matches</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoMatches = () =&gt; &lt;p role=&quot;status&quot;&gt;No stays match your search.&lt;/p&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-development-projects"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Projects">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Projects</h2>
+      <div class="badges">
+        <label for="c-6-web-development-projects-err" class="badge err as-toggle">API error</label>
+        <label for="c-6-web-development-projects-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-web-development-projects-stories" class="badge ok as-toggle">8 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/WebDevelopmentProjects.stories.jsx">web-development-projects · ./stories/WebDevelopmentProjects.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-6-web-development-projects-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-6-web-development-projects-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-web-development-projects-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/WebDevelopmentProjects.stories.jsx: (67:0)
+&gt; 67 | export default {
+     | ^
+
+./stories/WebDevelopmentProjects.stories.jsx:
+import React from &#39;react&#39;;
+import { GitHubReadme } from &#39;./GitHubReadme.jsx&#39;;
+import &#39;./WebDevelopmentProjects.css&#39;;
+
+const demoBase = &#39;https://xxcryptonightxx.github.io/XxCryptoNightxX/&#39;;
+const isLocalStorybook = typeof window !== &#39;undefined&#39; &amp;&amp;
+  [&#39;localhost&#39;, &#39;127.0.0.1&#39;, &#39;[::1]&#39;].includes(window.location.hostname);
+
+const projects = [
+  {
+    id: &#39;interview-scheduler&#39;,
+    name: &#39;Interview Scheduler&#39;,
+    description: &#39;Book or move an interview and track availability across the week.&#39;,
+    demoPath: &#39;scheduler&#39;,
+    localPreviewPorts: [&#39;3002&#39;],
+    repository: &#39;react-scheduler&#39;,
+    firstComponent: &#39;scheduler-button--base&#39;,
+  },
+  {
+    id: &#39;quote-generator&#39;,
+    name: &#39;Quote Generator&#39;,
+    description: &#39;Discover quotes, copy them, or save a collection of favorites.&#39;,
+    demoPath: &#39;quote-generator&#39;,
+    localPreviewPorts: [&#39;3000&#39;],
+    repository: &#39;quote-generator&#39;,
+    firstComponent: &#39;components-quote-generator--featured-quote&#39;,
+  },
+  {
+    id: &#39;tiny-app&#39;,
+    name: &#39;TinyApp&#39;,
+    description: &#39;Shorten a URL, update its destination, and count visits from your dashboard.&#39;,
+    demoPath: &#39;tinyapp&#39;,
+    localPreviewPorts: [&#39;3003&#39;],
+    repository: &#39;tinyapp&#39;,
+    firstComponent: &#39;components-tinyapp--sign-in&#39;,
+  },
+  {
+    id: &#39;tweeter&#39;,
+    name: &#39;Tweeter&#39;,
+    description: &#39;Publish short posts with a saved profile and see them appear instantly.&#39;,
+    demoPath: &#39;tweeter&#39;,
+    localPreviewPorts: [&#39;3004&#39;, &#39;8080&#39;],
+    repository: &#39;tweeter&#39;,
+    firstComponent: &#39;components-tweeter--compose-post&#39;,
+  },
+  {
+    id: &#39;jungle-rails&#39;,
+    name: &#39;Jungle Rails&#39;,
+    description: &#39;Browse a storefront, manage a cart, and trace a demo order to its receipt.&#39;,
+    demoPath: &#39;jungle&#39;,
+    localPreviewPorts: [&#39;3005&#39;],
+    repository: &#39;jungle-rails&#39;,
+    branch: &#39;finish/jungle&#39;,
+    firstComponent: &#39;components-jungle-rails--category-filter&#39;,
+  },
+  {
+    id: &#39;light-bnb&#39;,
+    name: &#39;LightBnB&#39;,
+    description: &#39;Find or host a rental, book a stay, and review it after checkout.&#39;,
+    demoPath: &#39;lightbnb&#39;,
+    localPreviewPorts: [&#39;3007&#39;],
+    repository: &#39;LightBnB_WebApp&#39;,
+    firstComponent: &#39;components-lightbnb--search-filters&#39;,
+  },
+];
+
+export default {
+  id: &#39;web-development-projects&#39;,
+  title: &#39;Projects&#39;,
+  parameters: { layout: &#39;fullscreen&#39; },
+};
+
+function projectStory(id) {
+  return &#39;./?path=/story/web-development-projects--&#39; + id;
+}
+
+export const Catalog = () =&gt; (
+  &lt;main className=&quot;course-catalog&quot;&gt;
+    &lt;h1&gt;Project catalog&lt;/h1&gt;
+    &lt;p&gt;Choose a project to open its demo and GitHub build guide.&lt;/p&gt;
+    &lt;ul className=&quot;course-projects&quot;&gt;
+      {projects.map(({ id, name, description }) =&gt; (
+        &lt;li className=&quot;course-project&quot; key={id}&gt;
+          &lt;a href={projectStory(id)} target=&quot;_top&quot; aria-label={&#39;Open &#39; + name + &#39; in Storybook&#39;}&gt;
+            &lt;h2&gt;{name}&lt;/h2&gt;
+            &lt;p&gt;{description}&lt;/p&gt;
+          &lt;/a&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+    &lt;p&gt;&lt;a href={projectStory(&#39;course-resources&#39;)} target=&quot;_top&quot;&gt;Lighthouse Labs course resources&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+);
+
+function ProjectGuide({ id }) {
+  const { name, demoPath, localPreviewPorts, repository, firstComponent, branch = &#39;master&#39; } =
+    projects.find((project) =&gt; project.id === id);
+  const demoUrl = new URL(demoPath + &#39;/&#39;, demoBase).href;
+  const source = &#39;https://github.com/XxCryptoNightxX/&#39; + repository + &#39;/blob/&#39; + branch + &#39;/README.md&#39;;
+  const raw = &#39;https://raw.githubusercontent.com/XxCryptoNightxX/&#39; + repository + &#39;/refs/heads/&#39; + branch + &#39;/README.md&#39;;
+  return (
+    &lt;main className=&quot;course-catalog course-guide&quot;&gt;
+      &lt;a href={projectStory(&#39;catalog&#39;)} target=&quot;_top&quot;&gt;Back to project catalog&lt;/a&gt;
+      &lt;div className=&quot;course-project-links&quot;&gt;
+        &lt;a href={demoUrl} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;
+          aria-label={&#39;Open &#39; + name + &#39; demo&#39;}&gt;Open live demo&lt;/a&gt;
+        &lt;a href={source} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;
+          aria-label={&#39;Read the &#39; + name + &#39; build guide on GitHub&#39;}&gt;Open README on GitHub&lt;/a&gt;
+        &lt;a href={&#39;./?path=/story/&#39; + firstComponent} target=&quot;_top&quot;&gt;Explore components&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;GitHubReadme key={raw} name={name} source={source} raw={raw} demoUrl={demoUrl} localPreviewPorts={localPreviewPorts} /&gt;
+    &lt;/main&gt;
+  );
+}
+
+export const InterviewScheduler = () =&gt; &lt;ProjectGuide id=&quot;interview-scheduler&quot; /&gt;;
+export const QuoteGenerator = () =&gt; &lt;ProjectGuide id=&quot;quote-generator&quot; /&gt;;
+export const TinyApp = { name: &#39;TinyApp&#39;, render: () =&gt; &lt;ProjectGuide id=&quot;tiny-app&quot; /&gt; };
+export const Tweeter = () =&gt; &lt;ProjectGuide id=&quot;tweeter&quot; /&gt;;
+export const JungleRails = () =&gt; &lt;ProjectGuide id=&quot;jungle-rails&quot; /&gt;;
+export const LightBnb = {
+  name: &#39;LightBnB&#39;,
+  render: () =&gt; &lt;ProjectGuide id=&quot;light-bnb&quot; /&gt;,
+  parameters: {
+    design: {
+      disable: false,
+      type: &#39;image&#39;,
+      url: &#39;https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/0f0d5df2279cf7cc72b80aff8e7b38de0462e63a/docs/lightbnb-preview.png&#39;,
+    },
+  },
+};
+
+export const CourseResources = () =&gt; (
+  &lt;main className=&quot;course-catalog course-guide&quot;&gt;
+    &lt;a href={projectStory(&#39;catalog&#39;)} target=&quot;_top&quot;&gt;Back to project catalog&lt;/a&gt;
+    &lt;h1&gt;Lighthouse Labs course resources&lt;/h1&gt;
+    &lt;p&gt;The full Compass course for Guillaume’s cohort hasn’t been recovered.&lt;/p&gt;
+    &lt;ul&gt;
+      {isLocalStorybook &amp;&amp; (
+        &lt;li&gt;
+          &lt;a href=&quot;http://127.0.0.1:3006/assets/web-development-curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official Web Development curriculum outline (PDF)&lt;/a&gt;
+          {&#39; &#39;}— the recovered Lighthouse Labs brochure served from the NUC.
+        &lt;/li&gt;
+      )}
+      &lt;li&gt;
+        &lt;a href=&quot;https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Lighthouse Labs Web Development Flex curriculum (PDF)&lt;/a&gt;
+        {&#39; &#39;}— the published outline for the Flex program.
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;https://github.com/andydlindsay/lectures#web-immersive-lectures&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Andy Lindsay’s Web Immersive lecture notes&lt;/a&gt;
+        {&#39; &#39;}— week-by-week instructor notes. See Week 5 for SQL, database design, and querying PostgreSQL from an app.
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;https://github.com/XxCryptoNightxX/lighthouse-web-notes&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Guillaume’s 2020 bootcamp notes&lt;/a&gt;
+        {&#39; &#39;}— personal notes beginning in Week 1.
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/main&gt;
+);
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { GitHubReadme } from './GitHubReadme.jsx';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Catalog</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Catalog = () =&gt; (
+  &lt;main className=&quot;course-catalog&quot;&gt;
+    &lt;h1&gt;Project catalog&lt;/h1&gt;
+    &lt;p&gt;Choose a project to open its demo and GitHub build guide.&lt;/p&gt;
+    &lt;ul className=&quot;course-projects&quot;&gt;
+      {projects.map(({ id, name, description }) =&gt; (
+        &lt;li className=&quot;course-project&quot; key={id}&gt;
+          &lt;a href={projectStory(id)} target=&quot;_top&quot; aria-label={&#39;Open &#39; + name + &#39; in Storybook&#39;}&gt;
+            &lt;h2&gt;{name}&lt;/h2&gt;
+            &lt;p&gt;{description}&lt;/p&gt;
+          &lt;/a&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+    &lt;p&gt;&lt;a href={projectStory(&#39;course-resources&#39;)} target=&quot;_top&quot;&gt;Lighthouse Labs course resources&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Interview Scheduler</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InterviewScheduler = () =&gt; &lt;ProjectGuide id=&quot;interview-scheduler&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Quote Generator</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const QuoteGenerator = () =&gt; &lt;ProjectGuide id=&quot;quote-generator&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">TinyApp</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TinyApp = () =&gt; &lt;ProjectGuide id=&quot;tiny-app&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Tweeter</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Tweeter = () =&gt; &lt;ProjectGuide id=&quot;tweeter&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Jungle Rails</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const JungleRails = () =&gt; &lt;ProjectGuide id=&quot;jungle-rails&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">LightBnB</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LightBnb = () =&gt; &lt;ProjectGuide id=&quot;light-bnb&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Course Resources</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CourseResources = () =&gt; (
+  &lt;main className=&quot;course-catalog course-guide&quot;&gt;
+    &lt;a href={projectStory(&#39;catalog&#39;)} target=&quot;_top&quot;&gt;Back to project catalog&lt;/a&gt;
+    &lt;h1&gt;Lighthouse Labs course resources&lt;/h1&gt;
+    &lt;p&gt;The full Compass course for Guillaume’s cohort hasn’t been recovered.&lt;/p&gt;
+    &lt;ul&gt;
+      {isLocalStorybook &amp;&amp; (
+        &lt;li&gt;
+          &lt;a href=&quot;http://127.0.0.1:3006/assets/web-development-curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official Web Development curriculum outline (PDF)&lt;/a&gt;
+          {&#39; &#39;}— the recovered Lighthouse Labs brochure served from the NUC.
+        &lt;/li&gt;
+      )}
+      &lt;li&gt;
+        &lt;a href=&quot;https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Lighthouse Labs Web Development Flex curriculum (PDF)&lt;/a&gt;
+        {&#39; &#39;}— the published outline for the Flex program.
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;https://github.com/andydlindsay/lectures#web-immersive-lectures&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Andy Lindsay’s Web Immersive lecture notes&lt;/a&gt;
+        {&#39; &#39;}— week-by-week instructor notes. See Week 5 for SQL, database design, and querying PostgreSQL from an app.
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;https://github.com/XxCryptoNightxX/lighthouse-web-notes&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Guillaume’s 2020 bootcamp notes&lt;/a&gt;
+        {&#39; &#39;}— personal notes beginning in Week 1.
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/main&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-quote-generator"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="QuoteGenerator">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> QuoteGenerator</h2>
+      <div class="badges">
+        <label for="c-7-components-quote-generator-err" class="badge err as-toggle">API error</label>
+        <label for="c-7-components-quote-generator-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-7-components-quote-generator-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/QuoteGenerator.stories.jsx">components-quote-generator · ./stories/QuoteGenerator.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-7-components-quote-generator-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-7-components-quote-generator-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-components-quote-generator-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/QuoteGenerator.stories.jsx: (9:0)
+&gt; 9 | export default {
+    | ^
+
+./stories/QuoteGenerator.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const sampleQuote = &#39;Set aside enough time to finish the small things well.&#39;;
+const secondQuote = &#39;Start with the part of the work you can explain to someone else.&#39;;
+const appSource = &#39;https://github.com/XxCryptoNightxX/quote-generator/blob/master/src/App.jsx&#39;;
+
+export default {
+  id: &#39;components-quote-generator&#39;,
+  title: &#39;Components/Quote Generator&#39;,
+  decorators: [componentExample],
+  parameters: { implementation: appSource },
+};
+
+export const FeaturedQuote = () =&gt; (
+  &lt;section aria-labelledby=&quot;featured-title&quot;&gt;
+    &lt;h2 id=&quot;featured-title&quot;&gt;Current quote&lt;/h2&gt;
+    &lt;blockquote&gt;{sampleQuote}&lt;/blockquote&gt;
+    &lt;p&gt;Local collection&lt;/p&gt;
+  &lt;/section&gt;
+);
+
+function QuoteActionsExample() {
+  const [quote, setQuote] = useState(sampleQuote);
+  const [notice, setNotice] = useState(&#39;&#39;);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(quote);
+      setNotice(&#39;Quote copied.&#39;);
+    } catch {
+      setNotice(&#39;You can select and copy the quote.&#39;);
+    }
+  }
+  return (
+    &lt;&gt;
+      &lt;blockquote&gt;{quote}&lt;/blockquote&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; {
+          setQuote(quote === sampleQuote ? secondQuote : sampleQuote);
+          setNotice(&#39;Quote added to history.&#39;);
+        }}&gt;Add quote&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={copy}&gt;Copy current quote&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{notice}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+
+export const QuoteActions = { render: QuoteActionsExample };
+
+function FavoriteExample() {
+  const [favorite, setFavorite] = useState(false);
+  return (
+    &lt;div className=&quot;component-actions&quot;&gt;
+      &lt;span&gt;{sampleQuote}&lt;/span&gt;
+      &lt;button type=&quot;button&quot; aria-pressed={favorite} onClick={() =&gt; setFavorite(!favorite)}&gt;
+        {favorite ? &#39;Saved&#39; : &#39;Save to favorites&#39;}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export const FavoriteToggle = {
+  render: FavoriteExample,
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Save to favorites&#39; }));
+    await expect(canvas.getByRole(&#39;button&#39;, { name: &#39;Saved&#39; })).toHaveAttribute(&#39;aria-pressed&#39;, &#39;true&#39;);
+  },
+};
+
+function CollectionExample() {
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  return (
+    &lt;&gt;
+      &lt;div className=&quot;component-actions&quot; aria-label=&quot;Quote filters&quot;&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={!favoritesOnly} onClick={() =&gt; setFavoritesOnly(false)}&gt;All quotes&lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={favoritesOnly} onClick={() =&gt; setFavoritesOnly(true)}&gt;Favorites&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;&lt;li&gt;{sampleQuote}&lt;/li&gt;{!favoritesOnly &amp;&amp; &lt;li&gt;{secondQuote}&lt;/li&gt;}&lt;/ul&gt;
+    &lt;/&gt;
+  );
+}
+
+export const CollectionFilter = { render: CollectionExample };
+
+function ClearHistoryExample() {
+  const [confirming, setConfirming] = useState(false);
+  const [cleared, setCleared] = useState(false);
+  if (cleared) return &lt;p role=&quot;status&quot;&gt;History cleared. Favorites were kept.&lt;/p&gt;;
+  if (!confirming) return &lt;button type=&quot;button&quot; onClick={() =&gt; setConfirming(true)}&gt;Clear history&lt;/button&gt;;
+  return (
+    &lt;section aria-label=&quot;Clear history confirmation&quot;&gt;
+      &lt;p&gt;Remove quotes from history and keep your favorites?&lt;/p&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setConfirming(false)}&gt;Keep history&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setCleared(true)}&gt;Confirm clear&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+export const ClearHistory = { render: ClearHistoryExample };
+export const EmptyCollection = () =&gt; &lt;p&gt;Your history is empty. Add a quote to start your collection.&lt;/p&gt;;
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { QuoteGenerator } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Featured Quote</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FeaturedQuote = () =&gt; (
+  &lt;section aria-labelledby=&quot;featured-title&quot;&gt;
+    &lt;h2 id=&quot;featured-title&quot;&gt;Current quote&lt;/h2&gt;
+    &lt;blockquote&gt;{sampleQuote}&lt;/blockquote&gt;
+    &lt;p&gt;Local collection&lt;/p&gt;
+  &lt;/section&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Quote Actions</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function QuoteActions() {
+  const [quote, setQuote] = useState(sampleQuote);
+  const [notice, setNotice] = useState(&#39;&#39;);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(quote);
+      setNotice(&#39;Quote copied.&#39;);
+    } catch {
+      setNotice(&#39;You can select and copy the quote.&#39;);
+    }
+  }
+  return (
+    &lt;&gt;
+      &lt;blockquote&gt;{quote}&lt;/blockquote&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; {
+          setQuote(quote === sampleQuote ? secondQuote : sampleQuote);
+          setNotice(&#39;Quote added to history.&#39;);
+        }}&gt;Add quote&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={copy}&gt;Copy current quote&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{notice}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Favorite Toggle</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function FavoriteToggle() {
+  const [favorite, setFavorite] = useState(false);
+  return (
+    &lt;div className=&quot;component-actions&quot;&gt;
+      &lt;span&gt;{sampleQuote}&lt;/span&gt;
+      &lt;button type=&quot;button&quot; aria-pressed={favorite} onClick={() =&gt; setFavorite(!favorite)}&gt;
+        {favorite ? &#39;Saved&#39; : &#39;Save to favorites&#39;}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Collection Filter</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function CollectionFilter() {
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  return (
+    &lt;&gt;
+      &lt;div className=&quot;component-actions&quot; aria-label=&quot;Quote filters&quot;&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={!favoritesOnly} onClick={() =&gt; setFavoritesOnly(false)}&gt;All quotes&lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={favoritesOnly} onClick={() =&gt; setFavoritesOnly(true)}&gt;Favorites&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;&lt;li&gt;{sampleQuote}&lt;/li&gt;{!favoritesOnly &amp;&amp; &lt;li&gt;{secondQuote}&lt;/li&gt;}&lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clear History</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ClearHistory() {
+  const [confirming, setConfirming] = useState(false);
+  const [cleared, setCleared] = useState(false);
+  if (cleared) return &lt;p role=&quot;status&quot;&gt;History cleared. Favorites were kept.&lt;/p&gt;;
+  if (!confirming) return &lt;button type=&quot;button&quot; onClick={() =&gt; setConfirming(true)}&gt;Clear history&lt;/button&gt;;
+  return (
+    &lt;section aria-label=&quot;Clear history confirmation&quot;&gt;
+      &lt;p&gt;Remove quotes from history and keep your favorites?&lt;/p&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setConfirming(false)}&gt;Keep history&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setCleared(true)}&gt;Confirm clear&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty Collection</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyCollection = () =&gt; &lt;p&gt;Your history is empty. Add a quote to start your collection.&lt;/p&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-tinyapp"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="TinyApp">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> TinyApp</h2>
+      <div class="badges">
+        <label for="c-8-components-tinyapp-err" class="badge err as-toggle">API error</label>
+        <label for="c-8-components-tinyapp-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-8-components-tinyapp-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/TinyApp.stories.jsx">components-tinyapp · ./stories/TinyApp.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-8-components-tinyapp-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-8-components-tinyapp-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-components-tinyapp-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/TinyApp.stories.jsx: (8:0)
+&gt; 8 | export default {
+    | ^
+
+./stories/TinyApp.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const base = &#39;https://github.com/XxCryptoNightxX/tinyapp/blob/finish/tinyapp/views/&#39;;
+const sampleLink = &#39;https://example.org/course-notes&#39;;
+
+export default {
+  id: &#39;components-tinyapp&#39;,
+  title: &#39;Components/TinyApp&#39;,
+  decorators: [componentExample],
+  parameters: { implementation: base + &#39;link.ejs&#39; },
+};
+
+function AccountForm({ register }) {
+  const [submitted, setSubmitted] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setSubmitted(true); }}&gt;
+      &lt;h2&gt;{register ? &#39;Create account&#39; : &#39;Sign in&#39;}&lt;/h2&gt;
+      &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;reader@example.test&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Password &lt;input name=&quot;password&quot; type=&quot;password&quot; minLength={8} required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;{register ? &#39;Create account&#39; : &#39;Sign in&#39;}&lt;/button&gt;
+      {submitted &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample form submitted.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+const accountSource = { implementation: base + &#39;account.ejs&#39; };
+
+export const SignIn = { render: () =&gt; &lt;AccountForm register={false} /&gt;, parameters: accountSource };
+export const CreateAccount = { render: () =&gt; &lt;AccountForm register /&gt;, parameters: accountSource };
+
+function DestinationForm({ editing }) {
+  const [message, setMessage] = useState(&#39;&#39;);
+  function save(event) {
+    event.preventDefault();
+    const address = new URL(new FormData(event.currentTarget).get(&#39;destination&#39;));
+    if (![&#39;https:&#39;, &#39;http:&#39;].includes(address.protocol) || address.username || address.password) {
+      setMessage(&#39;Enter a complete HTTP or HTTPS URL.&#39;);
+      return;
+    }
+    setMessage(editing ? &#39;Destination saved.&#39; : &#39;Short link created at /u/example.&#39;);
+  }
+  return (
+    &lt;form onSubmit={save}&gt;
+      &lt;label&gt;Destination URL &lt;input name=&quot;destination&quot; type=&quot;url&quot; defaultValue={editing ? sampleLink : &#39;&#39;} required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;{editing ? &#39;Save destination&#39; : &#39;Create short link&#39;}&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{message}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const ShortenUrl = {
+  render: () =&gt; &lt;DestinationForm editing={false} /&gt;,
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.type(canvas.getByLabelText(&#39;Destination URL&#39;), sampleLink);
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Create short link&#39; }));
+    await expect(canvas.getByRole(&#39;status&#39;)).toHaveTextContent(&#39;/u/example&#39;);
+  },
+};
+
+export const EditDestination = { render: () =&gt; &lt;DestinationForm editing /&gt; };
+
+export const SavedLink = {
+  render: () =&gt; (
+    &lt;dl className=&quot;component-pairs&quot;&gt;
+      &lt;dt&gt;Short link&lt;/dt&gt;&lt;dd&gt;&lt;code&gt;/u/example&lt;/code&gt;&lt;/dd&gt;
+      &lt;dt&gt;Destination&lt;/dt&gt;&lt;dd&gt;{sampleLink}&lt;/dd&gt;
+      &lt;dt&gt;Visits&lt;/dt&gt;&lt;dd&gt;24&lt;/dd&gt;
+    &lt;/dl&gt;
+  ),
+  parameters: { implementation: base + &#39;links.ejs&#39; },
+};
+
+function DeleteExample() {
+  const [deleted, setDeleted] = useState(false);
+  return deleted ? &lt;p role=&quot;status&quot;&gt;Sample link deleted.&lt;/p&gt; : (
+    &lt;details&gt;
+      &lt;summary&gt;Delete this link&lt;/summary&gt;
+      &lt;p&gt;Delete &lt;code&gt;/u/example&lt;/code&gt; from the sample list?&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setDeleted(true)}&gt;Delete link&lt;/button&gt;
+    &lt;/details&gt;
+  );
+}
+
+export const DeleteLink = { render: DeleteExample };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { TinyApp } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sign In</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SignIn = () =&gt; &lt;AccountForm register={false} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Create Account</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CreateAccount = () =&gt; &lt;AccountForm register /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Shorten Url</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ShortenUrl = () =&gt; &lt;DestinationForm editing={false} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Edit Destination</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EditDestination = () =&gt; &lt;DestinationForm editing /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Saved Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SavedLink = () =&gt; (
+  &lt;dl className=&quot;component-pairs&quot;&gt;
+    &lt;dt&gt;Short link&lt;/dt&gt;&lt;dd&gt;&lt;code&gt;/u/example&lt;/code&gt;&lt;/dd&gt;
+    &lt;dt&gt;Destination&lt;/dt&gt;&lt;dd&gt;{sampleLink}&lt;/dd&gt;
+    &lt;dt&gt;Visits&lt;/dt&gt;&lt;dd&gt;24&lt;/dd&gt;
+  &lt;/dl&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Delete Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function DeleteLink() {
+  const [deleted, setDeleted] = useState(false);
+  return deleted ? &lt;p role=&quot;status&quot;&gt;Sample link deleted.&lt;/p&gt; : (
+    &lt;details&gt;
+      &lt;summary&gt;Delete this link&lt;/summary&gt;
+      &lt;p&gt;Delete &lt;code&gt;/u/example&lt;/code&gt; from the sample list?&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setDeleted(true)}&gt;Delete link&lt;/button&gt;
+    &lt;/details&gt;
+  );
+}</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-tweeter"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Tweeter">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Tweeter</h2>
+      <div class="badges">
+        <label for="c-9-components-tweeter-err" class="badge err as-toggle">API error</label>
+        <label for="c-9-components-tweeter-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-9-components-tweeter-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/Tweeter.stories.jsx">components-tweeter · ./stories/Tweeter.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-9-components-tweeter-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-9-components-tweeter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-components-tweeter-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/Tweeter.stories.jsx: (8:0)
+&gt; 8 | export default {
+    | ^
+
+./stories/Tweeter.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const markup = &#39;https://github.com/XxCryptoNightxX/tweeter/blob/master/public/index.html&#39;;
+const client = &#39;https://github.com/XxCryptoNightxX/tweeter/blob/master/public/scripts/client.js&#39;;
+
+export default {
+  id: &#39;components-tweeter&#39;,
+  title: &#39;Components/Tweeter&#39;,
+  decorators: [componentExample],
+  parameters: { implementation: client },
+};
+
+function Composer({ initialText = &#39;&#39; }) {
+  const [text, setText] = useState(initialText);
+  const [status, setStatus] = useState(&#39;&#39;);
+  const remaining = 140 - Array.from(text).length;
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setText(&#39;&#39;);
+      setStatus(&#39;Sample post published.&#39;);
+    }}&gt;
+      &lt;label&gt;Write a post &lt;textarea rows={3} value={text} onChange={(event) =&gt; setText(event.target.value)} /&gt;&lt;/label&gt;
+      &lt;output aria-live=&quot;polite&quot;&gt;{remaining &lt; 0 ? (-remaining) + &#39; characters over the limit&#39; : remaining + &#39; characters left&#39;}&lt;/output&gt;
+      &lt;button type=&quot;submit&quot; disabled={!text.trim() || remaining &lt; 0}&gt;Post&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{status}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const ComposePost = {
+  render: Composer,
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.type(canvas.getByLabelText(&#39;Write a post&#39;), &#39;My first sample post&#39;);
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Post&#39; }));
+    await expect(canvas.getByText(&#39;Sample post published.&#39;)).toBeVisible();
+  },
+};
+
+export const OverLimit = { render: Composer, args: { initialText: &#39;A&#39;.repeat(141) } };
+
+function Profile() {
+  const [profile, setProfile] = useState({ name: &#39;Avery Chen&#39;, handle: &#39;averyc&#39; });
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      setProfile({ name: data.get(&#39;name&#39;), handle: data.get(&#39;handle&#39;).replace(/^@/, &#39;&#39;) });
+    }}&gt;
+      &lt;label&gt;Display name &lt;input name=&quot;name&quot; defaultValue={profile.name} maxLength={36} required /&gt;&lt;/label&gt;
+      &lt;label&gt;Handle &lt;input name=&quot;handle&quot; defaultValue={profile.handle} maxLength={20} pattern=&quot;@?[a-zA-Z0-9_]+&quot; required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Save profile&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{profile.name} · @{profile.handle}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const PostingProfile = { render: Profile };
+
+export const TimelinePost = () =&gt; (
+  &lt;article&gt;
+    &lt;h2&gt;Avery Chen&lt;/h2&gt;
+    &lt;p&gt;@averyc · 10 minutes ago&lt;/p&gt;
+    &lt;p&gt;Today I wrote my first test for the character counter. It caught the emoji case.&lt;/p&gt;
+  &lt;/article&gt;
+);
+
+export const EmptyTimeline = {
+  render: () =&gt; &lt;p&gt;No posts yet. Write something to start the timeline.&lt;/p&gt;,
+  parameters: { implementation: markup },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Tweeter } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Compose Post</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ComposePost({ initialText = &#39;&#39; }) {
+  const [text, setText] = useState(initialText);
+  const [status, setStatus] = useState(&#39;&#39;);
+  const remaining = 140 - Array.from(text).length;
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setText(&#39;&#39;);
+      setStatus(&#39;Sample post published.&#39;);
+    }}&gt;
+      &lt;label&gt;Write a post &lt;textarea rows={3} value={text} onChange={(event) =&gt; setText(event.target.value)} /&gt;&lt;/label&gt;
+      &lt;output aria-live=&quot;polite&quot;&gt;{remaining &lt; 0 ? (-remaining) + &#39; characters over the limit&#39; : remaining + &#39; characters left&#39;}&lt;/output&gt;
+      &lt;button type=&quot;submit&quot; disabled={!text.trim() || remaining &lt; 0}&gt;Post&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{status}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Over Limit</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function OverLimit({ initialText = &#39;&#39; }) {
+  const [text, setText] = useState(initialText);
+  const [status, setStatus] = useState(&#39;&#39;);
+  const remaining = 140 - Array.from(text).length;
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setText(&#39;&#39;);
+      setStatus(&#39;Sample post published.&#39;);
+    }}&gt;
+      &lt;label&gt;Write a post &lt;textarea rows={3} value={text} onChange={(event) =&gt; setText(event.target.value)} /&gt;&lt;/label&gt;
+      &lt;output aria-live=&quot;polite&quot;&gt;{remaining &lt; 0 ? (-remaining) + &#39; characters over the limit&#39; : remaining + &#39; characters left&#39;}&lt;/output&gt;
+      &lt;button type=&quot;submit&quot; disabled={!text.trim() || remaining &lt; 0}&gt;Post&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{status}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Posting Profile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function PostingProfile() {
+  const [profile, setProfile] = useState({ name: &#39;Avery Chen&#39;, handle: &#39;averyc&#39; });
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      setProfile({ name: data.get(&#39;name&#39;), handle: data.get(&#39;handle&#39;).replace(/^@/, &#39;&#39;) });
+    }}&gt;
+      &lt;label&gt;Display name &lt;input name=&quot;name&quot; defaultValue={profile.name} maxLength={36} required /&gt;&lt;/label&gt;
+      &lt;label&gt;Handle &lt;input name=&quot;handle&quot; defaultValue={profile.handle} maxLength={20} pattern=&quot;@?[a-zA-Z0-9_]+&quot; required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Save profile&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{profile.name} · @{profile.handle}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Timeline Post</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TimelinePost = () =&gt; (
+  &lt;article&gt;
+    &lt;h2&gt;Avery Chen&lt;/h2&gt;
+    &lt;p&gt;@averyc · 10 minutes ago&lt;/p&gt;
+    &lt;p&gt;Today I wrote my first test for the character counter. It caught the emoji case.&lt;/p&gt;
+  &lt;/article&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty Timeline</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyTimeline = () =&gt; &lt;p&gt;No posts yet. Write something to start the timeline.&lt;/p&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component found</span>
+            <span class="group-count">6</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="JungleRails">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> JungleRails</h2>
+      <div class="badges">
+        <label for="c-error-0-components-jungle-rails-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-components-jungle-rails-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-0-components-jungle-rails-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/JungleRails.stories.jsx">components-jungle-rails · ./stories/JungleRails.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-components-jungle-rails-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-components-jungle-rails-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-components-jungle-rails-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/JungleRails.stories.jsx: (10:0)
+&gt; 10 | export default {
+     | ^
+
+./stories/JungleRails.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { cad, componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const repo = &#39;https://github.com/XxCryptoNightxX/jungle-rails/blob/master/app/views/&#39;;
+const product = { name: &#39;Terracotta Monstera&#39;, price: 4499 };
+const productPhoto = &#39;https://raw.githubusercontent.com/XxCryptoNightxX/jungle-rails/74de8143adecb8e7bcc982af4d51e0bd0e15867d/db/seed_assets/catalog-terracotta-monstera.jpg&#39;;
+const productSource = { implementation: repo + &#39;products/_product.html.erb&#39; };
+
+export default {
+  id: &#39;components-jungle-rails&#39;,
+  title: &#39;Components/Jungle Rails&#39;,
+  decorators: [componentExample],
+};
+
+function Filter() {
+  const [category, setCategory] = useState(&#39;All categories&#39;);
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setCategory(new FormData(event.currentTarget).get(&#39;category&#39;));
+    }}&gt;
+      &lt;label&gt;Category
+        &lt;select name=&quot;category&quot;&gt;
+          {[&#39;All categories&#39;, &#39;Apparel&#39;, &#39;Electronics&#39;, &#39;Furniture&#39;, &#39;Plants&#39;].map((name) =&gt; &lt;option key={name}&gt;{name}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Filter&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;Showing {category}.&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const CategoryFilter = { render: Filter, parameters: { implementation: repo + &#39;products/index.html.erb&#39; } };
+
+function ProductCardExample({ inStock = true }) {
+  const [added, setAdded] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;img src={productPhoto} alt=&quot;Monstera in a terracotta pot&quot; /&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)}&lt;/p&gt;
+      {inStock
+        ? &lt;button type=&quot;button&quot; onClick={() =&gt; setAdded(true)}&gt;Add to cart&lt;/button&gt;
+        : &lt;p className=&quot;component-highlight&quot;&gt;Sold out&lt;/p&gt;}
+      {added &amp;&amp; &lt;p role=&quot;status&quot;&gt;Added to the sample cart.&lt;/p&gt;}
+    &lt;/article&gt;
+  );
+}
+
+export const ProductCard = { render: ProductCardExample, parameters: productSource };
+export const SoldOutCard = { render: ProductCardExample, args: { inStock: false }, parameters: productSource };
+
+function CartLine() {
+  const [quantity, setQuantity] = useState(1);
+  return (
+    &lt;section aria-label=&quot;Cart item&quot;&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)} each&lt;/p&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; disabled={quantity === 1} onClick={() =&gt; setQuantity(quantity - 1)}&gt;Reduce quantity&lt;/button&gt;
+        &lt;span&gt;Quantity {quantity}&lt;/span&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setQuantity(quantity + 1)}&gt;Increase quantity&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;Subtotal {cad(product.price * quantity)}&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export const CartItem = {
+  render: CartLine,
+  parameters: { implementation: repo + &#39;carts/show.html.erb&#39; },
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Increase quantity&#39; }));
+    await expect(canvas.getByText(&#39;Quantity 2&#39;)).toBeVisible();
+    await expect(canvas.getByRole(&#39;status&#39;)).toHaveTextContent(cad(product.price * 2));
+  },
+};
+
+function CheckoutExample() {
+  const [complete, setComplete] = useState(false);
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Checkout&lt;/h2&gt;
+      &lt;p&gt;1 item · {cad(product.price)}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; disabled={complete} onClick={() =&gt; setComplete(true)}&gt;Place demo order&lt;/button&gt;
+      {complete &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample order placed.&lt;/p&gt;}
+    &lt;/section&gt;
+  );
+}
+
+export const DemoCheckout = { render: CheckoutExample, parameters: { implementation: repo + &#39;carts/show.html.erb&#39; } };
+
+export const OrderReceipt = {
+  render: () =&gt; (
+    &lt;section&gt;
+      &lt;h2&gt;Order receipt&lt;/h2&gt;
+      &lt;dl className=&quot;component-pairs&quot;&gt;
+        &lt;dt&gt;Status&lt;/dt&gt;&lt;dd&gt;Demo order&lt;/dd&gt;
+        &lt;dt&gt;{product.name} × 1&lt;/dt&gt;&lt;dd&gt;{cad(product.price)}&lt;/dd&gt;
+        &lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;{cad(product.price)}&lt;/dd&gt;
+      &lt;/dl&gt;
+    &lt;/section&gt;
+  ),
+  parameters: { implementation: repo + &#39;orders/show.html.erb&#39; },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { JungleRails } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Category Filter</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function CategoryFilter() {
+  const [category, setCategory] = useState(&#39;All categories&#39;);
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setCategory(new FormData(event.currentTarget).get(&#39;category&#39;));
+    }}&gt;
+      &lt;label&gt;Category
+        &lt;select name=&quot;category&quot;&gt;
+          {[&#39;All categories&#39;, &#39;Apparel&#39;, &#39;Electronics&#39;, &#39;Furniture&#39;, &#39;Plants&#39;].map((name) =&gt; &lt;option key={name}&gt;{name}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Filter&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;Showing {category}.&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Product Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ProductCard({ inStock = true }) {
+  const [added, setAdded] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;img src={productPhoto} alt=&quot;Monstera in a terracotta pot&quot; /&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)}&lt;/p&gt;
+      {inStock
+        ? &lt;button type=&quot;button&quot; onClick={() =&gt; setAdded(true)}&gt;Add to cart&lt;/button&gt;
+        : &lt;p className=&quot;component-highlight&quot;&gt;Sold out&lt;/p&gt;}
+      {added &amp;&amp; &lt;p role=&quot;status&quot;&gt;Added to the sample cart.&lt;/p&gt;}
+    &lt;/article&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sold Out Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function SoldOutCard({ inStock = true }) {
+  const [added, setAdded] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;img src={productPhoto} alt=&quot;Monstera in a terracotta pot&quot; /&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)}&lt;/p&gt;
+      {inStock
+        ? &lt;button type=&quot;button&quot; onClick={() =&gt; setAdded(true)}&gt;Add to cart&lt;/button&gt;
+        : &lt;p className=&quot;component-highlight&quot;&gt;Sold out&lt;/p&gt;}
+      {added &amp;&amp; &lt;p role=&quot;status&quot;&gt;Added to the sample cart.&lt;/p&gt;}
+    &lt;/article&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cart Item</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function CartItem() {
+  const [quantity, setQuantity] = useState(1);
+  return (
+    &lt;section aria-label=&quot;Cart item&quot;&gt;
+      &lt;h2&gt;{product.name}&lt;/h2&gt;
+      &lt;p&gt;{cad(product.price)} each&lt;/p&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; disabled={quantity === 1} onClick={() =&gt; setQuantity(quantity - 1)}&gt;Reduce quantity&lt;/button&gt;
+        &lt;span&gt;Quantity {quantity}&lt;/span&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setQuantity(quantity + 1)}&gt;Increase quantity&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;Subtotal {cad(product.price * quantity)}&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Demo Checkout</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function DemoCheckout() {
+  const [complete, setComplete] = useState(false);
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Checkout&lt;/h2&gt;
+      &lt;p&gt;1 item · {cad(product.price)}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; disabled={complete} onClick={() =&gt; setComplete(true)}&gt;Place demo order&lt;/button&gt;
+      {complete &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample order placed.&lt;/p&gt;}
+    &lt;/section&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Order Receipt</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OrderReceipt = () =&gt; (
+  &lt;section&gt;
+    &lt;h2&gt;Order receipt&lt;/h2&gt;
+    &lt;dl className=&quot;component-pairs&quot;&gt;
+      &lt;dt&gt;Status&lt;/dt&gt;&lt;dd&gt;Demo order&lt;/dd&gt;
+      &lt;dt&gt;{product.name} × 1&lt;/dt&gt;&lt;dd&gt;{cad(product.price)}&lt;/dd&gt;
+      &lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;{cad(product.price)}&lt;/dd&gt;
+    &lt;/dl&gt;
+  &lt;/section&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="LightBnB">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> LightBnB</h2>
+      <div class="badges">
+        <label for="c-error-1-components-lightbnb-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-components-lightbnb-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-1-components-lightbnb-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/LightBnB.stories.jsx">components-lightbnb · ./stories/LightBnB.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-1-components-lightbnb-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-components-lightbnb-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-components-lightbnb-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/LightBnB.stories.jsx: (9:0)
+&gt; 9 | export default {
+    | ^
+
+./stories/LightBnB.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { cad, componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const repo = &#39;https://github.com/XxCryptoNightxX/LightBnB_WebApp/blob/master/public/&#39;;
+const cabin = &#39;Cedarline Cabin&#39;;
+const cabinPhoto = &#39;https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/0f0d5df2279cf7cc72b80aff8e7b38de0462e63a/public/images/destinations/tofino-cabin.webp&#39;;
+
+export default {
+  id: &#39;components-lightbnb&#39;,
+  title: &#39;Components/LightBnB&#39;,
+  decorators: [componentExample],
+  parameters: { implementation: repo + &#39;javascript/index.js&#39; },
+};
+
+function SearchForm() {
+  const [result, setResult] = useState(&#39;&#39;);
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      const city = new FormData(event.currentTarget).get(&#39;city&#39;).trim();
+      setResult(city ? &#39;Showing sample stays in &#39; + city + &#39;.&#39; : &#39;Showing all sample stays.&#39;);
+    }} onReset={() =&gt; setResult(&#39;&#39;)}&gt;
+      &lt;div className=&quot;component-fields&quot;&gt;
+        &lt;label&gt;City &lt;input name=&quot;city&quot; placeholder=&quot;e.g. Tofino&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Minimum CAD &lt;input type=&quot;number&quot; name=&quot;minimum&quot; min=&quot;0&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Maximum CAD &lt;input type=&quot;number&quot; name=&quot;maximum&quot; min=&quot;0&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Minimum rating &lt;input type=&quot;number&quot; name=&quot;rating&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;0.1&quot; /&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;&lt;button type=&quot;reset&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{result}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const SearchFilters = { render: SearchForm, parameters: { implementation: repo + &#39;index.html&#39; } };
+
+export const RentalCard = () =&gt; (
+  &lt;article&gt;
+    &lt;img src={cabinPhoto} alt=&quot;A-frame cabin among trees&quot; /&gt;
+    &lt;p&gt;Tofino, British Columbia&lt;/p&gt;
+    &lt;h2&gt;{cabin}&lt;/h2&gt;
+    &lt;p&gt;A forest cabin with room to dry jackets after a beach walk.&lt;/p&gt;
+    &lt;p className=&quot;component-highlight&quot;&gt;{cad(26400)} per night&lt;/p&gt;
+  &lt;/article&gt;
+);
+
+function BookingForm() {
+  const [message, setMessage] = useState(&#39;&#39;);
+  function book(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    setMessage(fields.get(&#39;checkout&#39;) &gt; fields.get(&#39;checkin&#39;)
+      ? &#39;Sample booking added.&#39;
+      : &#39;Checkout needs to be after check-in.&#39;);
+  }
+  return (
+    &lt;form onSubmit={book}&gt;
+      &lt;h2&gt;Select dates&lt;/h2&gt;
+      &lt;div className=&quot;component-fields&quot;&gt;
+        &lt;label&gt;Check-in &lt;input type=&quot;date&quot; name=&quot;checkin&quot; defaultValue=&quot;2032-07-08&quot; required /&gt;&lt;/label&gt;
+        &lt;label&gt;Checkout &lt;input type=&quot;date&quot; name=&quot;checkout&quot; defaultValue=&quot;2032-07-10&quot; required /&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;submit&quot;&gt;Book stay&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{message}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const BookingDates = {
+  render: BookingForm,
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Book stay&#39; }));
+    await expect(canvas.getByRole(&#39;status&#39;)).toHaveTextContent(&#39;Sample booking added.&#39;);
+  },
+};
+
+function TripExample() {
+  const [cancelled, setCancelled] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{cabin}&lt;/h2&gt;
+      &lt;p&gt;July 8–10 · {cad(52800)} total&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;{cancelled ? &#39;Cancelled&#39; : &#39;Upcoming&#39;}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; disabled={cancelled} onClick={() =&gt; setCancelled(true)}&gt;Cancel reservation&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}
+
+export const TripCard = { render: TripExample };
+
+function HostForm() {
+  const [published, setPublished] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setPublished(true); }}&gt;
+      &lt;h2&gt;Host a stay&lt;/h2&gt;
+      &lt;label&gt;Listing title &lt;input name=&quot;title&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Description &lt;textarea rows={3} name=&quot;description&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Nightly price (CAD) &lt;input type=&quot;number&quot; name=&quot;price&quot; min=&quot;1&quot; step=&quot;0.01&quot; required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Publish listing&lt;/button&gt;
+      {published &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample listing published.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+export const HostListingForm = { render: HostForm, parameters: { implementation: repo + &#39;index.html&#39; } };
+
+function Review() {
+  const [saved, setSaved] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setSaved(true); }}&gt;
+      &lt;label&gt;Rating (1–5)
+        &lt;select name=&quot;rating&quot; defaultValue=&quot;5&quot;&gt;
+          {[1, 2, 3, 4, 5].map((rating) =&gt; &lt;option key={rating}&gt;{rating}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;label&gt;Review &lt;textarea rows={3} maxLength={500} required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Submit review&lt;/button&gt;
+      {saved &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample review saved.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+export const ReviewForm = { render: Review };
+export const NoMatches = () =&gt; &lt;p role=&quot;status&quot;&gt;No stays match your search.&lt;/p&gt;;
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { LightBnB } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Search Filters</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function SearchFilters() {
+  const [result, setResult] = useState(&#39;&#39;);
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      const city = new FormData(event.currentTarget).get(&#39;city&#39;).trim();
+      setResult(city ? &#39;Showing sample stays in &#39; + city + &#39;.&#39; : &#39;Showing all sample stays.&#39;);
+    }} onReset={() =&gt; setResult(&#39;&#39;)}&gt;
+      &lt;div className=&quot;component-fields&quot;&gt;
+        &lt;label&gt;City &lt;input name=&quot;city&quot; placeholder=&quot;e.g. Tofino&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Minimum CAD &lt;input type=&quot;number&quot; name=&quot;minimum&quot; min=&quot;0&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Maximum CAD &lt;input type=&quot;number&quot; name=&quot;maximum&quot; min=&quot;0&quot; /&gt;&lt;/label&gt;
+        &lt;label&gt;Minimum rating &lt;input type=&quot;number&quot; name=&quot;rating&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;0.1&quot; /&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;&lt;button type=&quot;reset&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{result}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Rental Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RentalCard = () =&gt; (
+  &lt;article&gt;
+    &lt;img src={cabinPhoto} alt=&quot;A-frame cabin among trees&quot; /&gt;
+    &lt;p&gt;Tofino, British Columbia&lt;/p&gt;
+    &lt;h2&gt;{cabin}&lt;/h2&gt;
+    &lt;p&gt;A forest cabin with room to dry jackets after a beach walk.&lt;/p&gt;
+    &lt;p className=&quot;component-highlight&quot;&gt;{cad(26400)} per night&lt;/p&gt;
+  &lt;/article&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Booking Dates</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function BookingDates() {
+  const [message, setMessage] = useState(&#39;&#39;);
+  function book(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    setMessage(fields.get(&#39;checkout&#39;) &gt; fields.get(&#39;checkin&#39;)
+      ? &#39;Sample booking added.&#39;
+      : &#39;Checkout needs to be after check-in.&#39;);
+  }
+  return (
+    &lt;form onSubmit={book}&gt;
+      &lt;h2&gt;Select dates&lt;/h2&gt;
+      &lt;div className=&quot;component-fields&quot;&gt;
+        &lt;label&gt;Check-in &lt;input type=&quot;date&quot; name=&quot;checkin&quot; defaultValue=&quot;2032-07-08&quot; required /&gt;&lt;/label&gt;
+        &lt;label&gt;Checkout &lt;input type=&quot;date&quot; name=&quot;checkout&quot; defaultValue=&quot;2032-07-10&quot; required /&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;submit&quot;&gt;Book stay&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{message}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Trip Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function TripCard() {
+  const [cancelled, setCancelled] = useState(false);
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{cabin}&lt;/h2&gt;
+      &lt;p&gt;July 8–10 · {cad(52800)} total&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;{cancelled ? &#39;Cancelled&#39; : &#39;Upcoming&#39;}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; disabled={cancelled} onClick={() =&gt; setCancelled(true)}&gt;Cancel reservation&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Host Listing Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function HostListingForm() {
+  const [published, setPublished] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setPublished(true); }}&gt;
+      &lt;h2&gt;Host a stay&lt;/h2&gt;
+      &lt;label&gt;Listing title &lt;input name=&quot;title&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Description &lt;textarea rows={3} name=&quot;description&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Nightly price (CAD) &lt;input type=&quot;number&quot; name=&quot;price&quot; min=&quot;1&quot; step=&quot;0.01&quot; required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Publish listing&lt;/button&gt;
+      {published &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample listing published.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Review Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ReviewForm() {
+  const [saved, setSaved] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setSaved(true); }}&gt;
+      &lt;label&gt;Rating (1–5)
+        &lt;select name=&quot;rating&quot; defaultValue=&quot;5&quot;&gt;
+          {[1, 2, 3, 4, 5].map((rating) =&gt; &lt;option key={rating}&gt;{rating}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;label&gt;Review &lt;textarea rows={3} maxLength={500} required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Submit review&lt;/button&gt;
+      {saved &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample review saved.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Matches</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoMatches = () =&gt; &lt;p role=&quot;status&quot;&gt;No stays match your search.&lt;/p&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Projects">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Projects</h2>
+      <div class="badges">
+        <label for="c-error-2-web-development-projects-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-web-development-projects-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-2-web-development-projects-stories" class="badge ok as-toggle">8 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/WebDevelopmentProjects.stories.jsx">web-development-projects · ./stories/WebDevelopmentProjects.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-2-web-development-projects-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-web-development-projects-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-web-development-projects-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/WebDevelopmentProjects.stories.jsx: (67:0)
+&gt; 67 | export default {
+     | ^
+
+./stories/WebDevelopmentProjects.stories.jsx:
+import React from &#39;react&#39;;
+import { GitHubReadme } from &#39;./GitHubReadme.jsx&#39;;
+import &#39;./WebDevelopmentProjects.css&#39;;
+
+const demoBase = &#39;https://xxcryptonightxx.github.io/XxCryptoNightxX/&#39;;
+const isLocalStorybook = typeof window !== &#39;undefined&#39; &amp;&amp;
+  [&#39;localhost&#39;, &#39;127.0.0.1&#39;, &#39;[::1]&#39;].includes(window.location.hostname);
+
+const projects = [
+  {
+    id: &#39;interview-scheduler&#39;,
+    name: &#39;Interview Scheduler&#39;,
+    description: &#39;Book or move an interview and track availability across the week.&#39;,
+    demoPath: &#39;scheduler&#39;,
+    localPreviewPorts: [&#39;3002&#39;],
+    repository: &#39;react-scheduler&#39;,
+    firstComponent: &#39;scheduler-button--base&#39;,
+  },
+  {
+    id: &#39;quote-generator&#39;,
+    name: &#39;Quote Generator&#39;,
+    description: &#39;Discover quotes, copy them, or save a collection of favorites.&#39;,
+    demoPath: &#39;quote-generator&#39;,
+    localPreviewPorts: [&#39;3000&#39;],
+    repository: &#39;quote-generator&#39;,
+    firstComponent: &#39;components-quote-generator--featured-quote&#39;,
+  },
+  {
+    id: &#39;tiny-app&#39;,
+    name: &#39;TinyApp&#39;,
+    description: &#39;Shorten a URL, update its destination, and count visits from your dashboard.&#39;,
+    demoPath: &#39;tinyapp&#39;,
+    localPreviewPorts: [&#39;3003&#39;],
+    repository: &#39;tinyapp&#39;,
+    firstComponent: &#39;components-tinyapp--sign-in&#39;,
+  },
+  {
+    id: &#39;tweeter&#39;,
+    name: &#39;Tweeter&#39;,
+    description: &#39;Publish short posts with a saved profile and see them appear instantly.&#39;,
+    demoPath: &#39;tweeter&#39;,
+    localPreviewPorts: [&#39;3004&#39;, &#39;8080&#39;],
+    repository: &#39;tweeter&#39;,
+    firstComponent: &#39;components-tweeter--compose-post&#39;,
+  },
+  {
+    id: &#39;jungle-rails&#39;,
+    name: &#39;Jungle Rails&#39;,
+    description: &#39;Browse a storefront, manage a cart, and trace a demo order to its receipt.&#39;,
+    demoPath: &#39;jungle&#39;,
+    localPreviewPorts: [&#39;3005&#39;],
+    repository: &#39;jungle-rails&#39;,
+    branch: &#39;finish/jungle&#39;,
+    firstComponent: &#39;components-jungle-rails--category-filter&#39;,
+  },
+  {
+    id: &#39;light-bnb&#39;,
+    name: &#39;LightBnB&#39;,
+    description: &#39;Find or host a rental, book a stay, and review it after checkout.&#39;,
+    demoPath: &#39;lightbnb&#39;,
+    localPreviewPorts: [&#39;3007&#39;],
+    repository: &#39;LightBnB_WebApp&#39;,
+    firstComponent: &#39;components-lightbnb--search-filters&#39;,
+  },
+];
+
+export default {
+  id: &#39;web-development-projects&#39;,
+  title: &#39;Projects&#39;,
+  parameters: { layout: &#39;fullscreen&#39; },
+};
+
+function projectStory(id) {
+  return &#39;./?path=/story/web-development-projects--&#39; + id;
+}
+
+export const Catalog = () =&gt; (
+  &lt;main className=&quot;course-catalog&quot;&gt;
+    &lt;h1&gt;Project catalog&lt;/h1&gt;
+    &lt;p&gt;Choose a project to open its demo and GitHub build guide.&lt;/p&gt;
+    &lt;ul className=&quot;course-projects&quot;&gt;
+      {projects.map(({ id, name, description }) =&gt; (
+        &lt;li className=&quot;course-project&quot; key={id}&gt;
+          &lt;a href={projectStory(id)} target=&quot;_top&quot; aria-label={&#39;Open &#39; + name + &#39; in Storybook&#39;}&gt;
+            &lt;h2&gt;{name}&lt;/h2&gt;
+            &lt;p&gt;{description}&lt;/p&gt;
+          &lt;/a&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+    &lt;p&gt;&lt;a href={projectStory(&#39;course-resources&#39;)} target=&quot;_top&quot;&gt;Lighthouse Labs course resources&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+);
+
+function ProjectGuide({ id }) {
+  const { name, demoPath, localPreviewPorts, repository, firstComponent, branch = &#39;master&#39; } =
+    projects.find((project) =&gt; project.id === id);
+  const demoUrl = new URL(demoPath + &#39;/&#39;, demoBase).href;
+  const source = &#39;https://github.com/XxCryptoNightxX/&#39; + repository + &#39;/blob/&#39; + branch + &#39;/README.md&#39;;
+  const raw = &#39;https://raw.githubusercontent.com/XxCryptoNightxX/&#39; + repository + &#39;/refs/heads/&#39; + branch + &#39;/README.md&#39;;
+  return (
+    &lt;main className=&quot;course-catalog course-guide&quot;&gt;
+      &lt;a href={projectStory(&#39;catalog&#39;)} target=&quot;_top&quot;&gt;Back to project catalog&lt;/a&gt;
+      &lt;div className=&quot;course-project-links&quot;&gt;
+        &lt;a href={demoUrl} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;
+          aria-label={&#39;Open &#39; + name + &#39; demo&#39;}&gt;Open live demo&lt;/a&gt;
+        &lt;a href={source} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;
+          aria-label={&#39;Read the &#39; + name + &#39; build guide on GitHub&#39;}&gt;Open README on GitHub&lt;/a&gt;
+        &lt;a href={&#39;./?path=/story/&#39; + firstComponent} target=&quot;_top&quot;&gt;Explore components&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;GitHubReadme key={raw} name={name} source={source} raw={raw} demoUrl={demoUrl} localPreviewPorts={localPreviewPorts} /&gt;
+    &lt;/main&gt;
+  );
+}
+
+export const InterviewScheduler = () =&gt; &lt;ProjectGuide id=&quot;interview-scheduler&quot; /&gt;;
+export const QuoteGenerator = () =&gt; &lt;ProjectGuide id=&quot;quote-generator&quot; /&gt;;
+export const TinyApp = { name: &#39;TinyApp&#39;, render: () =&gt; &lt;ProjectGuide id=&quot;tiny-app&quot; /&gt; };
+export const Tweeter = () =&gt; &lt;ProjectGuide id=&quot;tweeter&quot; /&gt;;
+export const JungleRails = () =&gt; &lt;ProjectGuide id=&quot;jungle-rails&quot; /&gt;;
+export const LightBnb = {
+  name: &#39;LightBnB&#39;,
+  render: () =&gt; &lt;ProjectGuide id=&quot;light-bnb&quot; /&gt;,
+  parameters: {
+    design: {
+      disable: false,
+      type: &#39;image&#39;,
+      url: &#39;https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/0f0d5df2279cf7cc72b80aff8e7b38de0462e63a/docs/lightbnb-preview.png&#39;,
+    },
+  },
+};
+
+export const CourseResources = () =&gt; (
+  &lt;main className=&quot;course-catalog course-guide&quot;&gt;
+    &lt;a href={projectStory(&#39;catalog&#39;)} target=&quot;_top&quot;&gt;Back to project catalog&lt;/a&gt;
+    &lt;h1&gt;Lighthouse Labs course resources&lt;/h1&gt;
+    &lt;p&gt;The full Compass course for Guillaume’s cohort hasn’t been recovered.&lt;/p&gt;
+    &lt;ul&gt;
+      {isLocalStorybook &amp;&amp; (
+        &lt;li&gt;
+          &lt;a href=&quot;http://127.0.0.1:3006/assets/web-development-curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official Web Development curriculum outline (PDF)&lt;/a&gt;
+          {&#39; &#39;}— the recovered Lighthouse Labs brochure served from the NUC.
+        &lt;/li&gt;
+      )}
+      &lt;li&gt;
+        &lt;a href=&quot;https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Lighthouse Labs Web Development Flex curriculum (PDF)&lt;/a&gt;
+        {&#39; &#39;}— the published outline for the Flex program.
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;https://github.com/andydlindsay/lectures#web-immersive-lectures&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Andy Lindsay’s Web Immersive lecture notes&lt;/a&gt;
+        {&#39; &#39;}— week-by-week instructor notes. See Week 5 for SQL, database design, and querying PostgreSQL from an app.
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;https://github.com/XxCryptoNightxX/lighthouse-web-notes&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Guillaume’s 2020 bootcamp notes&lt;/a&gt;
+        {&#39; &#39;}— personal notes beginning in Week 1.
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/main&gt;
+);
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { GitHubReadme } from './GitHubReadme.jsx';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Catalog</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Catalog = () =&gt; (
+  &lt;main className=&quot;course-catalog&quot;&gt;
+    &lt;h1&gt;Project catalog&lt;/h1&gt;
+    &lt;p&gt;Choose a project to open its demo and GitHub build guide.&lt;/p&gt;
+    &lt;ul className=&quot;course-projects&quot;&gt;
+      {projects.map(({ id, name, description }) =&gt; (
+        &lt;li className=&quot;course-project&quot; key={id}&gt;
+          &lt;a href={projectStory(id)} target=&quot;_top&quot; aria-label={&#39;Open &#39; + name + &#39; in Storybook&#39;}&gt;
+            &lt;h2&gt;{name}&lt;/h2&gt;
+            &lt;p&gt;{description}&lt;/p&gt;
+          &lt;/a&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+    &lt;p&gt;&lt;a href={projectStory(&#39;course-resources&#39;)} target=&quot;_top&quot;&gt;Lighthouse Labs course resources&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Interview Scheduler</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InterviewScheduler = () =&gt; &lt;ProjectGuide id=&quot;interview-scheduler&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Quote Generator</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const QuoteGenerator = () =&gt; &lt;ProjectGuide id=&quot;quote-generator&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">TinyApp</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TinyApp = () =&gt; &lt;ProjectGuide id=&quot;tiny-app&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Tweeter</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Tweeter = () =&gt; &lt;ProjectGuide id=&quot;tweeter&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Jungle Rails</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const JungleRails = () =&gt; &lt;ProjectGuide id=&quot;jungle-rails&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">LightBnB</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LightBnb = () =&gt; &lt;ProjectGuide id=&quot;light-bnb&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Course Resources</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CourseResources = () =&gt; (
+  &lt;main className=&quot;course-catalog course-guide&quot;&gt;
+    &lt;a href={projectStory(&#39;catalog&#39;)} target=&quot;_top&quot;&gt;Back to project catalog&lt;/a&gt;
+    &lt;h1&gt;Lighthouse Labs course resources&lt;/h1&gt;
+    &lt;p&gt;The full Compass course for Guillaume’s cohort hasn’t been recovered.&lt;/p&gt;
+    &lt;ul&gt;
+      {isLocalStorybook &amp;&amp; (
+        &lt;li&gt;
+          &lt;a href=&quot;http://127.0.0.1:3006/assets/web-development-curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official Web Development curriculum outline (PDF)&lt;/a&gt;
+          {&#39; &#39;}— the recovered Lighthouse Labs brochure served from the NUC.
+        &lt;/li&gt;
+      )}
+      &lt;li&gt;
+        &lt;a href=&quot;https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Lighthouse Labs Web Development Flex curriculum (PDF)&lt;/a&gt;
+        {&#39; &#39;}— the published outline for the Flex program.
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;https://github.com/andydlindsay/lectures#web-immersive-lectures&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Andy Lindsay’s Web Immersive lecture notes&lt;/a&gt;
+        {&#39; &#39;}— week-by-week instructor notes. See Week 5 for SQL, database design, and querying PostgreSQL from an app.
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;https://github.com/XxCryptoNightxX/lighthouse-web-notes&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Guillaume’s 2020 bootcamp notes&lt;/a&gt;
+        {&#39; &#39;}— personal notes beginning in Week 1.
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/main&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="QuoteGenerator">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> QuoteGenerator</h2>
+      <div class="badges">
+        <label for="c-error-3-components-quote-generator-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-3-components-quote-generator-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-3-components-quote-generator-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/QuoteGenerator.stories.jsx">components-quote-generator · ./stories/QuoteGenerator.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-3-components-quote-generator-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-3-components-quote-generator-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-3-components-quote-generator-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/QuoteGenerator.stories.jsx: (9:0)
+&gt; 9 | export default {
+    | ^
+
+./stories/QuoteGenerator.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const sampleQuote = &#39;Set aside enough time to finish the small things well.&#39;;
+const secondQuote = &#39;Start with the part of the work you can explain to someone else.&#39;;
+const appSource = &#39;https://github.com/XxCryptoNightxX/quote-generator/blob/master/src/App.jsx&#39;;
+
+export default {
+  id: &#39;components-quote-generator&#39;,
+  title: &#39;Components/Quote Generator&#39;,
+  decorators: [componentExample],
+  parameters: { implementation: appSource },
+};
+
+export const FeaturedQuote = () =&gt; (
+  &lt;section aria-labelledby=&quot;featured-title&quot;&gt;
+    &lt;h2 id=&quot;featured-title&quot;&gt;Current quote&lt;/h2&gt;
+    &lt;blockquote&gt;{sampleQuote}&lt;/blockquote&gt;
+    &lt;p&gt;Local collection&lt;/p&gt;
+  &lt;/section&gt;
+);
+
+function QuoteActionsExample() {
+  const [quote, setQuote] = useState(sampleQuote);
+  const [notice, setNotice] = useState(&#39;&#39;);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(quote);
+      setNotice(&#39;Quote copied.&#39;);
+    } catch {
+      setNotice(&#39;You can select and copy the quote.&#39;);
+    }
+  }
+  return (
+    &lt;&gt;
+      &lt;blockquote&gt;{quote}&lt;/blockquote&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; {
+          setQuote(quote === sampleQuote ? secondQuote : sampleQuote);
+          setNotice(&#39;Quote added to history.&#39;);
+        }}&gt;Add quote&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={copy}&gt;Copy current quote&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{notice}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+
+export const QuoteActions = { render: QuoteActionsExample };
+
+function FavoriteExample() {
+  const [favorite, setFavorite] = useState(false);
+  return (
+    &lt;div className=&quot;component-actions&quot;&gt;
+      &lt;span&gt;{sampleQuote}&lt;/span&gt;
+      &lt;button type=&quot;button&quot; aria-pressed={favorite} onClick={() =&gt; setFavorite(!favorite)}&gt;
+        {favorite ? &#39;Saved&#39; : &#39;Save to favorites&#39;}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export const FavoriteToggle = {
+  render: FavoriteExample,
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Save to favorites&#39; }));
+    await expect(canvas.getByRole(&#39;button&#39;, { name: &#39;Saved&#39; })).toHaveAttribute(&#39;aria-pressed&#39;, &#39;true&#39;);
+  },
+};
+
+function CollectionExample() {
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  return (
+    &lt;&gt;
+      &lt;div className=&quot;component-actions&quot; aria-label=&quot;Quote filters&quot;&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={!favoritesOnly} onClick={() =&gt; setFavoritesOnly(false)}&gt;All quotes&lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={favoritesOnly} onClick={() =&gt; setFavoritesOnly(true)}&gt;Favorites&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;&lt;li&gt;{sampleQuote}&lt;/li&gt;{!favoritesOnly &amp;&amp; &lt;li&gt;{secondQuote}&lt;/li&gt;}&lt;/ul&gt;
+    &lt;/&gt;
+  );
+}
+
+export const CollectionFilter = { render: CollectionExample };
+
+function ClearHistoryExample() {
+  const [confirming, setConfirming] = useState(false);
+  const [cleared, setCleared] = useState(false);
+  if (cleared) return &lt;p role=&quot;status&quot;&gt;History cleared. Favorites were kept.&lt;/p&gt;;
+  if (!confirming) return &lt;button type=&quot;button&quot; onClick={() =&gt; setConfirming(true)}&gt;Clear history&lt;/button&gt;;
+  return (
+    &lt;section aria-label=&quot;Clear history confirmation&quot;&gt;
+      &lt;p&gt;Remove quotes from history and keep your favorites?&lt;/p&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setConfirming(false)}&gt;Keep history&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setCleared(true)}&gt;Confirm clear&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+export const ClearHistory = { render: ClearHistoryExample };
+export const EmptyCollection = () =&gt; &lt;p&gt;Your history is empty. Add a quote to start your collection.&lt;/p&gt;;
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { QuoteGenerator } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Featured Quote</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FeaturedQuote = () =&gt; (
+  &lt;section aria-labelledby=&quot;featured-title&quot;&gt;
+    &lt;h2 id=&quot;featured-title&quot;&gt;Current quote&lt;/h2&gt;
+    &lt;blockquote&gt;{sampleQuote}&lt;/blockquote&gt;
+    &lt;p&gt;Local collection&lt;/p&gt;
+  &lt;/section&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Quote Actions</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function QuoteActions() {
+  const [quote, setQuote] = useState(sampleQuote);
+  const [notice, setNotice] = useState(&#39;&#39;);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(quote);
+      setNotice(&#39;Quote copied.&#39;);
+    } catch {
+      setNotice(&#39;You can select and copy the quote.&#39;);
+    }
+  }
+  return (
+    &lt;&gt;
+      &lt;blockquote&gt;{quote}&lt;/blockquote&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; {
+          setQuote(quote === sampleQuote ? secondQuote : sampleQuote);
+          setNotice(&#39;Quote added to history.&#39;);
+        }}&gt;Add quote&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={copy}&gt;Copy current quote&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{notice}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Favorite Toggle</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function FavoriteToggle() {
+  const [favorite, setFavorite] = useState(false);
+  return (
+    &lt;div className=&quot;component-actions&quot;&gt;
+      &lt;span&gt;{sampleQuote}&lt;/span&gt;
+      &lt;button type=&quot;button&quot; aria-pressed={favorite} onClick={() =&gt; setFavorite(!favorite)}&gt;
+        {favorite ? &#39;Saved&#39; : &#39;Save to favorites&#39;}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Collection Filter</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function CollectionFilter() {
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  return (
+    &lt;&gt;
+      &lt;div className=&quot;component-actions&quot; aria-label=&quot;Quote filters&quot;&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={!favoritesOnly} onClick={() =&gt; setFavoritesOnly(false)}&gt;All quotes&lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={favoritesOnly} onClick={() =&gt; setFavoritesOnly(true)}&gt;Favorites&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;&lt;li&gt;{sampleQuote}&lt;/li&gt;{!favoritesOnly &amp;&amp; &lt;li&gt;{secondQuote}&lt;/li&gt;}&lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clear History</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ClearHistory() {
+  const [confirming, setConfirming] = useState(false);
+  const [cleared, setCleared] = useState(false);
+  if (cleared) return &lt;p role=&quot;status&quot;&gt;History cleared. Favorites were kept.&lt;/p&gt;;
+  if (!confirming) return &lt;button type=&quot;button&quot; onClick={() =&gt; setConfirming(true)}&gt;Clear history&lt;/button&gt;;
+  return (
+    &lt;section aria-label=&quot;Clear history confirmation&quot;&gt;
+      &lt;p&gt;Remove quotes from history and keep your favorites?&lt;/p&gt;
+      &lt;div className=&quot;component-actions&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setConfirming(false)}&gt;Keep history&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; setCleared(true)}&gt;Confirm clear&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty Collection</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyCollection = () =&gt; &lt;p&gt;Your history is empty. Add a quote to start your collection.&lt;/p&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="TinyApp">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> TinyApp</h2>
+      <div class="badges">
+        <label for="c-error-4-components-tinyapp-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-4-components-tinyapp-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-4-components-tinyapp-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/TinyApp.stories.jsx">components-tinyapp · ./stories/TinyApp.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-4-components-tinyapp-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-4-components-tinyapp-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-4-components-tinyapp-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/TinyApp.stories.jsx: (8:0)
+&gt; 8 | export default {
+    | ^
+
+./stories/TinyApp.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const base = &#39;https://github.com/XxCryptoNightxX/tinyapp/blob/finish/tinyapp/views/&#39;;
+const sampleLink = &#39;https://example.org/course-notes&#39;;
+
+export default {
+  id: &#39;components-tinyapp&#39;,
+  title: &#39;Components/TinyApp&#39;,
+  decorators: [componentExample],
+  parameters: { implementation: base + &#39;link.ejs&#39; },
+};
+
+function AccountForm({ register }) {
+  const [submitted, setSubmitted] = useState(false);
+  return (
+    &lt;form onSubmit={(event) =&gt; { event.preventDefault(); setSubmitted(true); }}&gt;
+      &lt;h2&gt;{register ? &#39;Create account&#39; : &#39;Sign in&#39;}&lt;/h2&gt;
+      &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;reader@example.test&quot; required /&gt;&lt;/label&gt;
+      &lt;label&gt;Password &lt;input name=&quot;password&quot; type=&quot;password&quot; minLength={8} required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;{register ? &#39;Create account&#39; : &#39;Sign in&#39;}&lt;/button&gt;
+      {submitted &amp;&amp; &lt;p role=&quot;status&quot;&gt;Sample form submitted.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+const accountSource = { implementation: base + &#39;account.ejs&#39; };
+
+export const SignIn = { render: () =&gt; &lt;AccountForm register={false} /&gt;, parameters: accountSource };
+export const CreateAccount = { render: () =&gt; &lt;AccountForm register /&gt;, parameters: accountSource };
+
+function DestinationForm({ editing }) {
+  const [message, setMessage] = useState(&#39;&#39;);
+  function save(event) {
+    event.preventDefault();
+    const address = new URL(new FormData(event.currentTarget).get(&#39;destination&#39;));
+    if (![&#39;https:&#39;, &#39;http:&#39;].includes(address.protocol) || address.username || address.password) {
+      setMessage(&#39;Enter a complete HTTP or HTTPS URL.&#39;);
+      return;
+    }
+    setMessage(editing ? &#39;Destination saved.&#39; : &#39;Short link created at /u/example.&#39;);
+  }
+  return (
+    &lt;form onSubmit={save}&gt;
+      &lt;label&gt;Destination URL &lt;input name=&quot;destination&quot; type=&quot;url&quot; defaultValue={editing ? sampleLink : &#39;&#39;} required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;{editing ? &#39;Save destination&#39; : &#39;Create short link&#39;}&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{message}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const ShortenUrl = {
+  render: () =&gt; &lt;DestinationForm editing={false} /&gt;,
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.type(canvas.getByLabelText(&#39;Destination URL&#39;), sampleLink);
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Create short link&#39; }));
+    await expect(canvas.getByRole(&#39;status&#39;)).toHaveTextContent(&#39;/u/example&#39;);
+  },
+};
+
+export const EditDestination = { render: () =&gt; &lt;DestinationForm editing /&gt; };
+
+export const SavedLink = {
+  render: () =&gt; (
+    &lt;dl className=&quot;component-pairs&quot;&gt;
+      &lt;dt&gt;Short link&lt;/dt&gt;&lt;dd&gt;&lt;code&gt;/u/example&lt;/code&gt;&lt;/dd&gt;
+      &lt;dt&gt;Destination&lt;/dt&gt;&lt;dd&gt;{sampleLink}&lt;/dd&gt;
+      &lt;dt&gt;Visits&lt;/dt&gt;&lt;dd&gt;24&lt;/dd&gt;
+    &lt;/dl&gt;
+  ),
+  parameters: { implementation: base + &#39;links.ejs&#39; },
+};
+
+function DeleteExample() {
+  const [deleted, setDeleted] = useState(false);
+  return deleted ? &lt;p role=&quot;status&quot;&gt;Sample link deleted.&lt;/p&gt; : (
+    &lt;details&gt;
+      &lt;summary&gt;Delete this link&lt;/summary&gt;
+      &lt;p&gt;Delete &lt;code&gt;/u/example&lt;/code&gt; from the sample list?&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setDeleted(true)}&gt;Delete link&lt;/button&gt;
+    &lt;/details&gt;
+  );
+}
+
+export const DeleteLink = { render: DeleteExample };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { TinyApp } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sign In</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SignIn = () =&gt; &lt;AccountForm register={false} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Create Account</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CreateAccount = () =&gt; &lt;AccountForm register /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Shorten Url</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ShortenUrl = () =&gt; &lt;DestinationForm editing={false} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Edit Destination</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EditDestination = () =&gt; &lt;DestinationForm editing /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Saved Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SavedLink = () =&gt; (
+  &lt;dl className=&quot;component-pairs&quot;&gt;
+    &lt;dt&gt;Short link&lt;/dt&gt;&lt;dd&gt;&lt;code&gt;/u/example&lt;/code&gt;&lt;/dd&gt;
+    &lt;dt&gt;Destination&lt;/dt&gt;&lt;dd&gt;{sampleLink}&lt;/dd&gt;
+    &lt;dt&gt;Visits&lt;/dt&gt;&lt;dd&gt;24&lt;/dd&gt;
+  &lt;/dl&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Delete Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function DeleteLink() {
+  const [deleted, setDeleted] = useState(false);
+  return deleted ? &lt;p role=&quot;status&quot;&gt;Sample link deleted.&lt;/p&gt; : (
+    &lt;details&gt;
+      &lt;summary&gt;Delete this link&lt;/summary&gt;
+      &lt;p&gt;Delete &lt;code&gt;/u/example&lt;/code&gt; from the sample list?&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setDeleted(true)}&gt;Delete link&lt;/button&gt;
+    &lt;/details&gt;
+  );
+}</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Tweeter">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Tweeter</h2>
+      <div class="badges">
+        <label for="c-error-5-components-tweeter-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-5-components-tweeter-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-5-components-tweeter-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/Tweeter.stories.jsx">components-tweeter · ./stories/Tweeter.stories.jsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-5-components-tweeter-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-5-components-tweeter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-5-components-tweeter-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+stories/Tweeter.stories.jsx: (8:0)
+&gt; 8 | export default {
+    | ^
+
+./stories/Tweeter.stories.jsx:
+import React, { useState } from &#39;react&#39;;
+import { expect } from &#39;storybook/test&#39;;
+import { componentExample } from &#39;./examples/ComponentExample.jsx&#39;;
+
+const markup = &#39;https://github.com/XxCryptoNightxX/tweeter/blob/master/public/index.html&#39;;
+const client = &#39;https://github.com/XxCryptoNightxX/tweeter/blob/master/public/scripts/client.js&#39;;
+
+export default {
+  id: &#39;components-tweeter&#39;,
+  title: &#39;Components/Tweeter&#39;,
+  decorators: [componentExample],
+  parameters: { implementation: client },
+};
+
+function Composer({ initialText = &#39;&#39; }) {
+  const [text, setText] = useState(initialText);
+  const [status, setStatus] = useState(&#39;&#39;);
+  const remaining = 140 - Array.from(text).length;
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setText(&#39;&#39;);
+      setStatus(&#39;Sample post published.&#39;);
+    }}&gt;
+      &lt;label&gt;Write a post &lt;textarea rows={3} value={text} onChange={(event) =&gt; setText(event.target.value)} /&gt;&lt;/label&gt;
+      &lt;output aria-live=&quot;polite&quot;&gt;{remaining &lt; 0 ? (-remaining) + &#39; characters over the limit&#39; : remaining + &#39; characters left&#39;}&lt;/output&gt;
+      &lt;button type=&quot;submit&quot; disabled={!text.trim() || remaining &lt; 0}&gt;Post&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{status}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const ComposePost = {
+  render: Composer,
+  play: async ({ canvas, userEvent }) =&gt; {
+    await userEvent.type(canvas.getByLabelText(&#39;Write a post&#39;), &#39;My first sample post&#39;);
+    await userEvent.click(canvas.getByRole(&#39;button&#39;, { name: &#39;Post&#39; }));
+    await expect(canvas.getByText(&#39;Sample post published.&#39;)).toBeVisible();
+  },
+};
+
+export const OverLimit = { render: Composer, args: { initialText: &#39;A&#39;.repeat(141) } };
+
+function Profile() {
+  const [profile, setProfile] = useState({ name: &#39;Avery Chen&#39;, handle: &#39;averyc&#39; });
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      setProfile({ name: data.get(&#39;name&#39;), handle: data.get(&#39;handle&#39;).replace(/^@/, &#39;&#39;) });
+    }}&gt;
+      &lt;label&gt;Display name &lt;input name=&quot;name&quot; defaultValue={profile.name} maxLength={36} required /&gt;&lt;/label&gt;
+      &lt;label&gt;Handle &lt;input name=&quot;handle&quot; defaultValue={profile.handle} maxLength={20} pattern=&quot;@?[a-zA-Z0-9_]+&quot; required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Save profile&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{profile.name} · @{profile.handle}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const PostingProfile = { render: Profile };
+
+export const TimelinePost = () =&gt; (
+  &lt;article&gt;
+    &lt;h2&gt;Avery Chen&lt;/h2&gt;
+    &lt;p&gt;@averyc · 10 minutes ago&lt;/p&gt;
+    &lt;p&gt;Today I wrote my first test for the character counter. It caught the emoji case.&lt;/p&gt;
+  &lt;/article&gt;
+);
+
+export const EmptyTimeline = {
+  render: () =&gt; &lt;p&gt;No posts yet. Write something to start the timeline.&lt;/p&gt;,
+  parameters: { implementation: markup },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Tweeter } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Compose Post</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function ComposePost({ initialText = &#39;&#39; }) {
+  const [text, setText] = useState(initialText);
+  const [status, setStatus] = useState(&#39;&#39;);
+  const remaining = 140 - Array.from(text).length;
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setText(&#39;&#39;);
+      setStatus(&#39;Sample post published.&#39;);
+    }}&gt;
+      &lt;label&gt;Write a post &lt;textarea rows={3} value={text} onChange={(event) =&gt; setText(event.target.value)} /&gt;&lt;/label&gt;
+      &lt;output aria-live=&quot;polite&quot;&gt;{remaining &lt; 0 ? (-remaining) + &#39; characters over the limit&#39; : remaining + &#39; characters left&#39;}&lt;/output&gt;
+      &lt;button type=&quot;submit&quot; disabled={!text.trim() || remaining &lt; 0}&gt;Post&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{status}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Over Limit</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function OverLimit({ initialText = &#39;&#39; }) {
+  const [text, setText] = useState(initialText);
+  const [status, setStatus] = useState(&#39;&#39;);
+  const remaining = 140 - Array.from(text).length;
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      setText(&#39;&#39;);
+      setStatus(&#39;Sample post published.&#39;);
+    }}&gt;
+      &lt;label&gt;Write a post &lt;textarea rows={3} value={text} onChange={(event) =&gt; setText(event.target.value)} /&gt;&lt;/label&gt;
+      &lt;output aria-live=&quot;polite&quot;&gt;{remaining &lt; 0 ? (-remaining) + &#39; characters over the limit&#39; : remaining + &#39; characters left&#39;}&lt;/output&gt;
+      &lt;button type=&quot;submit&quot; disabled={!text.trim() || remaining &lt; 0}&gt;Post&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{status}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Posting Profile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>function PostingProfile() {
+  const [profile, setProfile] = useState({ name: &#39;Avery Chen&#39;, handle: &#39;averyc&#39; });
+  return (
+    &lt;form onSubmit={(event) =&gt; {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      setProfile({ name: data.get(&#39;name&#39;), handle: data.get(&#39;handle&#39;).replace(/^@/, &#39;&#39;) });
+    }}&gt;
+      &lt;label&gt;Display name &lt;input name=&quot;name&quot; defaultValue={profile.name} maxLength={36} required /&gt;&lt;/label&gt;
+      &lt;label&gt;Handle &lt;input name=&quot;handle&quot; defaultValue={profile.handle} maxLength={20} pattern=&quot;@?[a-zA-Z0-9_]+&quot; required /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Save profile&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{profile.name} · @{profile.handle}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Timeline Post</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TimelinePost = () =&gt; (
+  &lt;article&gt;
+    &lt;h2&gt;Avery Chen&lt;/h2&gt;
+    &lt;p&gt;@averyc · 10 minutes ago&lt;/p&gt;
+    &lt;p&gt;Today I wrote my first test for the character counter. It caught the emoji case.&lt;/p&gt;
+  &lt;/article&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty Timeline</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyTimeline = () =&gt; &lt;p&gt;No posts yet. Write something to start the timeline.&lt;/p&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    
+    
+  </div>
+</main>
+</body>
+</html>  
