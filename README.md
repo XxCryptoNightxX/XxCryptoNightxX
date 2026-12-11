@@ -49,7 +49,9 @@ Demo activity is saved in your browser. TinyApp short links work in the browser 
 
 ### Contribution snake
 
+Purple squares are bonus food for the animation. Green squares show GitHub activity.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake.svg" alt="Retro GitHub contribution calendar with an animated snake and an activity legend">
+  <img src="https://raw.githubusercontent.com/XxCryptoNightxX/XxCryptoNightxX/output/github-snake.svg" alt="Animated snake eating green activity squares and purple demo bonus squares">
 </picture>
