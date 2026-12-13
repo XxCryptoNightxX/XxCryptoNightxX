@@ -36,7 +36,7 @@ const catalog = [
   ['tinyapp', 'TinyApp', 'Create short links and track visits in your browser.'],
   ['quote-generator', 'Quote Generator', 'Discover quotes and save your favorites.'],
   ['igdm', 'IGdm', 'Explore sample conversations and send local demo messages.'],
-  ['freecodecamp', 'freeCodeCamp', 'Try three JavaScript lessons and save your progress locally.'],
+  ['freecodecamp', 'JavaScript Studio', 'Explore 32 hands-on JavaScript lessons, hints, and an isolated coding playground.'],
 ];
 await write(page('.nojekyll'), '');
 await cp(join(sources, 'preview.css'), page('preview.css'));
@@ -49,7 +49,7 @@ await cp(project('react-scheduler-storybook', 'dist'), page('scheduler'), { recu
 await cp(project('gary-app-preview', 'dist'), page('quote-generator'), { recursive: true });
 for (const slug of ['igdm', 'freecodecamp']) {
   await mkdir(page(slug), { recursive: true });
-  for (const asset of ['index.html', 'app.js', 'style.css']) {
+  for (const asset of ['index.html', 'app.js', 'style.css', ...(slug === 'freecodecamp' ? ['curriculum.js', 'runner.html'] : [])]) {
     await cp(project(slug, 'demo', asset), page(slug, asset));
   }
 }
@@ -126,3 +126,4 @@ const jungle = '<h1>Jungle Rails</h1><p>Browse the storefront and try checkout. 
   '<section><h2>Order history</h2><ul id="orders"></ul></section>';
 await write(page('jungle', 'index.html'), document('Jungle Rails', jungle, './demo.js'));
 await cp(join(sources, 'jungle.js'), page('jungle', 'demo.js'));
+
