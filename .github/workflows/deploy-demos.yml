@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '26'
-      - name: Build the six demos and Storybook
+      - name: Build portfolio demos and Storybook
         shell: bash
         env:
           DEMO_SOURCE_ROOT: ${{ runner.temp }}/demo-sources
@@ -45,7 +45,7 @@ jobs:
           cp -R "$DEMO_SOURCE_ROOT/react-scheduler-storybook/storybook-static" _site/storybook
           cp -R archived-site/resources _site/resources
           cp "$RUNNER_TEMP/demo-build.json" _site/demo-build.json
-          for page in scheduler quote-generator tinyapp tweeter jungle lightbnb storybook; do
+          for page in scheduler quote-generator tinyapp tweeter jungle lightbnb igdm freecodecamp storybook; do
             test -s "_site/$page/index.html"
           done
           test -s _site/resources/lighthouse-labs-web-development-curriculum.pdf
