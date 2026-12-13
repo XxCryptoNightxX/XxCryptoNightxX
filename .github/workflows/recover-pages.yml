@@ -1,0 +1,30 @@
+name: Recover Pages deployment
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_id:
+        description: Exact commit SHA of the stale Pages deployment to cancel
+        required: true
+        type: string
+permissions:
+  pages: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  cancel-stale-deployment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Cancel the specified stale Pages deployment
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+        run: |
+          if [[ ! "$DEPLOYMENT_ID" =~ ^[a-f0-9]{40}$ ]]; then
+            echo 'Supply the full deployment commit SHA from the failed Pages publish log.' >&2
+            exit 1
+          fi
+          gh api --method POST "repos/$GH_REPO/pages/deployments/$DEPLOYMENT_ID/cancel"
