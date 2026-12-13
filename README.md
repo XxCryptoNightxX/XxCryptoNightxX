@@ -20,7 +20,7 @@ I build web apps and write step-by-step guides that show how they work. I’m re
 | [TinyApp](https://github.com/XxCryptoNightxX/tinyapp) | Shorten links, manage them from your account, and see how often they’re visited. | [Try TinyApp](https://xxcryptonightxx.github.io/XxCryptoNightxX/tinyapp/) | [TinyApp case study](https://github.com/XxCryptoNightxX/tinyapp#case-study) |
 | [Quote Generator](https://github.com/XxCryptoNightxX/quote-generator) | Discover quotes, copy favorites, and revisit your collection offline. | [Try Quote Generator](https://xxcryptonightxx.github.io/XxCryptoNightxX/quote-generator/) | [Quote Generator case study](https://github.com/XxCryptoNightxX/quote-generator#case-study) |
 | [IGdm](https://github.com/XxCryptoNightxX/igdm) | Explore sample conversations, search chats, and save demo messages locally. No Instagram sign-in. | [Try IGdm](https://xxcryptonightxx.github.io/XxCryptoNightxX/igdm/) | [IGdm demo guide](https://github.com/XxCryptoNightxX/igdm/tree/security/modernize-2026-12-13#local-demo) |
-| [freeCodeCamp](https://github.com/XxCryptoNightxX/freeCodeCamp) | Try three sample JavaScript lessons, check your answers, and track local progress. | [Try the learning demo](https://xxcryptonightxx.github.io/XxCryptoNightxX/freecodecamp/) | [Learning demo guide](https://github.com/XxCryptoNightxX/freeCodeCamp/tree/security/modernize-2026-12-13#run-the-local-learning-demo) |
+| [freeCodeCamp](https://github.com/XxCryptoNightxX/freeCodeCamp) | Explore 32 hands-on JavaScript challenges, progressive hints, and an isolated playground with saved progress. | [Open JavaScript Studio](https://xxcryptonightxx.github.io/XxCryptoNightxX/freecodecamp/) | [Learning demo guide](https://github.com/XxCryptoNightxX/freeCodeCamp/tree/security/modernize-2026-12-13#run-the-local-learning-demo) |
 
 Demo activity is saved in your browser. TinyApp short links work in the browser that created them.
 
@@ -60,3 +60,4 @@ Green squares combine my public GitHub activity since 2018 by month and day. The
 
 <!-- Recolored from the GitHub Docs footer divider: https://docs.github.com/assets/images/site/footer-divider.png -->
 <img src="./assets/profile-footer-divider.png" alt="" width="960">
+
