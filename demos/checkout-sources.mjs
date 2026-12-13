@@ -10,12 +10,14 @@ const builds = [];
 const npmCommand = process.platform === 'win32' ? ['cmd.exe', '/d', '/c', 'npm.cmd'] : ['npm'];
 await mkdir(sourceRoot, { recursive: true });
 
-for (const { repository, branch, directory, build } of sources) {
+for (const { repository, branch, directory, build, sparse } of sources) {
   const cwd = join(sourceRoot, directory);
   execFileSync('git', [
     'clone', '--depth', '1', '--branch', branch, '--single-branch',
+    ...(sparse ? ['--filter=blob:none', '--sparse'] : []),
     'https://github.com/XxCryptoNightxX/' + repository + '.git', cwd,
   ], { stdio: 'inherit' });
+  if (sparse) execFileSync('git', ['sparse-checkout', 'set', ...sparse], { cwd, stdio: 'inherit' });
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd, encoding: 'utf8' }).trim();
   builds.push({ repository, branch, commit });
   if (build) {

@@ -35,16 +35,24 @@ const catalog = [
   ['tweeter', 'Tweeter', 'Write a post and see it in the timeline.'],
   ['tinyapp', 'TinyApp', 'Create short links and track visits in your browser.'],
   ['quote-generator', 'Quote Generator', 'Discover quotes and save your favorites.'],
+  ['igdm', 'IGdm', 'Explore sample conversations and send local demo messages.'],
+  ['freecodecamp', 'freeCodeCamp', 'Try three JavaScript lessons and save your progress locally.'],
 ];
 await write(page('.nojekyll'), '');
 await cp(join(sources, 'preview.css'), page('preview.css'));
 await write(page('index.html'), document('Web development demos',
-  '<h1>Web development demos</h1><p>Six projects by Guillaume Langelier. Demo data stays in your browser.</p>' +
+  '<h1>Web development demos</h1><p>Eight projects by Guillaume Langelier. Demo data stays in your browser.</p>' +
   '<div class="grid">' + catalog.map(([slug, title, description]) =>
     '<article class="panel"><h2><a href="./' + slug + '/">' + title + '</a></h2><p>' + description + '</p></article>'
   ).join('') + '</div>', null, true));
 await cp(project('react-scheduler-storybook', 'dist'), page('scheduler'), { recursive: true });
 await cp(project('gary-app-preview', 'dist'), page('quote-generator'), { recursive: true });
+for (const slug of ['igdm', 'freecodecamp']) {
+  await mkdir(page(slug), { recursive: true });
+  for (const asset of ['index.html', 'app.js', 'style.css']) {
+    await cp(project(slug, 'demo', asset), page(slug, asset));
+  }
+}
 for (const slug of ['scheduler', 'quote-generator']) {
   const index = page(slug, 'index.html');
   const html = cleanHtml(await read(index));

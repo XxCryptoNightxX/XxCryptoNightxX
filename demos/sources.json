@@ -4,5 +4,7 @@
   { "repository": "tinyapp", "branch": "master", "directory": "tinyapp" },
   { "repository": "tweeter", "branch": "master", "directory": "tweeter", "build": [] },
   { "repository": "jungle-rails", "branch": "master", "directory": "jungle-rails" },
-  { "repository": "LightBnB_WebApp", "branch": "master", "directory": "lightbnb", "build": [] }
+  { "repository": "LightBnB_WebApp", "branch": "master", "directory": "lightbnb", "build": [] },
+  { "repository": "igdm", "branch": "security/modernize-2026-12-13", "directory": "igdm", "sparse": ["demo"] },
+  { "repository": "freeCodeCamp", "branch": "security/modernize-2026-12-13", "directory": "freecodecamp", "sparse": ["demo"] }
 ]
