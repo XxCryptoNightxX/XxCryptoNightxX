@@ -36,7 +36,7 @@ const catalog = [
   ['tinyapp', 'TinyApp', 'Create short links and track visits in your browser.'],
   ['quote-generator', 'Quote Generator', 'Discover quotes and save your favorites.'],
   ['igdm', 'IGdm', 'Explore sample conversations and send local demo messages.'],
-  ['freecodecamp', 'JavaScript Studio', 'Six playful code remixes for AI builders, with 32 deeper JavaScript challenges when curiosity kicks in.'],
+  ['freecodecamp', 'JavaScript Studio', 'Six starter missions plus 32 playful JavaScript remixes, each with predictions, quick controls, and a mini-app preview.'],
 ];
 await write(page('.nojekyll'), '');
 await cp(join(sources, 'preview.css'), page('preview.css'));
@@ -126,5 +126,6 @@ const jungle = '<h1>Jungle Rails</h1><p>Browse the storefront and try checkout. 
   '<section><h2>Order history</h2><ul id="orders"></ul></section>';
 await write(page('jungle', 'index.html'), document('Jungle Rails', jungle, './demo.js'));
 await cp(join(sources, 'jungle.js'), page('jungle', 'demo.js'));
+
 
 
