@@ -36,7 +36,7 @@ const catalog = [
   ['tinyapp', 'TinyApp', 'Create short links and track visits in your browser.'],
   ['quote-generator', 'Quote Generator', 'Discover quotes and save your favorites.'],
   ['igdm', 'IGdm', 'Explore sample conversations and send local demo messages.'],
-  ['freecodecamp', 'Web Studio', '38 JavaScript remixes plus 12 HTML and 12 CSS missions. Guess, remix, and see real page previews.'],
+  ['freecodecamp', 'Web Studio', '38 JavaScript remixes plus 32 HTML and 32 CSS missions. Guess, remix, and see real page previews.'],
 ];
 await write(page('.nojekyll'), '');
 await cp(join(sources, 'preview.css'), page('preview.css'));
