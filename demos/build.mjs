@@ -36,7 +36,7 @@ const catalog = [
   ['tinyapp', 'TinyApp', 'Create short links and track visits in your browser.'],
   ['quote-generator', 'Quote Generator', 'Discover quotes and save your favorites.'],
   ['igdm', 'IGdm', 'Explore sample conversations and send local demo messages.'],
-  ['freecodecamp', 'JavaScript Studio', 'Six starter missions plus 32 playful JavaScript remixes, each with predictions, quick controls, and a mini-app preview.'],
+  ['freecodecamp', 'Web Studio', '38 JavaScript remixes plus 12 HTML and 12 CSS missions. Guess, remix, and see real page previews.'],
 ];
 await write(page('.nojekyll'), '');
 await cp(join(sources, 'preview.css'), page('preview.css'));
@@ -49,7 +49,7 @@ await cp(project('react-scheduler-storybook', 'dist'), page('scheduler'), { recu
 await cp(project('gary-app-preview', 'dist'), page('quote-generator'), { recursive: true });
 for (const slug of ['igdm', 'freecodecamp']) {
   await mkdir(page(slug), { recursive: true });
-  for (const asset of ['index.html', 'app.js', 'style.css', ...(slug === 'freecodecamp' ? ['curriculum.js', 'runner.html'] : [])]) {
+  for (const asset of ['index.html', 'app.js', 'style.css', ...(slug === 'freecodecamp' ? ['curriculum.js', 'runner.html', 'web-lessons.js', 'web-runner.html'] : [])]) {
     await cp(project(slug, 'demo', asset), page(slug, asset));
   }
 }
