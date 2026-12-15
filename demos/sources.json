@@ -1,10 +1,10 @@
 [
-  { "repository": "react-scheduler", "branch": "storybook/course-exercises", "directory": "react-scheduler-storybook", "build": ["build", "build-storybook"] },
-  { "repository": "quote-generator", "branch": "finish/quote-generator", "directory": "gary-app-preview", "build": ["build"] },
-  { "repository": "tinyapp", "branch": "master", "directory": "tinyapp" },
-  { "repository": "tweeter", "branch": "master", "directory": "tweeter", "build": [] },
-  { "repository": "jungle-rails", "branch": "master", "directory": "jungle-rails" },
-  { "repository": "LightBnB_WebApp", "branch": "master", "directory": "lightbnb", "build": [] },
+  { "repository": "react-scheduler", "branch": "storybook/course-exercises", "directory": "react-scheduler-storybook", "build": ["build", "build-storybook"], "revision": "7c18f8816943f906d0e48e76273d09085ea10586" },
+  { "repository": "quote-generator", "branch": "finish/quote-generator", "directory": "gary-app-preview", "build": ["build"], "revision": "4c0327d7f78b3985b7be1cfc3df4f7e7dad615e9" },
+  { "repository": "tinyapp", "branch": "master", "directory": "tinyapp", "revision": "0b06a8c2dc87a1c6a45fa9284ba4d8ea38b88ef7" },
+  { "repository": "tweeter", "branch": "master", "directory": "tweeter", "build": [], "revision": "81bb0e0cd5d7a3910ad0ef65e8786d77c7c56c8c" },
+  { "repository": "jungle-rails", "branch": "master", "directory": "jungle-rails", "revision": "c840056a9b0af9f2ef227a3ab6ec1db686257d9c" },
+  { "repository": "LightBnB_WebApp", "branch": "master", "directory": "lightbnb", "build": [], "revision": "a5d3f70969f7890a8a63ebd82c64d48dffeb2a53" },
   { "repository": "igdm", "branch": "security/modernize-2026-12-13", "directory": "igdm", "sparse": ["demo"], "revision": "8ff870cff96a1a8bce3c60077426f499501dff99" },
-  { "repository": "freeCodeCamp", "branch": "security/modernize-2026-12-13", "directory": "freecodecamp", "sparse": ["demo"] }
+  { "repository": "freeCodeCamp", "branch": "security/modernize-2026-12-13", "directory": "freecodecamp", "sparse": ["demo"], "revision": "45b172f61c3d617979d2d65d4d6e1825b5081eb0" }
 ]

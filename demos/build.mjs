@@ -40,11 +40,19 @@ const catalog = [
 ];
 await write(page('.nojekyll'), '');
 await cp(join(sources, 'preview.css'), page('preview.css'));
-await write(page('index.html'), document('Web development demos',
-  '<h1>Web development demos</h1><p>Eight projects by Guillaume Langelier. Demo data stays in your browser.</p>' +
-  '<div class="grid">' + catalog.map(([slug, title, description]) =>
-    '<article class="panel"><h2><a href="./' + slug + '/">' + title + '</a></h2><p>' + description + '</p></article>'
-  ).join('') + '</div>', null, true));
+await cp(join(sources, 'hub.css'), page('hub.css'));
+await cp(join(sources, 'hub.js'), page('hub.js'));
+const categories = ['Planning', 'Travel', 'Shopping', 'Social', 'Tools', 'Inspiration', 'Social', 'Learning'];
+const marks = ['↗', '⌂', '✳', '“', '↗', '❝', '↗', '</>'];
+await write(page('index.html'), document('GL / Playground — Web development demos',
+  '<nav class="hub-nav" aria-label="Portfolio"><a class="hub-brand" href="./">GL <span>/ Playground</span></a><a href="https://github.com/XxCryptoNightxX">GitHub ↗</a></nav>' +
+  '<section class="hub-hero"><p class="eyebrow">GUILLAUME LANGELIER · WEB DEVELOPMENT</p><h1>Small ideas.<br><em>Working things.</em></h1><p>A collection of little apps to explore, make a mess in, and make your own.</p><div class="hero-details"><span>08 interactive projects</span><span>Saved on your device</span><span>No account needed</span></div></section>' +
+  '<section aria-labelledby="projects-title"><div class="project-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="projects-title">Find something to try.</h2></div><label class="hub-search">Search projects<input id="project-search" type="search" placeholder="Try travel, links, or learning"></label></div>' +
+  '<div class="hub-filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All projects</button><button aria-pressed="false" data-filter="Tools">Tools & planning</button><button aria-pressed="false" data-filter="Social">Social</button><button aria-pressed="false" data-filter="Learning">Learning</button></div>' +
+  '<p id="project-status" role="status"></p><div class="project-grid">' + catalog.map(([slug,title,description],index)=>
+    '<article class="project-card" data-category="'+categories[index]+'"><a href="./'+slug+'/"><div class="project-art art-'+slug+'" aria-hidden="true"><span>'+marks[index].replace('<','&lt;').replace('>','&gt;')+'</span><small>0'+(index+1)+'</small></div><div class="project-copy"><span class="project-type">'+categories[index]+'</span><h3>'+title+' <span aria-hidden="true">↗</span></h3><p>'+description+'</p><span class="project-open">Explore demo <span aria-hidden="true">→</span></span></div></a></article>'
+  ).join('')+'</div><p id="project-empty" hidden>No projects match. Try a different search or filter.</p></section>' +
+  '<footer class="hub-footer"><strong>Built to be explored.</strong><p>Sample data. Real interactions. Everything you create here stays in this browser.</p><a href="./storybook/">Explore the component Storybook ↗</a></footer>', './hub.js', true).replace('</head>', '<link rel="stylesheet" href="./hub.css?v=20261215-1"></head>'));
 await cp(project('react-scheduler-storybook', 'dist'), page('scheduler'), { recursive: true });
 await cp(project('gary-app-preview', 'dist'), page('quote-generator'), { recursive: true });
 for (const slug of ['igdm', 'freecodecamp']) {
@@ -120,12 +128,26 @@ for (const product of products) {
 }
 await cp(project('tinyapp', 'demo'), page('tinyapp'), { recursive: true });
 const jungle = '<h1>Jungle Rails</h1><p>Browse the storefront and try checkout. Orders are saved in this browser and no payment is taken.</p>' +
-  '<div class="bar"><label>Category <select id="category"><option value="">All categories</option></select></label><a href="#cart-title">View cart</a></div>' +
-  '<p id="feedback" role="status"></p><div class="grid" id="products"></div><section aria-labelledby="cart-title"><h2 id="cart-title">Your cart</h2>' +
-  '<ul id="cart"></ul><p>Total <strong id="total"></strong></p><button id="checkout" type="button" disabled>Place demo order</button></section>' +
-  '<section><h2>Order history</h2><ul id="orders"></ul></section>';
+  '<div class="shop-controls"><label>Find something good<input id="product-search" type="search" placeholder="Search the collection"></label><label>Category <select id="category"><option value="">All categories</option></select></label><label>Sort by<select id="product-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name</option></select></label><a class="cart-jump" href="#cart-title">Your bag <span id="cart-count">0</span></a></div>' +
+  '<p id="feedback" role="status"></p><p id="product-count" role="status"></p><div class="shop-layout"><div class="grid" id="products"></div><aside class="shopping-bag" aria-labelledby="cart-title"><h2 id="cart-title" tabindex="-1">Your bag</h2>' +
+  '<ul id="cart"></ul><p class="bag-total">Total <strong id="total"></strong></p><button id="checkout" type="button" disabled>Place demo order →</button><p class="shop-note">Just exploring. No payment or delivery.</p></aside></div>' +
+  '<section class="order-section"><h2>Your past finds</h2><ul id="orders"></ul></section>';
 await write(page('jungle', 'index.html'), document('Jungle Rails', jungle, './demo.js'));
 await cp(join(sources, 'jungle.js'), page('jungle', 'demo.js'));
+
+// Shared presentation belongs to the portfolio release; source app behavior stays intact.
+for (const slug of catalog.map(([slug]) => slug).filter(slug => slug !== 'igdm')) {
+  const file = page(slug, 'index.html');
+  let html = await read(file);
+  html = html.replace(/<body([^>]*)>/, '<body$1 data-demo="' + slug + '">')
+    .replace('</head>', '<link rel="stylesheet" href="../portfolio.css?v=20261215-1">' +
+      (slug === 'jungle' ? '<link rel="stylesheet" href="./shop.css?v=20261215-1">' : '') +
+      '<script type="module" src="../portfolio.js?v=20261215-1"></script></head>');
+  await write(file, html);
+}
+await cp(join(sources, 'portfolio.css'), page('portfolio.css'));
+await cp(join(sources, 'portfolio.js'), page('portfolio.js'));
+await cp(join(sources, 'shop.css'), page('jungle', 'shop.css'));
 
 
 

@@ -1,0 +1,99 @@
+/* Portfolio presentation layer. App storage and application styles stay independent. */
+:root { --portfolio-ink:#202b3c; --portfolio-muted:#59667a; --portfolio-line:#dce2ec; --portfolio-accent:#6350bd; }
+body { -webkit-text-size-adjust:100%; }
+body[data-demo] { padding-top:64px; }
+body[data-demo] [hidden] { display:none !important; }
+.portfolio-nav, .portfolio-nav * { box-sizing:border-box; }
+.portfolio-nav { position:fixed; inset:0 0 auto; z-index:1000; height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px max(20px, env(safe-area-inset-left)); background:#fff; border-bottom:1px solid var(--portfolio-line); color:var(--portfolio-ink); font:500 14px/1.4 system-ui,sans-serif; }
+.portfolio-nav a { color:inherit; text-decoration:none; display:inline-flex; align-items:center; min-height:44px; gap:10px; white-space:nowrap; }
+.portfolio-nav a::before { content:'↗'; display:grid; place-items:center; width:28px; height:28px; background:#eeeafb; color:#53409c; border-radius:9px; }
+.portfolio-nav label { display:flex; align-items:center; gap:10px; font-size:12px; }
+.portfolio-nav select { font:500 14px system-ui,sans-serif; padding:8px 30px 8px 10px; min-height:44px; border:1px solid #c4ccda; border-radius:10px; max-width:210px; background:#fff; color:#202b3c; }
+.portfolio-nav :focus-visible { outline:3px solid #8871d7; outline-offset:3px; }
+body[data-demo] :is(input,textarea,select) { font-size:16px; }
+body[data-demo] button { min-height:44px; touch-action:manipulation; }
+body[data-demo] :is(h1,h2,h3,p) { overflow-wrap:anywhere; }
+.portfolio-search { margin:20px 0; display:grid; gap:8px; font:600 14px/1.5 system-ui,sans-serif; color:var(--portfolio-ink); }
+.portfolio-search input { width:100%; min-height:48px; padding:12px 16px; border:1px solid #bac5d5; border-radius:12px; background:white; color:#202b3c; font:16px system-ui,sans-serif; }
+.portfolio-results { color:#59667a; font:14px/1.5 system-ui,sans-serif; min-height:1.5em; }
+/* Scheduler: a calmer workspace with readable, touch-sized controls. */
+body[data-demo=scheduler] { background:#f5f7fb; color:#223047; --ink:#223047; --muted:#56657b; --green:#5262b2; --line:#dce3ef; }
+[data-demo=scheduler] .sidebar { background:#222c48; top:64px; height:calc(100dvh - 64px); min-height:0; padding-top:30px; }
+[data-demo=scheduler] .day-list__item--selected button { background:#e8eafb; color:#29355a; }
+[data-demo=scheduler] .day-list__item button { min-height:64px; }
+[data-demo=scheduler] .schedule-main { padding-top:32px; }
+[data-demo=scheduler] .schedule-header h1 { font-family:system-ui,sans-serif; font-weight:750; letter-spacing:-.05em; }
+[data-demo=scheduler] .section-kicker { font-size:11px; color:#576680; }
+[data-demo=scheduler] .day-spots, [data-demo=scheduler] .backup-actions button, [data-demo=scheduler] .booking-actions button, [data-demo=scheduler] .week-navigation button, [data-demo=scheduler] .button { font-size:13px; }
+[data-demo=scheduler] .week-navigation button { min-width:44px; }
+[data-demo=scheduler] .booked-card { background:#edf0ff; border-color:#d8dff6; border-left-color:#6675ba; border-radius:16px; }
+[data-demo=scheduler] .empty-slot, [data-demo=scheduler] .appointment-form { background:#fff; border-radius:16px; border-color:#cbd4e5; }
+[data-demo=scheduler] .appointment-form label { font-size:14px; }
+/* Quotes: an editorial reading space. */
+body[data-demo=quote-generator] { background:#f6f2eb; color:#302f3c; }
+[data-demo=quote-generator] .quote-app { max-width:940px; padding-top:48px; }
+[data-demo=quote-generator] .quote-header h1 { font-family:system-ui,sans-serif; font-weight:750; letter-spacing:-.055em; }
+[data-demo=quote-generator] .featured { background:linear-gradient(130deg,#42345b,#29283d); padding:clamp(24px,6vw,60px); border-radius:24px; box-shadow:0 20px 50px #49395715; }
+[data-demo=quote-generator] .featured blockquote p { font-size:clamp(1.7rem,4vw,2.8rem); line-height:1.4; }
+[data-demo=quote-generator] .quote-list { border:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+[data-demo=quote-generator] .quote-list li { border:1px solid #ded8d0; border-radius:16px; padding:22px; background:#fffdf9; align-items:flex-start; flex-direction:column; }
+[data-demo=quote-generator] .quote-list blockquote { line-height:1.7; }
+/* TinyApp: links as a small, organized workspace. */
+body[data-demo=tinyapp] { background:#f4f6fb; color:#24314b; }
+[data-demo=tinyapp] > header { display:none; }
+[data-demo=tinyapp] main { max-width:1000px; padding-top:48px; }
+[data-demo=tinyapp] h1 { font-family:system-ui,sans-serif; font-weight:750; letter-spacing:-.06em; }
+[data-demo=tinyapp] #create-link { margin-top:30px; padding:24px; border-radius:18px; border-color:#d9dfed; box-shadow:0 10px 35px #283b6610; }
+[data-demo=tinyapp] #create-link label { flex:1 1 240px; }
+[data-demo=tinyapp] #create-link input { width:100%; min-height:48px; }
+[data-demo=tinyapp] button { background:#5263b4; border-color:#5263b4; border-radius:10px; }
+[data-demo=tinyapp] .links li { padding:22px; border:1px solid #d9dfed; border-radius:16px; background:#fff; line-height:1.8; }
+[data-demo=tinyapp] .links form { display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+[data-demo=tinyapp] .links input { min-width:0; }
+/* Tweeter: light indigo, clear composer and generous feed spacing. */
+body[data-demo=tweeter] { background:#f3f5fb; color:#26314a; }
+[data-demo=tweeter] .masthead { background:#fff; color:#253350; border-bottom:1px solid #dce2ee; }
+[data-demo=tweeter] .masthead a { color:#253350; letter-spacing:-.04em; }
+[data-demo=tweeter] .panel { border-color:#dce2ee; border-radius:20px; box-shadow:0 7px 24px #25335008; }
+[data-demo=tweeter] .profile-cover { background:linear-gradient(135deg,#d1d8fb,#b9c8e7); }
+[data-demo=tweeter] button { border-radius:12px; }
+[data-demo=tweeter] textarea { line-height:1.7; border-radius:12px; padding:16px; }
+[data-demo=tweeter] #tweets-container article, [data-demo=tweeter] #sample-feed article { border-radius:18px; margin-bottom:16px; }
+/* LightBnB: a warm travel journal. */
+body[data-demo=lightbnb] { background:#faf7f1; color:#303d36; }
+[data-demo=lightbnb] .site-header { background:#fffdf9; }
+[data-demo=lightbnb] :is(.panel,.card) { border-radius:20px; border-color:#e1ded5; box-shadow:0 8px 28px #38483809; }
+[data-demo=lightbnb] .hero { background:linear-gradient(120deg,#254d41,#496e55); border-radius:24px; }
+[data-demo=lightbnb] .hero h1 { font-family:system-ui,sans-serif; font-weight:750; letter-spacing:-.045em; }
+[data-demo=lightbnb] .search { padding:24px; margin:24px 0; }
+[data-demo=lightbnb] .cards { gap:24px; }
+[data-demo=lightbnb] .card-body { padding:24px; }
+[data-demo=lightbnb] :is(input,select,textarea,button) { border-radius:10px; }
+[data-demo=lightbnb] img { border-radius:14px; }
+/* Learning Studio keeps its own app theme, gains the same portfolio navigation. */
+body[data-demo=freecodecamp] { scroll-padding-top:80px; }
+[data-demo=freecodecamp] .portfolio-nav { max-height:none; overflow:visible; }
+[data-demo=freecodecamp] .shell { min-height:calc(100dvh - 150px); }
+[data-demo=freecodecamp] .skip:focus { top:72px; z-index:1001; }
+[data-demo=freecodecamp] .mission-card, [data-demo=freecodecamp] .module-card { border-radius:16px; }
+[data-demo=freecodecamp] .lesson-link { font-size:13px; min-height:46px; }
+[data-demo=freecodecamp] .sidebar-top > p:not(.eyebrow), [data-demo=freecodecamp] .search-label { font-size:13px; }
+@media(max-width:700px) {
+ .portfolio-nav { gap:8px; padding:8px 12px; }
+ .portfolio-nav label > span { display:none; }
+ .portfolio-nav select { max-width:170px; font-size:16px; }
+ .portfolio-nav a { font-size:12px; gap:6px; }
+ [data-demo=scheduler] .sidebar { height:auto; position:static; width:100%; padding:18px; }
+ [data-demo=scheduler] .scheduler-layout { display:block; }
+ [data-demo=scheduler] .day-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+ [data-demo=scheduler] .day-list__item button { padding:10px 2px; flex-direction:column; gap:5px; text-align:center; }
+ [data-demo=scheduler] .day-details { gap:4px; }
+ [data-demo=scheduler] .day-name { font-size:12px; }
+ [data-demo=scheduler] .day-spots { font-size:11px; }
+ [data-demo=scheduler] .day-arrow, [data-demo=scheduler] .sidebar-bottom, [data-demo=scheduler] .sidebar-rule, [data-demo=scheduler] .sidebar-caption { display:none; }
+ [data-demo=scheduler] .brand { margin-bottom:18px; }
+ [data-demo=scheduler] .schedule-main { padding:24px 16px; }
+ [data-demo=quote-generator] .quote-list { grid-template-columns:1fr; }
+ [data-demo=tinyapp] #create-link { padding:18px; }
+}
+@media(prefers-reduced-motion:reduce) { body[data-demo] *, body[data-demo] *::before, body[data-demo] *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
