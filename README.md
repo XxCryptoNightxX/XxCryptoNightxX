@@ -73,7 +73,7 @@ Green squares combine my public GitHub activity since 2018 by month and day. The
 </picture>
 
 <!-- Recolored from the GitHub Docs footer divider: https://docs.github.com/assets/images/site/footer-divider.png -->
-<img src="./assets/profile-footer-divider.png" alt="" width="960">
+<img src="./assets/profile-footer-divider.webp" alt="" width="960">
 
 
 
