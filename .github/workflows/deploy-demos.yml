@@ -49,6 +49,16 @@ jobs:
             test -s "_site/$page/index.html"
           done
           test -s _site/resources/lighthouse-labs-web-development-curriculum.pdf
+      - name: Install mobile smoke browser
+        working-directory: demos/smoke
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+      - name: Check built demos on mobile before publishing
+        working-directory: demos/smoke
+        env:
+          SMOKE_SITE_ROOT: ${{ github.workspace }}/_site
+        run: npm test
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site

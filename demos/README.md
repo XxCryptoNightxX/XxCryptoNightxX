@@ -9,3 +9,20 @@ IGdm and freeCodeCamp use only their demo/index.html, demo/app.js and demo/style
 For a local build, run `node demos/checkout-sources.mjs /path/to/sources /path/to/demo-build.json` with Node.js 26 and npm available, then run `node demos/build.mjs /path/to/output` with `DEMO_SOURCE_ROOT` set to the cloned source directory. The GitHub workflow adds the compiled Storybook and copies the recovered curriculum from the `gh-pages` archive.
 
 The portfolio presentation lives in portfolio.css and portfolio.js, with project-specific themes and shared project navigation. hub.css and hub.js provide the searchable catalog. Jungle's browser storefront also has product search, sorting, cart quantities and storage warnings. These enhancements are applied during the portfolio build; source application data formats remain unchanged. Source revisions are pinned for all eight demos so a release reproduces the reviewed app versions. Mobile text fields use at least 16px type, controls have 44px minimum height, keyboard focus remains visible, and manual browser zoom is preserved.
+
+## Mobile publishing check
+
+Before uploading the Pages artifact, the deployment workflow runs the built site through Chromium at a 390 × 844 mobile viewport. It opens each of the eight demos from the catalog, checks rendered controls, horizontal overflow, loaded images, local asset failures and JavaScript/console errors, then follows project navigation back to the catalog. The site is served under a subpath to catch broken project-relative links.
+
+The check uses disposable browser contexts with sample data. It does not sign in, contact live APIs, submit payments or modify accounts. Optional external images and font stylesheets are replaced with offline fixtures; this gate verifies the portfolio's local assets and browser entry/navigation, not external service health or every app feature. Reduced motion is enabled for a stable mobile smoke run.
+
+After building `_site`, run locally:
+
+```sh
+cd demos/smoke
+npm ci --ignore-scripts
+npx --no-install playwright install chromium
+npm test
+```
+
+The default site root is `../../_site` relative to `demos/smoke`; set `SMOKE_SITE_ROOT` to test another built artifact. Port 4173 must be free. Failed runs retain screenshots and traces in `demos/smoke/test-results/`. A failed check stops artifact upload and therefore blocks the dependent Pages deployment.
