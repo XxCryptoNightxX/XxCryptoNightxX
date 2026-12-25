@@ -2,9 +2,9 @@
   { "repository": "react-scheduler", "branch": "storybook/course-exercises", "directory": "react-scheduler-storybook", "build": ["build", "build-storybook"], "revision": "28f86db12de82c5814f4051c38ef2fc57dc0950a" },
   { "repository": "quote-generator", "branch": "finish/quote-generator", "directory": "gary-app-preview", "build": ["build"], "revision": "c39884a8f7e57ea0163ffd9f567583d88416ac21" },
   { "repository": "tinyapp", "branch": "master", "directory": "tinyapp", "revision": "0b06a8c2dc87a1c6a45fa9284ba4d8ea38b88ef7" },
-  { "repository": "tweeter", "branch": "master", "directory": "tweeter", "build": [], "revision": "81bb0e0cd5d7a3910ad0ef65e8786d77c7c56c8c" },
+  { "repository": "tweeter", "branch": "master", "directory": "tweeter", "build": [], "revision": "7060267ff91c563f62beb2eb8fc713163fc24b11" },
   { "repository": "jungle-rails", "branch": "master", "directory": "jungle-rails", "revision": "c840056a9b0af9f2ef227a3ab6ec1db686257d9c" },
-  { "repository": "LightBnB_WebApp", "branch": "master", "directory": "lightbnb", "build": [], "revision": "a5d3f70969f7890a8a63ebd82c64d48dffeb2a53" },
-  { "repository": "igdm", "branch": "security/modernize-2026-12-13", "directory": "igdm", "sparse": ["demo"], "revision": "8ff870cff96a1a8bce3c60077426f499501dff99" },
-  { "repository": "freeCodeCamp", "branch": "security/modernize-2026-12-13", "directory": "freecodecamp", "sparse": ["demo"], "revision": "45b172f61c3d617979d2d65d4d6e1825b5081eb0" }
+  { "repository": "LightBnB_WebApp", "branch": "master", "directory": "lightbnb", "build": [], "revision": "b6cea48b05715cb8a620b503d3cf1d4561329f6b" },
+  { "repository": "igdm", "branch": "security/modernize-2026-12-13", "directory": "igdm", "sparse": ["demo"], "revision": "c1e805dc264970b4655436a4a1a6ddb70640cee2" },
+  { "repository": "freeCodeCamp", "branch": "security/modernize-2026-12-13", "directory": "freecodecamp", "sparse": ["demo"], "revision": "bf0ad0fbaeeead9aee3391ead38cef9f756d36aa" }
 ]
