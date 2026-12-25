@@ -1,6 +1,6 @@
 [
   { "repository": "react-scheduler", "branch": "storybook/course-exercises", "directory": "react-scheduler-storybook", "build": ["build", "build-storybook"], "revision": "7c18f8816943f906d0e48e76273d09085ea10586" },
-  { "repository": "quote-generator", "branch": "finish/quote-generator", "directory": "gary-app-preview", "build": ["build"], "revision": "695c40e120b44160d6570b656292b7ce9d9b14bf" },
+  { "repository": "quote-generator", "branch": "finish/quote-generator", "directory": "gary-app-preview", "build": ["build"], "revision": "a267e5a1000e911909199353ec3998b2dfbeebfe" },
   { "repository": "tinyapp", "branch": "master", "directory": "tinyapp", "revision": "0b06a8c2dc87a1c6a45fa9284ba4d8ea38b88ef7" },
   { "repository": "tweeter", "branch": "master", "directory": "tweeter", "build": [], "revision": "81bb0e0cd5d7a3910ad0ef65e8786d77c7c56c8c" },
   { "repository": "jungle-rails", "branch": "master", "directory": "jungle-rails", "revision": "c840056a9b0af9f2ef227a3ab6ec1db686257d9c" },
